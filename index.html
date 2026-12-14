@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centribel – Centres de tri et recyclage à Mariembourg et Chastrès</title>
+<meta name="description" content="Déposez vos déchets de construction, achetez des granulats recyclés, du sable, de la terre ou du béton maigre. Deux centres agréés à Mariembourg et Chastrès.">
+<link rel="icon" href="https://www.centribel.com/wp-content/uploads/2024/03/cropped-cropped-cropped-CentribelLOGO-elypses-270x270.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#24523a; --green-dark:#173826; --green-soft:#e6eee7;
+  --orange:#e57f24; --orange-dark:#c96912;
+  --sand:#f6f2eb; --text:#22261f; --grey:#5d6358; --white:#fff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--white)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Barlow",system-ui,sans-serif;font-weight:700;line-height:1.12;color:var(--green-dark)}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+h3{font-size:22px;font-weight:600}
+.intro{max-width:620px;color:var(--grey);margin-bottom:40px}
+section{padding:96px 0}
+
+.btn{display:inline-block;font-family:"Barlow",sans-serif;font-weight:600;font-size:17px;padding:14px 26px;border-radius:50px;text-decoration:none;transition:background .2s,transform .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:var(--orange-dark)}
+.btn-light{background:#fff;color:var(--green-dark)}
+.btn-light:hover{background:var(--green-soft)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-dark)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 12px rgba(0,0,0,.06)}
+header .container{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.logo img{height:50px;width:auto}
+.logo span{font-family:"Barlow";font-weight:700;font-size:26px;color:var(--green)}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;font-weight:600;color:var(--text)}
+nav a:hover{color:var(--green)}
+nav .btn{color:#fff;padding:11px 20px;font-size:16px}
+.menu-btn{display:none;background:none;border:0;font-size:28px;cursor:pointer;color:var(--green-dark)}
+
+/* hero */
+.hero{position:relative;min-height:600px;display:flex;align-items:center;color:#fff;background:#2c3a30 url("https://www.centribel.com/wp-content/uploads/2025/05/Centribel-concasseur-1-scaled.jpg") center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,35,24,.85) 0%,rgba(15,35,24,.55) 55%,rgba(15,35,24,.15) 100%)}
+.hero .container{position:relative;width:100%}
+.hero h1{color:#fff;font-size:clamp(38px,5.4vw,64px);max-width:680px;margin-bottom:20px}
+.hero p{font-size:20px;max-width:540px;opacity:.92;margin-bottom:32px}
+.hero .buttons{display:flex;gap:14px;flex-wrap:wrap}
+
+/* info bar */
+.infobar{background:var(--green);color:#fff}
+.infobar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px 40px;padding-top:22px;padding-bottom:22px}
+.infobar div{display:flex;gap:12px;align-items:center}
+.infobar svg{flex-shrink:0;opacity:.85}
+.infobar strong{font-family:"Barlow";font-weight:600}
+.infobar a{text-decoration:none}
+
+/* choose */
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.choice{position:relative;border-radius:var(--radius);overflow:hidden;min-height:340px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;background:#33413a center/cover}
+.choice::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,25,16,.88) 0%,rgba(10,25,16,.2) 65%);transition:background .3s}
+.choice:hover::before{background:linear-gradient(0deg,rgba(10,25,16,.92) 0%,rgba(10,25,16,.35) 80%)}
+.choice div{position:relative;padding:32px}
+.choice h3{color:#fff;font-size:30px;margin-bottom:6px}
+.choice p{opacity:.9;margin-bottom:14px}
+.choice span{font-family:"Barlow";font-weight:600;color:#ffc58f}
+
+/* waste */
+.waste{background:var(--sand)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.pills button{font-family:"Barlow";font-weight:600;font-size:16px;padding:11px 20px;border-radius:50px;border:0;background:#fff;color:var(--text);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pills button:hover{background:var(--green-soft)}
+.pills button.active{background:var(--green);color:#fff}
+.waste-card{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
+.waste-where{display:inline-block;background:var(--green-soft);color:var(--green-dark);font-weight:600;padding:6px 14px;border-radius:50px;font-size:15px;margin-bottom:26px}
+.waste-cols{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.waste-cols h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.waste-cols ul{list-style:none}
+.waste-cols li{display:flex;gap:12px;align-items:flex-start;padding:6px 0}
+.waste-cols li svg{flex-shrink:0;margin-top:5px}
+.waste-extra{margin-top:28px;background:#fff7ef;border-radius:12px;padding:16px 20px;font-size:16px}
+.waste-extra a{color:var(--orange-dark);font-weight:600}
+.small{font-size:16px;color:var(--grey);margin-top:20px}
+.small a{color:var(--green);font-weight:600}
+
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product{background:var(--sand);border-radius:var(--radius);padding:30px}
+.product h3{margin-bottom:8px}
+.product p{color:var(--grey);font-size:17px}
+.product.highlight{background:var(--green);color:#fff}
+.product.highlight h3{color:#fff}
+.product.highlight p{color:#dfe9e1}
+.certs{display:flex;gap:12px;margin-top:18px}
+.certs img{height:58px;width:auto;background:#fff;border-radius:8px;padding:5px}
+
+/* services */
+.services{background:var(--sand)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.service .photo{height:210px;background:#cfd6cc center/cover}
+.service .photo.scale{display:flex;align-items:center;justify-content:center;background:var(--green-soft)}
+.service div.txt{padding:24px 26px 28px}
+.service h3{margin-bottom:6px}
+.service p{color:var(--grey);font-size:17px}
+.service.cta{background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:34px}
+.service.cta h3{color:#fff;font-size:28px;margin-bottom:10px}
+.service.cta p{color:#fff;opacity:.92;margin-bottom:22px}
+
+/* centres */
+.centres{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.centre{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.07)}
+.centre iframe{width:100%;height:240px;border:0;display:block;background:var(--green-soft)}
+.centre .txt{padding:28px 30px 32px}
+.centre h3{font-size:28px;margin-bottom:4px}
+.centre .addr{color:var(--grey);margin-bottom:18px}
+.centre p{font-size:17px;margin-bottom:8px}
+.centre p b{font-weight:600}
+.centre .certif{font-size:14px;color:var(--grey);margin-top:14px}
+.centre .actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.centre .actions .btn{font-size:16px;padding:11px 20px}
+.btn-outline{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn-outline:hover{background:var(--green-soft)}
+
+/* contact */
+.contact{background:var(--green-dark);color:#fff}
+.contact h2{color:#fff}
+.contact .intro{color:#c9d8cd}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.phone{font-family:"Barlow";font-weight:700;font-size:40px;text-decoration:none;color:#fff;display:block;margin-bottom:28px}
+.mails p{margin-bottom:14px;font-size:17px}
+.mails span{display:block;color:#9fb8a6;font-size:15px}
+.mails a{color:#fff;text-decoration:none;font-weight:600}
+.mails a:hover{color:#ffc58f}
+form{background:#fff;color:var(--text);border-radius:var(--radius);padding:36px}
+.who{display:flex;gap:10px;margin-bottom:22px}
+.who label{cursor:pointer;position:relative}
+.who input{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px}
+.who span{display:inline-block;padding:10px 20px;border-radius:50px;background:var(--sand);font-weight:600}
+.who input:checked+span{background:var(--green);color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:17px "Source Sans 3",sans-serif;padding:12px 14px;border:0;border-radius:10px;background:var(--sand);color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{cursor:pointer;font-size:15px;position:relative}
+.checks input{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px}
+.checks span{display:inline-block;padding:7px 14px;border-radius:50px;background:var(--sand)}
+.checks input:checked+span{background:var(--green-soft);color:var(--green-dark);font-weight:600;box-shadow:inset 0 0 0 2px var(--green)}
+.agree{display:flex;gap:10px;font-size:15px;color:var(--grey);margin:6px 0 22px}
+.agree input{margin-top:5px;accent-color:var(--green)}
+#formMsg{margin-top:14px;font-size:16px}
+
+footer{background:#10281b;color:#a9bfae;padding:56px 0 28px;font-size:16px}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{font-family:"Barlow";color:#fff;font-size:18px;margin-bottom:12px}
+footer a{color:#a9bfae;text-decoration:none;display:block;margin-bottom:6px}
+footer a:hover{color:#fff}
+footer .logo-white{height:52px;width:auto;margin-bottom:14px}
+footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+footer .legal a{display:inline;margin-left:20px}
+
+@media (max-width:980px){
+  nav{display:none;position:absolute;top:80px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 24px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  nav.open{display:flex}
+  nav a{padding:14px 0}
+  nav .btn{text-align:center;margin-top:10px}
+  .menu-btn{display:block}
+  .products,.service-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:680px){
+  body{font-size:17px}
+  section{padding:70px 0}
+  .hero{min-height:520px}
+  .choose,.centres,.products,.service-grid,.waste-cols,.row{grid-template-columns:1fr}
+  .waste-cols{gap:28px}
+  .waste-card{padding:26px 22px}
+  .choice{min-height:260px}
+  form{padding:24px}
+  footer .cols{grid-template-columns:1fr}
+  footer .legal a{margin:0 16px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="logo" href="#">
+      <img src="https://www.centribel.com/wp-content/uploads/2024/03/cropped-cropped-CentribelLOGO-elypses.png" alt="Centribel" onerror="this.outerHTML='<span>Centribel</span>'">
+    </a>
+    <nav id="menu">
+      <a href="#deposer">Déposer</a>
+      <a href="#produits">Produits</a>
+      <a href="#services">Services</a>
+      <a href="#centres">Nos centres</a>
+      <a class="btn btn-orange" href="#contact">Demander un devis</a>
+    </nav>
+    <button class="menu-btn" aria-label="Ouvrir le menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Vos déchets de chantier deviennent les matériaux de demain</h1>
+    <p>Depuis 24 ans, Centribel trie et recycle les matériaux de construction à Mariembourg et Chastrès. Pour les pros comme pour les particuliers.</p>
+    <div class="buttons">
+      <a class="btn btn-orange" href="#deposer">Déposer des déchets</a>
+      <a class="btn btn-light" href="#produits">Acheter des matériaux</a>
+    </div>
+  </div>
+</section>
+
+<div class="infobar">
+  <div class="container">
+    <div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span><strong>Lundi au vendredi</strong> · 7h – 12h et 12h30 – 17h</span>
+    </div>
+    <div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span><strong>Mariembourg</strong> & <strong>Chastrès</strong></span>
+    </div>
+    <div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      <a href="tel:+3260311438"><strong>060 31 14 38</strong></a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <h2>Que voulez-vous faire ?</h2>
+    <p class="intro">Vous videz un chantier ou vous en commencez un : on s'occupe des deux.</p>
+    <div class="choose">
+      <a class="choice" href="#deposer" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg')">
+        <div><h3>Je veux me débarrasser de déchets</h3><p>Gravats, terre, déchets verts, PVC, plâtre…</p><span>Voir ce qui est accepté →</span></div>
+      </a>
+      <a class="choice" href="#produits" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/13.jpg')">
+        <div><h3>J'ai besoin de matériaux</h3><p>Granulats recyclés, sable, terre, béton maigre…</p><span>Voir nos produits →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="waste" id="deposer">
+  <div class="container">
+    <h2>Ce qu'on accepte (et ce qu'on refuse)</h2>
+    <p class="intro">Choisissez votre type de déchet. À l'arrivée, on pèse votre véhicule, on contrôle le chargement et on vous indique où déverser. Vous repartez avec votre bon.</p>
+    <div class="pills" id="pills"></div>
+    <div class="waste-card" id="wasteCard"></div>
+    <p class="small">Tarifs sur demande : appelez le 060 31 14 38 ou <a href="#contact">envoyez-nous un message</a>.</p>
+  </div>
+</section>
+
+<section id="produits">
+  <div class="container">
+    <h2>Nos matériaux</h2>
+    <p class="intro">À venir chercher sur place ou livrés sur votre chantier, en benne ou en camion mixer.</p>
+    <div class="products">
+      <div class="product"><h3>Granulats recyclés</h3><p>Concassés de béton, de mixte inerte et de tarmac. Contrôlés et certifiés, parfaits pour vos fondations et sous-fondations.</p></div>
+      <div class="product"><h3>Béton maigre et stabilisé</h3><p>Prêt à l'emploi, fabriqué dans notre centrale à béton de Mariembourg avec des granulats recyclés ou naturels.</p></div>
+      <div class="product"><h3>Pierre naturelle</h3><p>Calcaire concassé tout droit sorti de carrière.</p></div>
+      <div class="product"><h3>Terre</h3><p>Terre de remblai pour vos remblais techniques ou pour niveler un terrain.</p></div>
+      <div class="product"><h3>Sable</h3><p>Sable maçon pour vos mortiers et sable de remblai tamisé pour vos tranchées.</p></div>
+      <div class="product highlight">
+        <h3>Des recyclés certifiés</h3>
+        <p>Nos granulats sont certifiés CE2+ et reconnus « End of Waste ». Une fiche technique ? Demandez-la-nous.</p>
+        <div class="certs">
+          <img src="https://www.centribel.com/wp-content/uploads/2024/10/CE2plusGOOD.png" alt="CE2+" onerror="this.remove()">
+          <img src="https://www.centribel.com/wp-content/uploads/2024/05/EOW.png" alt="End of Waste" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <h2>Nos services</h2>
+    <p class="intro">Dans nos centres ou directement sur votre chantier.</p>
+    <div class="service-grid">
+      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/IMG_20190507_101354-scaled.jpg')"></div><div class="txt"><h3>Concassage</h3><p>On transforme vos gravats en granulats de différents calibres, chez nous ou sur place.</p></div></div>
+      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/13.jpg')"></div><div class="txt"><h3>Criblage</h3><p>Tri des matériaux par taille pour séparer le recyclable et obtenir le bon calibre.</p></div></div>
+      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/received_2757400057847151-scaled.jpeg')"></div><div class="txt"><h3>Pinçage de béton armé</h3><p>Démolition de piliers, poutres et dalles avec très peu de vibrations. Idéal en ville.</p></div></div>
+      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg')"></div><div class="txt"><h3>Livraison</h3><p>Nos produits livrés en benne ou en mixer sur votre chantier. Sur devis.</p></div></div>
+      <div class="service"><div class="photo scale"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#24523a" stroke-width="1.5"><path d="M3 17h18M5 17l2-9h10l2 9M12 4v4M9 4h6"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div><div class="txt"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></div>
+      <div class="service cta"><h3>Un projet en tête ?</h3><p>Dites-nous ce dont vous avez besoin, on vous fait un devis gratuit.</p><a class="btn btn-light" href="#contact">Demander un devis</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="centres">
+  <div class="container">
+    <h2>Nos deux centres</h2>
+    <p class="intro">Deux centres de tri et de recyclage agréés par la Région wallonne, ouverts aux mêmes heures.</p>
+    <div class="centres">
+      <div class="centre">
+        <iframe loading="lazy" title="Carte Mariembourg" src="https://maps.google.com/maps?q=Rue%20Nicolas%20Darche%2018%2C%205660%20Mariembourg&z=14&output=embed"></iframe>
+        <div class="txt">
+          <h3>Mariembourg</h3>
+          <p class="addr">Rue Nicolas Darche 18, 5660 Mariembourg</p>
+          <p><b>Déchets acceptés :</b> tous les types (construction, verts, PVC, industriels, plâtre, béton cellulaire)</p>
+          <p><b>Produits :</b> granulats recyclés, béton maigre et stabilisé, pierre naturelle, terre, sable</p>
+          <p><b>En plus :</b> centrale à béton</p>
+          <p class="certif">Certificats Procertus CE2+ 0965-CPR-AGG 4169 · SSD AGG/4169</p>
+          <div class="actions">
+            <a class="btn btn-green" href="https://www.google.com/maps/dir/?api=1&destination=Rue+Nicolas+Darche+18+5660+Mariembourg" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="btn btn-outline" href="tel:+3260311438">Appeler</a>
+          </div>
+        </div>
+      </div>
+      <div class="centre">
+        <iframe loading="lazy" title="Carte Chastrès" src="https://maps.google.com/maps?q=All%C3%A9e%20des%20Linaires%2017%2C%205650%20Walcourt&z=14&output=embed"></iframe>
+        <div class="txt">
+          <h3>Chastrès</h3>
+          <p class="addr">Allée des Linaires 17, 5650 Chastrès (Walcourt)</p>
+          <p><b>Déchets acceptés :</b> déchets de construction (inertes)</p>
+          <p><b>Produits :</b> granulats recyclés, pierre naturelle, terre, sable</p>
+          <p><b>Sur place :</b> concassage, criblage, pesage</p>
+          <p class="certif">Certificats Procertus CE2+ 0965-CPR-AGG 4170 · SSD AGG/4170</p>
+          <div class="actions">
+            <a class="btn btn-green" href="https://www.google.com/maps/dir/?api=1&destination=All%C3%A9e+des+Linaires+17+5650+Walcourt" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="btn btn-outline" href="tel:+3260311438">Appeler</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <h2>Contactez-nous</h2>
+      <p class="intro">Un devis, une question sur un déchet, une fiche technique ? On vous répond rapidement.</p>
+      <a class="phone" href="tel:+3260311438">060 31 14 38</a>
+      <div class="mails">
+        <p><span>Questions générales</span><a href="mailto:info@centribel.com">info@centribel.com</a></p>
+        <p><span>Devis et tarifs</span><a href="mailto:administratif@centribel.com">administratif@centribel.com</a></p>
+        <p><span>Fiches techniques</span><a href="mailto:david.casier@centribel.com">david.casier@centribel.com</a></p>
+        <p><span>Terres</span><a href="mailto:melissa@centribel.com">melissa@centribel.com</a></p>
+        <p><span>Comptabilité</span><a href="mailto:comptabilite@centribel.com">comptabilite@centribel.com</a></p>
+        <p><span>Bureaux</span>Rue de l'Adoption 61, 5660 Mariembourg</p>
+      </div>
+    </div>
+    <form id="form">
+      <div class="who">
+        <label><input type="radio" name="type" value="Particulier" checked><span>Particulier</span></label>
+        <label><input type="radio" name="type" value="Professionnel"><span>Professionnel</span></label>
+      </div>
+      <div class="row">
+        <div class="field"><label for="nom">Nom *</label><input id="nom" required></div>
+        <div class="field"><label for="prenom">Prénom</label><input id="prenom"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="email">E-mail *</label><input id="email" type="email" required></div>
+        <div class="field"><label for="tel">Téléphone</label><input id="tel" type="tel"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="societe">Société</label><input id="societe"></div>
+        <div class="field"><label for="raison">Votre demande</label>
+          <select id="raison"><option>Devis gratuit</option><option>Question sur un produit ou un service</option><option>Plus d'informations</option><option>Fiche technique</option><option>Rendez-vous</option></select></div>
+      </div>
+      <div class="field"><label>Ça concerne</label>
+        <div class="checks">
+          <label><input type="checkbox" value="Évacuation de déchets"><span>Évacuation de déchets</span></label>
+          <label><input type="checkbox" value="Granulats recyclés"><span>Granulats recyclés</span></label>
+          <label><input type="checkbox" value="Béton maigre"><span>Béton maigre</span></label>
+          <label><input type="checkbox" value="Pierre naturelle"><span>Pierre naturelle</span></label>
+          <label><input type="checkbox" value="Sable"><span>Sable</span></label>
+          <label><input type="checkbox" value="Terre"><span>Terre</span></label>
+          <label><input type="checkbox" value="Concassage / criblage"><span>Concassage / criblage</span></label>
+          <label><input type="checkbox" value="Pinçage de béton"><span>Pinçage</span></label>
+          <label><input type="checkbox" value="Livraison"><span>Livraison</span></label>
+        </div>
+      </div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" rows="4" placeholder="Quantités, adresse du chantier, délai…"></textarea></div>
+      <label class="agree"><input type="checkbox" id="rgpd">J'accepte que Centribel conserve ces informations pour répondre à ma demande.</label>
+      <button class="btn btn-orange" type="submit">Envoyer ma demande</button>
+      <p id="formMsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <img class="logo-white" src="https://www.centribel.com/wp-content/uploads/2024/02/Logo-White.png" alt="Centribel" onerror="this.remove()">
+        <p>Tri et recyclage de matériaux de construction. Acteur de l'économie circulaire depuis 24 ans.</p>
+      </div>
+      <div><h4>Horaires</h4><p>Lundi au vendredi<br>7h – 12h et 12h30 – 17h</p></div>
+      <div><h4>Contact</h4><a href="tel:+3260311438">060 31 14 38</a><a href="mailto:info@centribel.com">info@centribel.com</a><a href="https://www.facebook.com/profile.php?id=100063708365763" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year"></span> Centribel</span>
+      <span><a href="https://www.centribel.com/rgpd">Mentions légales et RGPD</a><a href="https://www.centribel.com/cgdventes">Conditions générales de vente</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const yes='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f8a4c" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>';
+const no='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4472f" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const waste=[
+ {name:"Construction",where:"Mariembourg et Chastrès",
+  ok:["Béton","Tarmac sans goudron","Empierrement","Maçonnerie propre, sans fines","Déchets de sciage de pierre","Mélange béton et maçonnerie","Terre de déblais"],
+  no:["Bois, papier, carton","Ordures ménagères","Matériaux contaminés","Béton cellulaire mélangé","Verre et plâtre","Produits chimiques","Amiante","Enrobés goudronneux"],
+  extra:'Pour la terre de déblais, la traçabilité est obligatoire (AGW du 05/07/2018). <a href="https://www.centribel.com/wp-content/uploads/2025/05/centribel-evacuation-de-terre-explication.pdf" target="_blank" rel="noopener">Lire la fiche explicative</a>'},
+ {name:"Déchets verts",where:"Mariembourg uniquement",
+  ok:["Souches sans terre","Paille","Tontes de pelouse","Tailles de haies et feuilles","Branches de moins de 10 cm","Roseaux"],
+  no:["Déjections et litières animales","Emballages","Déchets agricoles","Fruits et légumes","Racines et souches avec terre","Déchets non compostables ou dangereux"]},
+ {name:"PVC",where:"Mariembourg uniquement",
+  ok:["Goulottes à câbles","Portes et fenêtres sans vitrage","Stores et volets roulants sans câblage","Surtout du PVC blanc (autres couleurs possibles)"],
+  no:["Tuyaux","Bois","Vitrages","Plastiques souillés","Déchets dangereux","Lamelles de piscine avec attaches"]},
+ {name:"Industriels",where:"Mariembourg uniquement",
+  ok:["Isolants","Tuyaux PVC, PP, HDPE","Plâtre mélangé","Déchets en mélange","Lattis de toiture","Encombrants (fauteuils, matelas…)"],
+  no:["Bois traité au carbonyle","Amiante","Aérosols et peintures","Traverses de chemin de fer","Bonbonnes de gaz","Déchets en poudre, charbon"]},
+ {name:"Plâtre",where:"Mariembourg uniquement",
+  ok:["Plâtre pur en blocs","Plaques blanches (standard)","Plaques vertes (hydrofuges)","Plaques roses (incombustibles)","Plaques bleues (insonorisantes)"],
+  no:["Rails en métal, PVC ou alu","Plâtre collé à du bois ou du plastique","Plâtre renforcé (fibres, polystyrène…)","Poudres et colles","Gravats, béton cellulaire"]},
+ {name:"Béton cellulaire",where:"Mariembourg uniquement",
+  ok:["Blocs de béton cellulaire, armés ou non"],
+  no:["Plâtre","Poudres en grande quantité","Panneaux de fibres de bois, paille ou fibrociment","Déchets dangereux"]}
+];
+const pills=document.getElementById('pills'),card=document.getElementById('wasteCard');
+function showWaste(i){
+  [...pills.children].forEach((b,j)=>b.classList.toggle('active',i===j));
+  const w=waste[i];
+  card.innerHTML=`<span class="waste-where">À déposer à ${w.where}</span>
+  <div class="waste-cols">
+    <div><h3>On accepte</h3><ul>${w.ok.map(x=>`<li>${yes}${x}</li>`).join('')}</ul></div>
+    <div><h3>On refuse</h3><ul>${w.no.map(x=>`<li>${no}${x}</li>`).join('')}</ul></div>
+  </div>${w.extra?`<div class="waste-extra">${w.extra}</div>`:''}`;
+}
+waste.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.name;b.onclick=()=>showWaste(i);pills.appendChild(b)});
+showWaste(0);
+
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').classList.remove('open'));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+document.getElementById('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value, msg=document.getElementById('formMsg');
+  if(!v('nom')||!v('email')||!document.getElementById('rgpd').checked){msg.style.color='#c4472f';msg.textContent="Indiquez au moins votre nom et votre e-mail, et cochez l'accord.";return}
+  const sujets=[...document.querySelectorAll('.checks input:checked')].map(c=>c.value).join(', ')||'-';
+  const body=`${document.querySelector('input[name=type]:checked').value}\n${v('nom')} ${v('prenom')}\nSociété : ${v('societe')||'-'}\nE-mail : ${v('email')}\nTéléphone : ${v('tel')||'-'}\nConcerne : ${sujets}\n\n${v('msg')}`;
+  location.href=`mailto:info@centribel.com?subject=${encodeURIComponent(v('raison')+' - '+v('nom'))}&body=${encodeURIComponent(body)}`;
+  msg.style.color='#2f8a4c';msg.textContent="Votre messagerie s'ouvre avec la demande prête à envoyer.";
+};
+</script>
+</body>
+</html>
