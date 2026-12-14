@@ -912,9 +912,9 @@ function drawScene(i){
   const K=1.25;
   let html=s.layers.map((l,k)=>{
     const core=s.trench&&!l.full;
-    return `<div class="stratum grow" data-k="${k}" style="height:${l.h*K}px;background-image:${core?bg('soil',600):bg(l.t,600)};animation-delay:${k*.1}s">${core?`<div class="core" style="background-image:${bg(l.t,500)}"></div>`:''}<span class="tag">${l.n}</span></div>`;
+    return `<div class="stratum grow" data-k="${k}" style="height:${l.h*K}px;${core&&l.t==='sand'?'align-items:flex-start;padding-top:8px;':''}background-image:${core?bg('soil',600):bg(l.t,600)};animation-delay:${k*.1}s">${core?`<div class="core" style="background-image:${bg(l.t,500)}"></div>`:''}<span class="tag">${l.n}</span></div>`;
   }).join('');
-  if(s.trench){const top=(s.layers[0].h+s.layers[1].h+s.layers[2].h*.62)*K-28;html+=`<div class="pipe grow" style="top:${top}px;animation-delay:.5s"></div>`}
+  if(s.trench){const top=(s.layers[0].h+s.layers[1].h+s.layers[2].h*.7)*K-28;html+=`<div class="pipe grow" style="top:${top}px;animation-delay:.5s"></div>`}
   $('#strata').innerHTML=html;
   $('#legend').innerHTML=s.layers.map((l,k)=>`<div class="leg" data-k="${k}"><span class="sw" style="background-image:${bg(l.t,200)}"></span><div><b>${l.n}</b><small>${l.d}</small>${l.p?`<span class="ours">${P[l.p]} · disponible chez Centribel</span>`:''}</div></div>`).join('');
   const hl=k=>{act=k;$$('.stratum').forEach(e=>{const on=+e.dataset.k===k;e.classList.toggle('on',on);e.classList.toggle('dim',k>=0&&!on)});$$('.leg').forEach(e=>e.classList.toggle('on',+e.dataset.k===k))};
