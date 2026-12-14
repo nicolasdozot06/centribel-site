@@ -8,160 +8,289 @@
 <link rel="icon" href="https://www.centribel.com/wp-content/uploads/2024/03/cropped-cropped-cropped-CentribelLOGO-elypses-270x270.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#24523a; --green-dark:#173826; --green-soft:#e6eee7;
+  --green:#2f8a3b; --green-mid:#22662c; --green-dark:#143a1d; --green-soft:#e7f1e6; --lime:#8cc63f;
   --orange:#e57f24; --orange-dark:#c96912;
-  --sand:#f6f2eb; --text:#22261f; --grey:#5d6358; --white:#fff;
-  --radius:16px;
+  --sand:#f6f2eb; --text:#20241e; --grey:#5d6358;
+  --radius:18px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--white)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:#fff;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 .container{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:"Barlow",system-ui,sans-serif;font-weight:700;line-height:1.12;color:var(--green-dark)}
-h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+h1,h2,h3{font-family:"Barlow",system-ui,sans-serif;font-weight:700;line-height:1.1;color:var(--green-dark)}
+h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:14px}
 h3{font-size:22px;font-weight:600}
-.intro{max-width:620px;color:var(--grey);margin-bottom:40px}
-section{padding:96px 0}
+.kicker{font-family:"Barlow";font-weight:600;color:var(--green);font-size:17px;margin-bottom:6px;display:block}
+.intro{max-width:640px;color:var(--grey);margin-bottom:44px}
+section{padding:110px 0;position:relative}
 
-.btn{display:inline-block;font-family:"Barlow",sans-serif;font-weight:600;font-size:17px;padding:14px 26px;border-radius:50px;text-decoration:none;transition:background .2s,transform .2s;border:0;cursor:pointer}
-.btn:hover{transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:"Barlow",sans-serif;font-weight:600;font-size:17px;padding:15px 28px;border-radius:50px;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
 .btn-orange{background:var(--orange);color:#fff}
 .btn-orange:hover{background:var(--orange-dark)}
 .btn-light{background:#fff;color:var(--green-dark)}
-.btn-light:hover{background:var(--green-soft)}
 .btn-green{background:var(--green);color:#fff}
-.btn-green:hover{background:var(--green-dark)}
+.btn-green:hover{background:var(--green-mid)}
+.btn-outline{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn-outline:hover{background:var(--green-soft)}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 12px rgba(0,0,0,.06)}
-header .container{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
-.logo img{height:50px;width:auto}
-.logo span{font-family:"Barlow";font-weight:700;font-size:26px;color:var(--green)}
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,box-shadow .4s,height .4s}
+header .container{display:flex;align-items:center;justify-content:space-between;height:88px;gap:20px;transition:height .4s var(--ease)}
+header .logo{background:#fff;border-radius:12px;padding:6px 12px;transition:padding .4s}
+header .logo img{height:44px;width:auto;transition:height .4s}
 nav{display:flex;align-items:center;gap:30px}
-nav a{text-decoration:none;font-weight:600;color:var(--text)}
-nav a:hover{color:var(--green)}
-nav .btn{color:#fff;padding:11px 20px;font-size:16px}
-.menu-btn{display:none;background:none;border:0;font-size:28px;cursor:pointer;color:var(--green-dark)}
+nav a{text-decoration:none;font-weight:600;color:#fff;position:relative;transition:color .3s}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+nav .btn{padding:11px 22px;font-size:16px;color:#fff}
+header.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+header.scrolled .container{height:72px}
+header.scrolled .logo{padding:2px 0}
+header.scrolled .logo img{height:40px}
+header.scrolled nav a:not(.btn){color:var(--text)}
+.menu-btn{display:none;background:#fff;border:0;width:46px;height:46px;border-radius:12px;cursor:pointer}
+.menu-btn span{display:block;height:2px;background:var(--green-dark);margin:5px 12px;transition:.3s}
 
-/* hero */
-.hero{position:relative;min-height:600px;display:flex;align-items:center;color:#fff;background:#2c3a30 url("https://www.centribel.com/wp-content/uploads/2025/05/Centribel-concasseur-1-scaled.jpg") center/cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,35,24,.85) 0%,rgba(15,35,24,.55) 55%,rgba(15,35,24,.15) 100%)}
-.hero .container{position:relative;width:100%}
-.hero h1{color:#fff;font-size:clamp(38px,5.4vw,64px);max-width:680px;margin-bottom:20px}
-.hero p{font-size:20px;max-width:540px;opacity:.92;margin-bottom:32px}
-.hero .buttons{display:flex;gap:14px;flex-wrap:wrap}
+/* ---------- hero ---------- */
+.hero{height:100vh;min-height:640px;max-height:980px;display:flex;align-items:center;color:#fff;overflow:hidden;padding:0;background:#1d2a21}
+.hero-bg{position:absolute;inset:-6%;background:url("https://www.centribel.com/wp-content/uploads/2025/05/Centribel-concasseur-1-scaled.jpg") center/cover;animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(12,32,18,.9) 0%,rgba(12,32,18,.6) 50%,rgba(12,32,18,.1) 100%)}
+.hero .container{position:relative;z-index:2;width:100%;padding-top:60px}
+.hero .tagline{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);padding:8px 16px;border-radius:50px;font-weight:600;font-size:15px;margin-bottom:26px}
+.hero .tagline i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(140,198,63,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(140,198,63,0)}100%{box-shadow:0 0 0 0 rgba(140,198,63,0)}}
+.hero h1{color:#fff;font-size:clamp(42px,6vw,76px);max-width:760px;margin-bottom:24px;font-weight:800}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w span{display:inline-block;transform:translateY(110%);animation:wordUp .9s var(--ease) forwards}
+.hero h1 .hl{color:var(--lime)}
+@keyframes wordUp{to{transform:none}}
+.hero p{font-size:20px;max-width:540px;opacity:0;margin-bottom:34px;animation:fadeUp .9s var(--ease) 1s forwards}
+.hero .buttons{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s var(--ease) 1.2s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;bottom:34px;left:50%;z-index:2;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:20px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
 
-/* info bar */
-.infobar{background:var(--green);color:#fff}
-.infobar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px 40px;padding-top:22px;padding-bottom:22px}
-.infobar div{display:flex;gap:12px;align-items:center}
-.infobar svg{flex-shrink:0;opacity:.85}
-.infobar strong{font-family:"Barlow";font-weight:600}
-.infobar a{text-decoration:none}
+/* ---------- marquee ---------- */
+.marquee{background:var(--green);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:0;animation:marquee 40s linear infinite}
+.marquee span{font-family:"Barlow";font-weight:600;font-size:20px;padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+.marquee span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
-/* choose */
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(2){transition-delay:.1s}.stagger.in>*:nth-child(3){transition-delay:.2s}.stagger.in>*:nth-child(4){transition-delay:.3s}.stagger.in>*:nth-child(5){transition-delay:.4s}.stagger.in>*:nth-child(6){transition-delay:.5s}
+
+/* ---------- choose ---------- */
 .choose{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.choice{position:relative;border-radius:var(--radius);overflow:hidden;min-height:340px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;background:#33413a center/cover}
-.choice::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,25,16,.88) 0%,rgba(10,25,16,.2) 65%);transition:background .3s}
-.choice:hover::before{background:linear-gradient(0deg,rgba(10,25,16,.92) 0%,rgba(10,25,16,.35) 80%)}
-.choice div{position:relative;padding:32px}
-.choice h3{color:#fff;font-size:30px;margin-bottom:6px}
-.choice p{opacity:.9;margin-bottom:14px}
-.choice span{font-family:"Barlow";font-weight:600;color:#ffc58f}
+.choice{position:relative;border-radius:var(--radius);overflow:hidden;min-height:400px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;background:#2b3a30}
+.choice .img{position:absolute;inset:0;background:center/cover;transition:transform 1.2s var(--ease)}
+.choice:hover .img{transform:scale(1.08)}
+.choice::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,26,14,.92) 0%,rgba(8,26,14,.15) 70%)}
+.choice div{position:relative;z-index:2;padding:36px}
+.choice h3{color:#fff;font-size:32px;margin-bottom:8px}
+.choice p{opacity:.9;margin-bottom:16px;max-width:380px}
+.choice .go{font-family:"Barlow";font-weight:600;display:inline-flex;align-items:center;gap:10px;color:#fff;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);padding:10px 18px;border-radius:50px;transition:background .3s}
+.choice:hover .go{background:var(--orange)}
 
-/* waste */
+/* ---------- search + waste ---------- */
 .waste{background:var(--sand)}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.pills button{font-family:"Barlow";font-weight:600;font-size:16px;padding:11px 20px;border-radius:50px;border:0;background:#fff;color:var(--text);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.pills button:hover{background:var(--green-soft)}
+.search{position:relative;max-width:720px;margin-bottom:50px}
+.search input{width:100%;font:20px "Source Sans 3",sans-serif;padding:22px 26px 22px 64px;border-radius:60px;border:0;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.08);color:var(--text);transition:box-shadow .3s}
+.search input:focus{outline:none;box-shadow:0 10px 40px rgba(0,0,0,.1),0 0 0 3px var(--lime)}
+.search svg{position:absolute;left:24px;top:24px}
+.results{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.res{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 20px;animation:fadeUp .4s var(--ease) both;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.res .ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.res.ok .ic{background:#dcefd9}.res.no .ic{background:#f7ddd6}.res.unk .ic{background:#fdebd6}
+.res b{font-family:"Barlow";font-weight:600;font-size:18px}
+.res small{display:block;color:var(--grey);font-size:15px}
+.hints{font-size:15px;color:var(--grey);margin-top:12px}
+.hints button{background:none;border:0;color:var(--green);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:0 4px}
+
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.pills button{font-family:"Barlow";font-weight:600;font-size:16px;padding:11px 20px;border-radius:50px;border:0;background:#fff;color:var(--text);cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.pills button:hover{transform:translateY(-2px)}
 .pills button.active{background:var(--green);color:#fff}
-.waste-card{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
-.waste-where{display:inline-block;background:var(--green-soft);color:var(--green-dark);font-weight:600;padding:6px 14px;border-radius:50px;font-size:15px;margin-bottom:26px}
+.waste-card{background:#fff;border-radius:var(--radius);padding:42px;box-shadow:0 10px 40px rgba(0,0,0,.05);min-height:420px}
+.waste-where{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green-dark);font-weight:600;padding:7px 15px;border-radius:50px;font-size:15px;margin-bottom:26px}
 .waste-cols{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.waste-cols h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.waste-cols h3{margin-bottom:14px}
 .waste-cols ul{list-style:none}
-.waste-cols li{display:flex;gap:12px;align-items:flex-start;padding:6px 0}
+.waste-cols li{display:flex;gap:12px;align-items:flex-start;padding:6px 0;opacity:0;transform:translateX(-12px);animation:slideIn .45s var(--ease) forwards}
 .waste-cols li svg{flex-shrink:0;margin-top:5px}
+@keyframes slideIn{to{opacity:1;transform:none}}
 .waste-extra{margin-top:28px;background:#fff7ef;border-radius:12px;padding:16px 20px;font-size:16px}
 .waste-extra a{color:var(--orange-dark);font-weight:600}
 .small{font-size:16px;color:var(--grey);margin-top:20px}
 .small a{color:var(--green);font-weight:600}
 
-/* products */
+/* ---------- journey ---------- */
+.journey{background:var(--green-dark);color:#fff;overflow:hidden}
+.journey h2{color:#fff}.journey .intro{color:#b9cfbe}.journey .kicker{color:var(--lime)}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.track-line{position:absolute;top:58px;left:10%;right:10%;height:4px;background:rgba(255,255,255,.12);border-radius:4px}
+.track-line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--lime),var(--orange));border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform 2.6s var(--ease)}
+.journey.in .track-line i{transform:scaleX(1)}
+.step{text-align:center;position:relative}
+.step .bubble{width:118px;height:118px;border-radius:50%;background:#1d4a27;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;position:relative;border:3px solid rgba(255,255,255,.1);transition:background .5s,border-color .5s,transform .5s var(--ease)}
+.step .bubble svg path,.step .bubble svg circle,.step .bubble svg rect,.step .bubble svg polyline{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.4s ease}
+.journey.in .step .bubble svg *{stroke-dashoffset:0}
+.journey.in .step .bubble{background:#25612f;border-color:var(--lime)}
+.step h3{color:#fff;font-size:21px;margin-bottom:6px}
+.step p{color:#b9cfbe;font-size:16px}
+.step{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.journey.in .step{opacity:1;transform:none}
+.journey.in .step:nth-child(3){transition-delay:.4s}.journey.in .step:nth-child(3) .bubble{transition-delay:.4s}.journey.in .step:nth-child(3) svg *{transition-delay:.5s}
+.journey.in .step:nth-child(4){transition-delay:.9s}.journey.in .step:nth-child(4) .bubble{transition-delay:.9s}.journey.in .step:nth-child(4) svg *{transition-delay:1s}
+.journey.in .step:nth-child(5){transition-delay:1.4s}.journey.in .step:nth-child(5) .bubble{transition-delay:1.4s}.journey.in .step:nth-child(5) svg *{transition-delay:1.5s}
+.journey.in .step:nth-child(6){transition-delay:1.9s}.journey.in .step:nth-child(6) .bubble{transition-delay:1.9s}.journey.in .step:nth-child(6) svg *{transition-delay:2s}
+.loop-note{margin-top:56px;display:flex;align-items:center;gap:18px;justify-content:center;color:#d6e6d9;font-size:18px;text-align:center}
+.loop-note svg{animation:spin 8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- coupe ---------- */
+.coupe-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.scenes{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.scenes button{font-family:"Barlow";font-weight:600;font-size:16px;padding:11px 20px;border-radius:50px;border:0;background:var(--sand);cursor:pointer;transition:.3s}
+.scenes button.active{background:var(--green-dark);color:#fff}
+.coupe{background:linear-gradient(#dff0fb,#f3f9fd 60%);border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.coupe svg{display:block;width:100%;height:auto}
+.coupe .layer{cursor:pointer;transition:filter .3s,opacity .3s}
+.coupe .layer.dim{opacity:.35}
+.coupe .layer.on{filter:drop-shadow(0 0 6px rgba(229,127,36,.8))}
+.coupe .lay-in{animation:layIn .7s var(--ease) both}
+@keyframes layIn{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.coupe .lbl{font:600 17px "Barlow",sans-serif;fill:#fff;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:3px}
+.legend{display:flex;flex-direction:column;gap:10px}
+.leg{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--sand);cursor:pointer;transition:background .3s,transform .3s;border:2px solid transparent}
+.leg:hover,.leg.on{background:#fff;border-color:var(--orange);transform:translateX(4px)}
+.leg .sw{width:42px;height:42px;border-radius:10px;flex-shrink:0;overflow:hidden}
+.leg .sw svg{width:100%;height:100%}
+.leg b{font-family:"Barlow";font-weight:600;font-size:17px;display:block;line-height:1.2}
+.leg small{color:var(--grey);font-size:14.5px;line-height:1.35;display:block}
+.leg .ours{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--green);padding:2px 9px;border-radius:20px;margin-top:5px}
+.coupe-note{font-size:14px;color:var(--grey);margin-top:12px}
+
+/* ---------- products ---------- */
+.products-sec{background:var(--sand)}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.product{background:var(--sand);border-radius:var(--radius);padding:30px}
+.product{background:#fff;border-radius:var(--radius);padding:30px;transition:transform .4s var(--ease),box-shadow .4s;position:relative;overflow:hidden}
+.product:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.product .tex{height:90px;border-radius:12px;margin-bottom:20px;overflow:hidden}
+.product .tex svg{width:100%;height:100%;transition:transform 1s var(--ease)}
+.product:hover .tex svg{transform:scale(1.15)}
 .product h3{margin-bottom:8px}
 .product p{color:var(--grey);font-size:17px}
-.product.highlight{background:var(--green);color:#fff}
+.product.highlight{background:var(--green-dark);color:#fff}
 .product.highlight h3{color:#fff}
-.product.highlight p{color:#dfe9e1}
-.certs{display:flex;gap:12px;margin-top:18px}
-.certs img{height:58px;width:auto;background:#fff;border-radius:8px;padding:5px}
+.product.highlight p{color:#cfe0d3}
+.certs{display:flex;gap:12px;margin-top:20px}
+.certs img{height:62px;width:auto;background:#fff;border-radius:8px;padding:5px}
 
-/* services */
-.services{background:var(--sand)}
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.calc-in{background:#fff;padding:44px}
+.calc-out{background:linear-gradient(150deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:44px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.calc-out::after{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.05)}
+.mat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px}
+.mat label{cursor:pointer;position:relative}
+.mat input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+.mat span{display:block;padding:12px 14px;border-radius:12px;background:var(--sand);font-weight:600;font-size:16px;transition:.25s}
+.mat input:checked+span{background:var(--green-soft);box-shadow:inset 0 0 0 2px var(--green);color:var(--green-dark)}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dim label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.dim .box{display:flex;align-items:center;background:var(--sand);border-radius:12px;padding:0 14px}
+.dim input{width:100%;border:0;background:none;font:600 20px "Barlow",sans-serif;padding:13px 0;color:var(--text)}
+.dim input:focus{outline:none}
+.dim .box:focus-within{box-shadow:0 0 0 2px var(--green)}
+.dim em{font-style:normal;color:var(--grey);font-size:15px}
+.calc-out .big{font-family:"Barlow";font-weight:800;font-size:clamp(54px,6vw,78px);line-height:1;margin:8px 0 4px;color:#fff}
+.calc-out .big small{font-size:.4em;font-weight:600;margin-left:6px}
+.calc-out .lbl2{color:#c9ddcd;font-size:16px}
+.calc-out .row2{display:flex;gap:40px;margin-top:26px}
+.calc-out .row2 b{font-family:"Barlow";font-size:30px;display:block}
+.calc-out .tip{font-size:14px;color:#b8d0bd;margin-top:26px}
+.calc-out .btn{margin-top:22px;align-self:flex-start;position:relative;z-index:1}
+
+/* ---------- services ---------- */
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.service{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.04)}
-.service .photo{height:210px;background:#cfd6cc center/cover}
+.service{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.05);transition:transform .4s var(--ease),box-shadow .4s}
+.service:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.service .photo{height:220px;background:#cfd6cc;overflow:hidden}
+.service .photo div{height:100%;background:center/cover;transition:transform 1s var(--ease)}
+.service:hover .photo div{transform:scale(1.1)}
 .service .photo.scale{display:flex;align-items:center;justify-content:center;background:var(--green-soft)}
-.service div.txt{padding:24px 26px 28px}
+.service .txt{padding:24px 26px 28px}
 .service h3{margin-bottom:6px}
 .service p{color:var(--grey);font-size:17px}
 .service.cta{background:var(--orange);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:34px}
-.service.cta h3{color:#fff;font-size:28px;margin-bottom:10px}
+.service.cta h3{color:#fff;font-size:30px;margin-bottom:10px}
 .service.cta p{color:#fff;opacity:.92;margin-bottom:22px}
 
-/* centres */
+/* ---------- centres ---------- */
+.centres-sec{background:var(--sand)}
 .centres{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.centre{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.07)}
-.centre iframe{width:100%;height:240px;border:0;display:block;background:var(--green-soft)}
+.centre{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.07);transition:transform .4s var(--ease)}
+.centre:hover{transform:translateY(-4px)}
+.centre iframe{width:100%;height:250px;border:0;display:block;background:var(--green-soft);filter:saturate(.85)}
 .centre .txt{padding:28px 30px 32px}
-.centre h3{font-size:28px;margin-bottom:4px}
+.centre h3{font-size:30px;margin-bottom:4px}
 .centre .addr{color:var(--grey);margin-bottom:18px}
 .centre p{font-size:17px;margin-bottom:8px}
-.centre p b{font-weight:600}
+.centre .open{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:5px 12px;border-radius:50px;margin-bottom:16px}
+.centre .open i{width:8px;height:8px;border-radius:50%}
+.open.yes{background:#dcefd9;color:#1d5a26}.open.yes i{background:#2f8a3b;animation:pulse 2s infinite}
+.open.no{background:#f1ece4;color:#6b5f50}.open.no i{background:#a89a87}
 .centre .certif{font-size:14px;color:var(--grey);margin-top:14px}
 .centre .actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .centre .actions .btn{font-size:16px;padding:11px 20px}
-.btn-outline{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
-.btn-outline:hover{background:var(--green-soft)}
 
-/* contact */
+/* ---------- contact ---------- */
 .contact{background:var(--green-dark);color:#fff}
-.contact h2{color:#fff}
+.contact h2{color:#fff}.contact .kicker{color:var(--lime)}
 .contact .intro{color:#c9d8cd}
 .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
-.phone{font-family:"Barlow";font-weight:700;font-size:40px;text-decoration:none;color:#fff;display:block;margin-bottom:28px}
+.phone{font-family:"Barlow";font-weight:800;font-size:44px;text-decoration:none;color:#fff;display:inline-block;margin-bottom:28px;transition:color .3s}
+.phone:hover{color:var(--lime)}
 .mails p{margin-bottom:14px;font-size:17px}
 .mails span{display:block;color:#9fb8a6;font-size:15px}
 .mails a{color:#fff;text-decoration:none;font-weight:600}
-.mails a:hover{color:#ffc58f}
-form{background:#fff;color:var(--text);border-radius:var(--radius);padding:36px}
+.mails a:hover{color:var(--lime)}
+form{background:#fff;color:var(--text);border-radius:var(--radius);padding:38px}
 .who{display:flex;gap:10px;margin-bottom:22px}
 .who label{cursor:pointer;position:relative}
-.who input{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px}
-.who span{display:inline-block;padding:10px 20px;border-radius:50px;background:var(--sand);font-weight:600}
+.who input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+.who span{display:inline-block;padding:10px 20px;border-radius:50px;background:var(--sand);font-weight:600;transition:.25s}
 .who input:checked+span{background:var(--green);color:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:16px}
-.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;font:17px "Source Sans 3",sans-serif;padding:12px 14px;border:0;border-radius:10px;background:var(--sand);color:var(--text)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green)}
+.field>label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:17px "Source Sans 3",sans-serif;padding:13px 15px;border:0;border-radius:10px;background:var(--sand);color:var(--text);transition:box-shadow .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:0 0 0 2px var(--green)}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .checks label{cursor:pointer;font-size:15px;position:relative}
-.checks input{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px}
-.checks span{display:inline-block;padding:7px 14px;border-radius:50px;background:var(--sand)}
+.checks input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+.checks span{display:inline-block;padding:7px 14px;border-radius:50px;background:var(--sand);transition:.25s}
 .checks input:checked+span{background:var(--green-soft);color:var(--green-dark);font-weight:600;box-shadow:inset 0 0 0 2px var(--green)}
 .agree{display:flex;gap:10px;font-size:15px;color:var(--grey);margin:6px 0 22px}
 .agree input{margin-top:5px;accent-color:var(--green)}
 #formMsg{margin-top:14px;font-size:16px}
 
-footer{background:#10281b;color:#a9bfae;padding:56px 0 28px;font-size:16px}
+footer{background:#0d2414;color:#a9bfae;padding:60px 0 28px;font-size:16px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
 footer h4{font-family:"Barlow";color:#fff;font-size:18px;margin-bottom:12px}
 footer a{color:#a9bfae;text-decoration:none;display:block;margin-bottom:6px}
@@ -170,85 +299,146 @@ footer .logo-white{height:52px;width:auto;margin-bottom:14px}
 footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 footer .legal a{display:inline;margin-left:20px}
 
+.totop{position:fixed;right:22px;bottom:22px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.2);transform:scale(0);transition:transform .4s var(--ease)}
+.totop.show{transform:scale(1)}
+
 @media (max-width:980px){
-  nav{display:none;position:absolute;top:80px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 24px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 24px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
   nav.open{display:flex}
-  nav a{padding:14px 0}
-  nav .btn{text-align:center;margin-top:10px}
+  nav a,header.scrolled nav a:not(.btn){color:var(--text);padding:14px 0}
+  nav .btn{justify-content:center;margin-top:10px}
   .menu-btn{display:block}
   .products,.service-grid{grid-template-columns:1fr 1fr}
-  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .contact-grid,.coupe-wrap,.calc{grid-template-columns:1fr}
+  .track{grid-template-columns:1fr;gap:26px}
+  .track-line{left:58px;right:auto;top:20px;bottom:20px;width:4px;height:auto}
+  .track-line i{transform:scaleY(0);transform-origin:top}
+  .journey.in .track-line i{transform:scaleY(1)}
+  .step{display:grid;grid-template-columns:118px 1fr;gap:22px;text-align:left;align-items:center}
+  .step .bubble{margin:0}
 }
 @media (max-width:680px){
   body{font-size:17px}
-  section{padding:70px 0}
-  .hero{min-height:520px}
-  .choose,.centres,.products,.service-grid,.waste-cols,.row{grid-template-columns:1fr}
-  .waste-cols{gap:28px}
-  .waste-card{padding:26px 22px}
-  .choice{min-height:260px}
+  section{padding:76px 0}
+  .choose,.centres,.products,.service-grid,.waste-cols,.row,.dims{grid-template-columns:1fr}
+  .waste-card,.calc-in,.calc-out{padding:26px 22px}
+  .choice{min-height:300px}
   form{padding:24px}
+  .step{grid-template-columns:84px 1fr}
+  .step .bubble{width:84px;height:84px}.step .bubble svg{width:40px;height:40px}
+  .track-line{left:41px}
+  .search input{font-size:17px;padding:18px 20px 18px 54px}
+  .search svg{left:20px;top:19px}
   footer .cols{grid-template-columns:1fr}
   footer .legal a{margin:0 16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.stagger>*,.step{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<header>
+<!-- motifs réutilisés pour les textures de matériaux -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="p-gravel" width="40" height="30" patternUnits="userSpaceOnUse">
+      <rect width="40" height="30" fill="#9a958b"/>
+      <ellipse cx="6" cy="6" rx="5" ry="4" fill="#bdb8ad"/><ellipse cx="22" cy="9" rx="6" ry="4.5" fill="#7f7a70"/><ellipse cx="34" cy="5" rx="4" ry="3" fill="#c9c4b9"/>
+      <ellipse cx="12" cy="20" rx="6" ry="4" fill="#d1ccc1"/><ellipse cx="29" cy="22" rx="5" ry="4" fill="#a8a398"/><ellipse cx="3" cy="27" rx="3" ry="2.5" fill="#86817a"/>
+      <ellipse cx="38" cy="17" rx="3" ry="2.5" fill="#6f6a62"/><ellipse cx="20" cy="27" rx="3" ry="2" fill="#bfb9ae"/>
+    </pattern>
+    <pattern id="p-recy" width="44" height="32" patternUnits="userSpaceOnUse">
+      <rect width="44" height="32" fill="#8e8f88"/>
+      <polygon points="2,4 10,2 12,9 5,11" fill="#c2c3bc"/><polygon points="16,6 26,3 28,11 18,13" fill="#a3a49c"/><polygon points="32,2 41,4 39,11 31,9" fill="#b8826a"/>
+      <polygon points="6,16 14,15 15,22 7,24" fill="#b9bab3"/><polygon points="20,17 30,16 31,25 21,26" fill="#d0d1ca"/><polygon points="35,15 42,17 41,24 34,23" fill="#767770"/>
+      <polygon points="1,27 8,26 8,31 2,31" fill="#a87763"/><polygon points="12,27 19,28 18,32 12,32" fill="#c5c6bf"/><polygon points="26,28 33,27 34,32 26,32" fill="#9b9c95"/>
+    </pattern>
+    <pattern id="p-stone" width="40" height="30" patternUnits="userSpaceOnUse">
+      <rect width="40" height="30" fill="#b9b4a6"/>
+      <polygon points="3,3 12,2 13,10 4,11" fill="#dcd8cc"/><polygon points="18,4 27,3 29,12 19,12" fill="#cfcabd"/><polygon points="32,3 39,5 38,12 31,11" fill="#e6e2d7"/>
+      <polygon points="5,16 15,15 16,24 6,25" fill="#d8d3c6"/><polygon points="21,17 30,16 31,25 22,26" fill="#a39e90"/><polygon points="34,17 40,18 40,26 34,25" fill="#ccc7ba"/>
+    </pattern>
+    <pattern id="p-sand" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#e3c98f"/>
+      <circle cx="3" cy="3" r="1" fill="#c9a865"/><circle cx="11" cy="5" r=".9" fill="#f2deb0"/><circle cx="7" cy="11" r="1" fill="#b89557"/><circle cx="14" cy="13" r=".8" fill="#c9a865"/><circle cx="2" cy="14" r=".7" fill="#f2deb0"/>
+    </pattern>
+    <pattern id="p-earth" width="50" height="40" patternUnits="userSpaceOnUse">
+      <rect width="50" height="40" fill="#7a5a3e"/>
+      <ellipse cx="10" cy="8" rx="9" ry="4" fill="#6c4e35"/><ellipse cx="36" cy="20" rx="11" ry="5" fill="#86654a"/><ellipse cx="14" cy="32" rx="8" ry="4" fill="#694b33"/>
+      <circle cx="28" cy="7" r="1.6" fill="#a68c73"/><circle cx="44" cy="34" r="2" fill="#9a8068"/><circle cx="6" cy="22" r="1.4" fill="#a68c73"/>
+    </pattern>
+    <pattern id="p-soil" width="60" height="40" patternUnits="userSpaceOnUse">
+      <rect width="60" height="40" fill="#5c4330"/>
+      <ellipse cx="15" cy="10" rx="12" ry="5" fill="#523b2a"/><ellipse cx="45" cy="28" rx="14" ry="6" fill="#654a35"/><circle cx="34" cy="8" r="3" fill="#7d6754"/><circle cx="8" cy="30" r="2.5" fill="#76604c"/>
+    </pattern>
+    <pattern id="p-lean" width="30" height="20" patternUnits="userSpaceOnUse">
+      <rect width="30" height="20" fill="#a8aaa5"/>
+      <circle cx="5" cy="5" r="2" fill="#8d8f8a"/><circle cx="18" cy="9" r="2.6" fill="#c1c3be"/><circle cx="26" cy="3" r="1.6" fill="#8d8f8a"/><circle cx="10" cy="15" r="2.2" fill="#babcb7"/><circle cx="24" cy="16" r="1.8" fill="#979994"/>
+    </pattern>
+    <pattern id="p-pave" width="60" height="22" patternUnits="userSpaceOnUse">
+      <rect width="60" height="22" fill="#5f6168"/>
+      <rect x="1" y="1" width="28" height="9" rx="1.5" fill="#7a7c84"/><rect x="31" y="1" width="28" height="9" rx="1.5" fill="#6d6f77"/>
+      <rect x="-14" y="12" width="28" height="9" rx="1.5" fill="#6d6f77"/><rect x="16" y="12" width="28" height="9" rx="1.5" fill="#7a7c84"/><rect x="46" y="12" width="28" height="9" rx="1.5" fill="#71737b"/>
+    </pattern>
+    <pattern id="p-concrete" width="40" height="20" patternUnits="userSpaceOnUse">
+      <rect width="40" height="20" fill="#c9cac6"/><circle cx="8" cy="6" r="1" fill="#b2b3ae"/><circle cx="27" cy="13" r="1.2" fill="#b2b3ae"/><circle cx="35" cy="4" r=".8" fill="#dcddd9"/>
+    </pattern>
+    <pattern id="p-tarmac" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#3c3e42"/><circle cx="4" cy="5" r="1" fill="#55585d"/><circle cx="14" cy="12" r="1.2" fill="#4a4d52"/><circle cx="9" cy="17" r=".8" fill="#5e6166"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header id="hdr">
   <div class="container">
-    <a class="logo" href="#">
-      <img src="https://www.centribel.com/wp-content/uploads/2024/03/cropped-cropped-CentribelLOGO-elypses.png" alt="Centribel" onerror="this.outerHTML='<span>Centribel</span>'">
+    <a class="logo" href="#top" aria-label="Centribel, accueil">
+      <img src="https://www.centribel.com/wp-content/uploads/2024/03/cropped-cropped-CentribelLOGO-elypses.png" alt="Centribel">
     </a>
     <nav id="menu">
       <a href="#deposer">Déposer</a>
-      <a href="#produits">Produits</a>
+      <a href="#chantier">Quel matériau ?</a>
+      <a href="#calculateur">Calculateur</a>
       <a href="#services">Services</a>
       <a href="#centres">Nos centres</a>
       <a class="btn btn-orange" href="#contact">Demander un devis</a>
     </nav>
-    <button class="menu-btn" aria-label="Ouvrir le menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <button class="menu-btn" aria-label="Ouvrir le menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
   <div class="container">
-    <h1>Vos déchets de chantier deviennent les matériaux de demain</h1>
+    <span class="tagline"><i></i><span id="heroOpen">Centres de tri agréés par la Région wallonne</span></span>
+    <h1 id="heroTitle">Vos déchets de chantier deviennent <span class="hl">les matériaux de demain</span></h1>
     <p>Depuis 24 ans, Centribel trie et recycle les matériaux de construction à Mariembourg et Chastrès. Pour les pros comme pour les particuliers.</p>
     <div class="buttons">
-      <a class="btn btn-orange" href="#deposer">Déposer des déchets</a>
-      <a class="btn btn-light" href="#produits">Acheter des matériaux</a>
+      <a class="btn btn-orange" href="#deposer">Déposer des déchets <span class="arr">→</span></a>
+      <a class="btn btn-light" href="#chantier">Trouver le bon matériau</a>
     </div>
   </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
 </section>
 
-<div class="infobar">
-  <div class="container">
-    <div>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span><strong>Lundi au vendredi</strong> · 7h – 12h et 12h30 – 17h</span>
-    </div>
-    <div>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      <span><strong>Mariembourg</strong> & <strong>Chastrès</strong></span>
-    </div>
-    <div>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-      <a href="tel:+3260311438"><strong>060 31 14 38</strong></a>
-    </div>
-  </div>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
 </div>
 
 <section>
   <div class="container">
-    <h2>Que voulez-vous faire ?</h2>
-    <p class="intro">Vous videz un chantier ou vous en commencez un : on s'occupe des deux.</p>
-    <div class="choose">
-      <a class="choice" href="#deposer" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg')">
-        <div><h3>Je veux me débarrasser de déchets</h3><p>Gravats, terre, déchets verts, PVC, plâtre…</p><span>Voir ce qui est accepté →</span></div>
+    <span class="kicker reveal">Bienvenue chez Centribel</span>
+    <h2 class="reveal">Que voulez-vous faire ?</h2>
+    <p class="intro reveal">Vous videz un chantier ou vous en commencez un : on s'occupe des deux.</p>
+    <div class="choose stagger">
+      <a class="choice" href="#deposer">
+        <div class="img" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg')"></div>
+        <div><h3>Je veux me débarrasser de déchets</h3><p>Gravats, terre, déchets verts, PVC, plâtre… vérifiez en 2 secondes ce qu'on accepte.</p><span class="go">Vérifier mon déchet →</span></div>
       </a>
-      <a class="choice" href="#produits" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/13.jpg')">
-        <div><h3>J'ai besoin de matériaux</h3><p>Granulats recyclés, sable, terre, béton maigre…</p><span>Voir nos produits →</span></div>
+      <a class="choice" href="#chantier">
+        <div class="img" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/13.jpg')"></div>
+        <div><h3>J'ai besoin de matériaux</h3><p>Trouvez le bon matériau pour votre chantier et calculez la quantité nécessaire.</p><span class="go">Trouver mon matériau →</span></div>
       </a>
     </div>
   </div>
@@ -256,24 +446,82 @@ footer .legal a{display:inline;margin-left:20px}
 
 <section class="waste" id="deposer">
   <div class="container">
-    <h2>Ce qu'on accepte (et ce qu'on refuse)</h2>
-    <p class="intro">Choisissez votre type de déchet. À l'arrivée, on pèse votre véhicule, on contrôle le chargement et on vous indique où déverser. Vous repartez avec votre bon.</p>
-    <div class="pills" id="pills"></div>
-    <div class="waste-card" id="wasteCard"></div>
+    <span class="kicker reveal">Évacuation de déchets</span>
+    <h2 class="reveal">Est-ce que je peux le déposer ?</h2>
+    <p class="intro reveal">Tapez ce que vous avez dans votre remorque. On vous dit tout de suite si c'est accepté, et sur quel site.</p>
+    <div class="search reveal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5d6358" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ex. : plaques de plâtre, branches, châssis PVC…" autocomplete="off" aria-label="Rechercher un déchet">
+      <div class="results" id="results" aria-live="polite"></div>
+      <p class="hints" id="hints">Essayez :<button>gyproc</button><button>tontes</button><button>briques</button><button>matelas</button><button>amiante</button></p>
+    </div>
+
+    <h3 class="reveal" style="margin-bottom:16px">Ou parcourez par type de déchet</h3>
+    <div class="pills reveal" id="pills"></div>
+    <div class="waste-card reveal" id="wasteCard"></div>
     <p class="small">Tarifs sur demande : appelez le 060 31 14 38 ou <a href="#contact">envoyez-nous un message</a>.</p>
   </div>
 </section>
 
-<section id="produits">
+<section class="journey" id="journey">
   <div class="container">
-    <h2>Nos matériaux</h2>
-    <p class="intro">À venir chercher sur place ou livrés sur votre chantier, en benne ou en camion mixer.</p>
-    <div class="products">
-      <div class="product"><h3>Granulats recyclés</h3><p>Concassés de béton, de mixte inerte et de tarmac. Contrôlés et certifiés, parfaits pour vos fondations et sous-fondations.</p></div>
-      <div class="product"><h3>Béton maigre et stabilisé</h3><p>Prêt à l'emploi, fabriqué dans notre centrale à béton de Mariembourg avec des granulats recyclés ou naturels.</p></div>
-      <div class="product"><h3>Pierre naturelle</h3><p>Calcaire concassé tout droit sorti de carrière.</p></div>
-      <div class="product"><h3>Terre</h3><p>Terre de remblai pour vos remblais techniques ou pour niveler un terrain.</p></div>
-      <div class="product"><h3>Sable</h3><p>Sable maçon pour vos mortiers et sable de remblai tamisé pour vos tranchées.</p></div>
+    <span class="kicker">L'économie circulaire, concrètement</span>
+    <h2>Le voyage de vos gravats</h2>
+    <p class="intro">Ce que vous déposez le matin peut repartir sur un autre chantier quelques semaines plus tard.</p>
+    <div class="track">
+      <div class="track-line"><i></i></div>
+      <div class="step">
+        <div class="bubble"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30V18h20v12"/><path d="M24 22h9l6 6v2"/><path d="M4 30h35"/><circle cx="12" cy="34" r="4"/><circle cx="32" cy="34" r="4"/><path d="M7 18l4-6h9l4 6"/></svg></div>
+        <div><h3>1. Vous déposez</h3><p>Votre camion ou remorque arrive au centre.</p></div>
+      </div>
+      <div class="step">
+        <div class="bubble"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="30" width="36" height="8" rx="2"/><path d="M24 30V12"/><path d="M14 12h20"/><path d="M14 12l-5 10h10z"/><path d="M34 12l-5 10h10z"/></svg></div>
+        <div><h3>2. Pesée et contrôle</h3><p>Pont à bascule, vérification du chargement, bon d'entrée.</p></div>
+      </div>
+      <div class="step">
+        <div class="bubble"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10h28l-6 14H16z"/><path d="M18 24l-4 12"/><path d="M30 24l4 12"/><path d="M12 36h24"/><circle cx="20" cy="16" r="2"/><circle cx="28" cy="16" r="2"/></svg></div>
+        <div><h3>3. Concassage</h3><p>Les gravats sont broyés en morceaux plus petits.</p></div>
+      </div>
+      <div class="step">
+        <div class="bubble"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h36"/><path d="M6 22h36"/><path d="M10 14l4 8"/><path d="M20 14l4 8"/><path d="M30 14l4 8"/><circle cx="14" cy="32" r="3"/><circle cx="24" cy="36" r="2"/><circle cx="33" cy="31" r="3.5"/></svg></div>
+        <div><h3>4. Criblage</h3><p>Tri par calibre et contrôle qualité CE2+.</p></div>
+      </div>
+      <div class="step">
+        <div class="bubble"><svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38h40"/><path d="M8 38l8-14h16l8 14"/><path d="M24 24V10"/><polyline points="18,15 24,9 30,15"/></svg></div>
+        <div><h3>5. Nouveau chantier</h3><p>Le granulat recyclé repart en fondation, allée, remblai…</p></div>
+      </div>
+    </div>
+    <p class="loop-note"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8cc63f" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><polyline points="20,4 20,8 16,8"/></svg>Des granulats certifiés « End of Waste » : ils ne sont plus considérés comme des déchets.</p>
+  </div>
+</section>
+
+<section id="chantier">
+  <div class="container">
+    <span class="kicker reveal">Nos matériaux, sur le terrain</span>
+    <h2 class="reveal">Quel matériau pour votre chantier ?</h2>
+    <p class="intro reveal">Choisissez votre projet et survolez les couches pour voir ce qu'il faut à chaque niveau. Tout ce qui est marqué en vert, on l'a en stock.</p>
+    <div class="scenes reveal" id="scenes"></div>
+    <div class="coupe-wrap reveal">
+      <div>
+        <div class="coupe" id="coupe"></div>
+        <p class="coupe-note">Schéma indicatif : les épaisseurs dépendent de votre terrain et de l'usage. On vous conseille volontiers.</p>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="products-sec" id="produits">
+  <div class="container">
+    <span class="kicker reveal">Produits</span>
+    <h2 class="reveal">Nos matériaux</h2>
+    <p class="intro reveal">À venir chercher sur place ou livrés sur votre chantier, en benne ou en camion mixer.</p>
+    <div class="products stagger">
+      <div class="product"><div class="tex"><svg><rect width="100%" height="100%" fill="url(#p-recy)"/></svg></div><h3>Granulats recyclés</h3><p>Concassés de béton, de mixte inerte et de tarmac. Contrôlés et certifiés, parfaits pour vos fondations et sous-fondations.</p></div>
+      <div class="product"><div class="tex"><svg><rect width="100%" height="100%" fill="url(#p-lean)"/></svg></div><h3>Béton maigre et stabilisé</h3><p>Prêt à l'emploi, fabriqué dans notre centrale à béton de Mariembourg avec des granulats recyclés ou naturels.</p></div>
+      <div class="product"><div class="tex"><svg><rect width="100%" height="100%" fill="url(#p-stone)"/></svg></div><h3>Pierre naturelle</h3><p>Calcaire concassé tout droit sorti de carrière.</p></div>
+      <div class="product"><div class="tex"><svg><rect width="100%" height="100%" fill="url(#p-earth)"/></svg></div><h3>Terre</h3><p>Terre de remblai pour vos remblais techniques ou pour niveler un terrain.</p></div>
+      <div class="product"><div class="tex"><svg><rect width="100%" height="100%" fill="url(#p-sand)"/></svg></div><h3>Sable</h3><p>Sable maçon pour vos mortiers et sable de remblai tamisé pour vos tranchées.</p></div>
       <div class="product highlight">
         <h3>Des recyclés certifiés</h3>
         <p>Nos granulats sont certifiés CE2+ et reconnus « End of Waste ». Une fiche technique ? Demandez-la-nous.</p>
@@ -286,29 +534,69 @@ footer .legal a{display:inline;margin-left:20px}
   </div>
 </section>
 
-<section class="services" id="services">
+<section id="calculateur">
   <div class="container">
-    <h2>Nos services</h2>
-    <p class="intro">Dans nos centres ou directement sur votre chantier.</p>
-    <div class="service-grid">
-      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/IMG_20190507_101354-scaled.jpg')"></div><div class="txt"><h3>Concassage</h3><p>On transforme vos gravats en granulats de différents calibres, chez nous ou sur place.</p></div></div>
-      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/13.jpg')"></div><div class="txt"><h3>Criblage</h3><p>Tri des matériaux par taille pour séparer le recyclable et obtenir le bon calibre.</p></div></div>
-      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/received_2757400057847151-scaled.jpeg')"></div><div class="txt"><h3>Pinçage de béton armé</h3><p>Démolition de piliers, poutres et dalles avec très peu de vibrations. Idéal en ville.</p></div></div>
-      <div class="service"><div class="photo" style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg')"></div><div class="txt"><h3>Livraison</h3><p>Nos produits livrés en benne ou en mixer sur votre chantier. Sur devis.</p></div></div>
-      <div class="service"><div class="photo scale"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#24523a" stroke-width="1.5"><path d="M3 17h18M5 17l2-9h10l2 9M12 4v4M9 4h6"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div><div class="txt"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></div>
-      <div class="service cta"><h3>Un projet en tête ?</h3><p>Dites-nous ce dont vous avez besoin, on vous fait un devis gratuit.</p><a class="btn btn-light" href="#contact">Demander un devis</a></div>
+    <span class="kicker reveal">Calculateur</span>
+    <h2 class="reveal">Combien vous en faut-il ?</h2>
+    <p class="intro reveal">Entrez les dimensions de votre surface : on estime le volume et le poids, puis vous demandez votre devis en un clic.</p>
+    <div class="calc reveal">
+      <div class="calc-in">
+        <div class="field"><label>Matériau</label></div>
+        <div class="mat" id="mat">
+          <label><input type="radio" name="m" value="recy" checked><span>Granulats recyclés</span></label>
+          <label><input type="radio" name="m" value="stone"><span>Pierre naturelle</span></label>
+          <label><input type="radio" name="m" value="sand"><span>Sable</span></label>
+          <label><input type="radio" name="m" value="earth"><span>Terre</span></label>
+          <label><input type="radio" name="m" value="lean"><span>Béton maigre</span></label>
+        </div>
+        <div class="dims">
+          <div class="dim"><label for="L">Longueur</label><div class="box"><input id="L" type="number" min="0" step="0.5" value="10" inputmode="decimal"><em>m</em></div></div>
+          <div class="dim"><label for="W">Largeur</label><div class="box"><input id="W" type="number" min="0" step="0.5" value="3" inputmode="decimal"><em>m</em></div></div>
+          <div class="dim"><label for="H">Épaisseur</label><div class="box"><input id="H" type="number" min="0" step="1" value="20" inputmode="decimal"><em>cm</em></div></div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <span class="lbl2" id="outLbl">Poids estimé</span>
+          <div class="big"><span id="outBig">0</span><small id="outUnit">tonnes</small></div>
+          <div class="row2">
+            <div><span class="lbl2">Volume</span><b><span id="outVol">0</span> m³</b></div>
+            <div><span class="lbl2">Surface</span><b><span id="outSurf">0</span> m²</b></div>
+          </div>
+          <p class="tip" id="outTip"></p>
+        </div>
+        <a class="btn btn-orange" href="#contact" id="calcBtn">Demander un devis pour cette quantité <span class="arr">→</span></a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="centres">
+<section class="products-sec" id="services">
   <div class="container">
-    <h2>Nos deux centres</h2>
-    <p class="intro">Deux centres de tri et de recyclage agréés par la Région wallonne, ouverts aux mêmes heures.</p>
-    <div class="centres">
+    <span class="kicker reveal">Services</span>
+    <h2 class="reveal">Nos services</h2>
+    <p class="intro reveal">Dans nos centres ou directement sur votre chantier.</p>
+    <div class="service-grid stagger">
+      <div class="service"><div class="photo"><div style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/IMG_20190507_101354-scaled.jpg')"></div></div><div class="txt"><h3>Concassage</h3><p>On transforme vos gravats en granulats de différents calibres, chez nous ou sur place.</p></div></div>
+      <div class="service"><div class="photo"><div style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/13.jpg')"></div></div><div class="txt"><h3>Criblage</h3><p>Tri des matériaux par taille pour séparer le recyclable et obtenir le bon calibre.</p></div></div>
+      <div class="service"><div class="photo"><div style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/received_2757400057847151-scaled.jpeg')"></div></div><div class="txt"><h3>Pinçage de béton armé</h3><p>Démolition de piliers, poutres et dalles avec très peu de vibrations. Idéal en ville.</p></div></div>
+      <div class="service"><div class="photo"><div style="background-image:url('https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg')"></div></div><div class="txt"><h3>Livraison</h3><p>Nos produits livrés en benne ou en mixer sur votre chantier. Sur devis.</p></div></div>
+      <div class="service"><div class="photo scale"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" stroke="#2f8a3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="30" width="36" height="8" rx="2"/><path d="M24 30V12"/><path d="M14 12h20"/><path d="M14 12l-5 10h10z"/><path d="M34 12l-5 10h10z"/></svg></div><div class="txt"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></div>
+      <div class="service cta"><h3>Un projet en tête ?</h3><p>Dites-nous ce dont vous avez besoin, on vous fait un devis gratuit.</p><a class="btn btn-light" href="#contact">Demander un devis <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="centres-sec" id="centres" style="background:#fff">
+  <div class="container">
+    <span class="kicker reveal">Nos centres</span>
+    <h2 class="reveal">Deux centres près de chez vous</h2>
+    <p class="intro reveal">Deux centres de tri et de recyclage agréés par la Région wallonne, ouverts aux mêmes heures.</p>
+    <div class="centres stagger">
       <div class="centre">
         <iframe loading="lazy" title="Carte Mariembourg" src="https://maps.google.com/maps?q=Rue%20Nicolas%20Darche%2018%2C%205660%20Mariembourg&z=14&output=embed"></iframe>
         <div class="txt">
+          <span class="open" data-open></span>
           <h3>Mariembourg</h3>
           <p class="addr">Rue Nicolas Darche 18, 5660 Mariembourg</p>
           <p><b>Déchets acceptés :</b> tous les types (construction, verts, PVC, industriels, plâtre, béton cellulaire)</p>
@@ -324,6 +612,7 @@ footer .legal a{display:inline;margin-left:20px}
       <div class="centre">
         <iframe loading="lazy" title="Carte Chastrès" src="https://maps.google.com/maps?q=All%C3%A9e%20des%20Linaires%2017%2C%205650%20Walcourt&z=14&output=embed"></iframe>
         <div class="txt">
+          <span class="open" data-open></span>
           <h3>Chastrès</h3>
           <p class="addr">Allée des Linaires 17, 5650 Chastrès (Walcourt)</p>
           <p><b>Déchets acceptés :</b> déchets de construction (inertes)</p>
@@ -342,7 +631,8 @@ footer .legal a{display:inline;margin-left:20px}
 
 <section class="contact" id="contact">
   <div class="container contact-grid">
-    <div>
+    <div class="reveal">
+      <span class="kicker">Contact</span>
       <h2>Contactez-nous</h2>
       <p class="intro">Un devis, une question sur un déchet, une fiche technique ? On vous répond rapidement.</p>
       <a class="phone" href="tel:+3260311438">060 31 14 38</a>
@@ -355,7 +645,7 @@ footer .legal a{display:inline;margin-left:20px}
         <p><span>Bureaux</span>Rue de l'Adoption 61, 5660 Mariembourg</p>
       </div>
     </div>
-    <form id="form">
+    <form id="form" class="reveal">
       <div class="who">
         <label><input type="radio" name="type" value="Particulier" checked><span>Particulier</span></label>
         <label><input type="radio" name="type" value="Professionnel"><span>Professionnel</span></label>
@@ -388,7 +678,7 @@ footer .legal a{display:inline;margin-left:20px}
       </div>
       <div class="field"><label for="msg">Message</label><textarea id="msg" rows="4" placeholder="Quantités, adresse du chantier, délai…"></textarea></div>
       <label class="agree"><input type="checkbox" id="rgpd">J'accepte que Centribel conserve ces informations pour répondre à ma demande.</label>
-      <button class="btn btn-orange" type="submit">Envoyer ma demande</button>
+      <button class="btn btn-orange" type="submit">Envoyer ma demande <span class="arr">→</span></button>
       <p id="formMsg"></p>
     </form>
   </div>
@@ -411,8 +701,56 @@ footer .legal a{display:inline;margin-left:20px}
   </div>
 </footer>
 
+<a class="totop" id="totop" href="#top" aria-label="Revenir en haut">↑</a>
+
 <script>
-const yes='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f8a4c" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- hero : mots qui montent ---------- */
+(function(){
+  const h=$('#heroTitle'); let i=0;
+  const wrap=(node,cls)=>node.textContent.trim().split(/\s+/).map(w=>`<span class="w ${cls||''}"><span style="animation-delay:${.15+(i++)*.07}s">${w}</span></span>`).join(' ');
+  const hl=h.querySelector('.hl'); const before=h.firstChild.textContent;
+  const tmp=document.createElement('span'); tmp.textContent=before;
+  h.innerHTML=wrap(tmp)+' '+wrap(hl,'hl');
+})();
+
+/* ---------- ouvert / fermé en direct ---------- */
+function isOpen(){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'}));
+  const day=d.getDay(), m=d.getHours()*60+d.getMinutes();
+  return day>=1&&day<=5&&((m>=420&&m<720)||(m>=750&&m<1020));
+}
+(function(){
+  const o=isOpen();
+  $('#heroOpen').textContent=o?'Nos centres sont ouverts en ce moment':'Centres fermés · réouverture en semaine à 7h';
+  $$('[data-open]').forEach(e=>{e.className='open '+(o?'yes':'no');e.innerHTML=`<i></i>${o?'Ouvert maintenant':'Fermé · lun–ven 7h–17h'}`});
+})();
+
+/* ---------- marquee ---------- */
+(function(){
+  const words=['Béton','Tarmac','Terre de déblais','Déchets verts','PVC','Plâtre','Béton cellulaire','Granulats recyclés','Sable','Pierre naturelle','Béton maigre'];
+  const html=words.map(w=>`<span>${w}</span>`).join('');
+  $('#marquee').innerHTML=html+html;
+})();
+
+/* ---------- header + parallax + bouton haut ---------- */
+const hdr=$('#hdr'), heroBg=$('#heroBg'), totop=$('#totop');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  hdr.classList.toggle('scrolled',y>40);
+  totop.classList.toggle('show',y>900);
+  if(!reduce&&y<1000) heroBg.style.translate=`0 ${y*.35}px`;
+},{passive:true});
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+
+/* ---------- apparition au scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal,.stagger,.journey').forEach(el=>io.observe(el));
+
+/* ---------- données déchets ---------- */
+const yes='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f8a3b" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>';
 const no='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4472f" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const waste=[
  {name:"Construction",where:"Mariembourg et Chastrès",
@@ -435,30 +773,179 @@ const waste=[
   ok:["Blocs de béton cellulaire, armés ou non"],
   no:["Plâtre","Poudres en grande quantité","Panneaux de fibres de bois, paille ou fibrociment","Déchets dangereux"]}
 ];
-const pills=document.getElementById('pills'),card=document.getElementById('wasteCard');
+const pills=$('#pills'),card=$('#wasteCard');
 function showWaste(i){
   [...pills.children].forEach((b,j)=>b.classList.toggle('active',i===j));
   const w=waste[i];
-  card.innerHTML=`<span class="waste-where">À déposer à ${w.where}</span>
+  card.innerHTML=`<span class="waste-where">📍 À déposer à ${w.where}</span>
   <div class="waste-cols">
-    <div><h3>On accepte</h3><ul>${w.ok.map(x=>`<li>${yes}${x}</li>`).join('')}</ul></div>
-    <div><h3>On refuse</h3><ul>${w.no.map(x=>`<li>${no}${x}</li>`).join('')}</ul></div>
+    <div><h3>On accepte</h3><ul>${w.ok.map((x,k)=>`<li style="animation-delay:${k*.05}s">${yes}${x}</li>`).join('')}</ul></div>
+    <div><h3>On refuse</h3><ul>${w.no.map((x,k)=>`<li style="animation-delay:${.1+k*.05}s">${no}${x}</li>`).join('')}</ul></div>
   </div>${w.extra?`<div class="waste-extra">${w.extra}</div>`:''}`;
 }
 waste.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.name;b.onclick=()=>showWaste(i);pills.appendChild(b)});
 showWaste(0);
 
-document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.getElementById('menu').classList.remove('open'));
-document.getElementById('year').textContent=new Date().getFullYear();
+/* ---------- recherche « est-ce que je peux le déposer ? » ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const dict=[
+ // [mots-clés, verdict, réponse, flux index]
+ [['beton','dalle','chape','bordure'],'ok','Béton','Construction',0],
+ [['tarmac','asphalte','bitume sans goudron'],'ok','Tarmac sans goudron','Construction',0],
+ [['empierrement','gravier','cailloux','pierres','caillasse','gravillons'],'ok','Empierrement / pierres','Construction',0],
+ [['brique','briques','maconnerie','bloc','blocs','parpaing','parpaings','moellon'],'ok','Maçonnerie propre, sans fines','Construction',0],
+ [['gravats','debris','decombres','demolition'],'ok','Gravats inertes (béton, maçonnerie)','Construction',0],
+ [['terre','deblais','terres'],'ok','Terre de déblais (traçabilité obligatoire)','Construction',0],
+ [['sciage','pierre de taille'],'ok','Déchets de sciage de pierre','Construction',0],
+ [['tontes','gazon','herbe','pelouse'],'ok','Tontes de pelouse','Déchets verts',1],
+ [['haie','haies','taille','feuilles','feuille','branches','branche','elagage'],'ok','Tailles, feuilles et branches (moins de 10 cm)','Déchets verts',1],
+ [['souche','souches'],'ok','Souches sans terre (avec terre : refusé)','Déchets verts',1],
+ [['paille','roseaux','roseau'],'ok','Paille et roseaux','Déchets verts',1],
+ [['chassis','fenetre','fenetres','porte pvc','portes','volet','volets','store','stores','goulotte','goulottes','pvc'],'ok','Menuiseries PVC sans vitrage','PVC',2],
+ [['isolant','isolants','laine de verre','laine de roche','polystyrene','pir','pur'],'ok','Isolants','Industriels',3],
+ [['matelas','fauteuil','fauteuils','canape','encombrants','encombrant'],'ok','Encombrants (matelas, fauteuils…)','Industriels',3],
+ [['tuyau','tuyaux','hdpe'],'ok','Tuyaux PVC, PP, HDPE','Industriels',3],
+ [['lattis','lattes','liteaux'],'ok','Lattis de toiture','Industriels',3],
+ [['gyproc','placo','placoplatre','plaque de platre','plaques de platre','platre','carreaux de platre'],'ok','Plâtre pur et plaques de plâtre','Plâtre',4],
+ [['ytong','siporex','beton cellulaire'],'ok','Blocs de béton cellulaire','Béton cellulaire',5],
+ [['amiante','eternit','fibrociment'],'no','Refusé dans nos centres','',-1],
+ [['peinture','peintures','aerosol','aerosols','bombe','solvant','produits chimiques'],'no','Refusé dans nos centres','',-1],
+ [['bonbonne','gaz','bouteille de gaz'],'no','Refusé dans nos centres','',-1],
+ [['traverse','traverses','carbonyle','creosote'],'no','Refusé dans nos centres','',-1],
+ [['verre','vitre','vitrage','miroir'],'no','Refusé dans nos centres','',-1],
+ [['ordures','poubelle','menagers','sac poubelle'],'no','Refusé dans nos centres','',-1],
+ [['goudron','enrobe goudronneux','roofing'],'no','Enrobés goudronneux : refusés','',-1],
+ [['fumier','litiere','dejections'],'no','Refusé dans nos centres','',-1],
+ [['fruits','legumes','dechets de cuisine'],'no','Refusé dans nos centres','',-1]
+];
+function search(v){
+  const q=norm(v), res=$('#results');
+  $('#hints').style.display=q?'none':'';
+  if(q.length<2){res.innerHTML='';return}
+  const words=q.split(/\s+/);
+  const hits=dict.filter(([keys])=>keys.some(k=>k.startsWith(q)||words.includes(k)||(k.length>=4&&q.includes(k))||(q.length>3&&k.includes(q)))).slice(0,4);
+  if(!hits.length){
+    res.innerHTML=`<div class="res unk"><span class="ic">?</span><div><b>On ne trouve pas « ${v.replace(/</g,'')} »</b><small>Appelez-nous au 060 31 14 38 avant de charger, on vous dira si c'est accepté.</small></div></div>`;return}
+  res.innerHTML=hits.map(([,ok,label,flux,idx])=>ok==='ok'
+    ?`<div class="res ok"><span class="ic">${yes}</span><div><b>Accepté : ${label}</b><small>Flux « ${flux} » · ${waste[idx].where} · <a href="#deposer" onclick="showWaste(${idx})">voir le détail</a></small></div></div>`
+    :`<div class="res no"><span class="ic">${no}</span><div><b>${label}</b><small>Centribel ne l'accepte pas. Renseignez-vous auprès de votre parc à conteneurs ou d'un collecteur agréé.</small></div></div>`).join('');
+}
+$('#q').addEventListener('input',e=>search(e.target.value));
+$$('#hints button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;search(b.textContent)});
 
-document.getElementById('form').onsubmit=e=>{
+/* ---------- coupe de chantier illustrée ---------- */
+const P={recy:'Granulats recyclés',stone:'Pierre naturelle',sand:'Sable',earth:'Terre',lean:'Béton maigre'};
+const scenes=[
+ {name:'Allée de garage',layers:[
+   {n:'Pavés ou dalles',f:'p-pave',h:34,d:'Votre revêtement final.'},
+   {n:'Lit de pose en sable',f:'p-sand',h:30,d:'Sable de remblai tamisé pour bien caler les pavés.',p:'sand'},
+   {n:'Fondation',f:'p-recy',h:70,d:'Granulats recyclés CE2+ compactés : la couche qui porte la voiture.',p:'recy'},
+   {n:'Sous-fondation',f:'p-stone',h:60,d:'Granulats recyclés ou pierre naturelle pour drainer et répartir les charges.',p:'stone'},
+   {n:'Sol en place',f:'p-soil',h:96,d:'Le terrain naturel, nivelé et compacté.'}]},
+ {name:'Terrasse ou dalle',layers:[
+   {n:'Dalle en béton',f:'p-concrete',h:44,d:'Coulée par votre maçon.'},
+   {n:'Béton maigre',f:'p-lean',h:30,d:'Couche de propreté bien plane sous la dalle, livrée en mixer.',p:'lean'},
+   {n:'Empierrement',f:'p-recy',h:76,d:'Granulats recyclés compactés pour une base stable.',p:'recy'},
+   {n:'Remblai',f:'p-earth',h:60,d:'Terre de remblai pour mettre le terrain à niveau.',p:'earth'},
+   {n:'Sol en place',f:'p-soil',h:80,d:'Le terrain naturel.'}]},
+ {name:'Tranchée (tuyaux, câbles)',pipe:true,layers:[
+   {n:'Surface',f:'p-tarmac',h:28,d:'Revêtement remis en place.'},
+   {n:'Remblai',f:'p-earth',h:80,d:'Terre de remblai pour refermer la tranchée.',p:'earth'},
+   {n:'Enrobage du tuyau',f:'p-sand',h:90,d:'Sable de remblai tamisé : protège le tuyau des pierres.',p:'sand'},
+   {n:'Lit de pose',f:'p-recy',h:34,d:'Granulats ou pierre pour un fond de tranchée stable.',p:'recy'},
+   {n:'Sol en place',f:'p-soil',h:58,d:'Le terrain naturel.'}]}
+];
+let scene=0, active=-1;
+function drawScene(i){
+  scene=i; active=-1;
+  $$('#scenes button').forEach((b,j)=>b.classList.toggle('active',i===j));
+  const s=scenes[i], W=800, top=160;
+  let y=top, g='';
+  const total=s.layers.reduce((a,l)=>a+l.h,0), H=top+total;
+  // ciel + herbe + décor
+  let deco=`<g opacity=".9"><circle cx="700" cy="52" r="26" fill="#ffd66b"/></g>
+   <g fill="#fff" opacity=".9"><ellipse cx="160" cy="50" rx="44" ry="14"/><ellipse cx="190" cy="42" rx="30" ry="14"/><ellipse cx="520" cy="38" rx="36" ry="11"/></g>`;
+  if(i===0) deco+=`<g transform="translate(470 ${top-58})"><rect x="0" y="22" width="150" height="26" rx="10" fill="#e57f24"/><path d="M26 22l22-20h56l24 20z" fill="#e57f24"/><path d="M52 6h22v16H34zM80 6h22l18 16H80z" fill="#cfe8f7"/><circle cx="36" cy="50" r="12" fill="#2b2b2b"/><circle cx="36" cy="50" r="5" fill="#999"/><circle cx="116" cy="50" r="12" fill="#2b2b2b"/><circle cx="116" cy="50" r="5" fill="#999"/></g>
+   <g transform="translate(90 ${top-120})"><rect x="0" y="40" width="200" height="80" fill="#f1e8da"/><path d="M-12 44L100 0l112 44z" fill="#9b4f37"/><rect x="120" y="66" width="60" height="54" fill="#8a9097"/><rect x="24" y="62" width="30" height="26" fill="#cfe8f7"/><rect x="66" y="62" width="30" height="26" fill="#cfe8f7"/></g>`;
+  if(i===1) deco+=`<g transform="translate(120 ${top-78})"><rect x="0" y="40" width="120" height="8" fill="#7a4e2d"/><rect x="10" y="48" width="6" height="30" fill="#7a4e2d"/><rect x="104" y="48" width="6" height="30" fill="#7a4e2d"/><path d="M60 0c-30 0-46 16-46 40h92C106 16 90 0 60 0z" fill="#e57f24"/><rect x="58" y="38" width="4" height="40" fill="#555"/></g>
+   <g transform="translate(560 ${top-90})"><rect x="10" y="40" width="10" height="50" fill="#6b4a2f"/><circle cx="15" cy="32" r="30" fill="#4f9a3c"/><circle cx="-4" cy="44" r="18" fill="#5fae47"/><circle cx="34" cy="46" r="18" fill="#3f8a32"/></g>`;
+  if(i===2) deco+=`<g transform="translate(560 ${top-70})"><rect x="0" y="20" width="110" height="40" rx="6" fill="#e5b324"/><rect x="70" y="0" width="34" height="26" rx="4" fill="#e5b324"/><rect x="76" y="5" width="22" height="14" fill="#cfe8f7"/><circle cx="22" cy="62" r="10" fill="#2b2b2b"/><circle cx="88" cy="62" r="10" fill="#2b2b2b"/><path d="M10 22L-40 -10l-20 30" fill="none" stroke="#e5b324" stroke-width="9" stroke-linecap="round"/><path d="M-60 20l-6 22h26z" fill="#c99a1c"/></g>`;
+  // herbe
+  g+=`<rect x="0" y="${top-6}" width="${W}" height="10" fill="#6aa84f"/>`;
+  s.layers.forEach((l,k)=>{
+    const isSide=s.pipe&&k>0&&k<s.layers.length-1;
+    if(isSide){
+      // tranchée : le matériau seulement au centre, terre naturelle sur les côtés
+      g+=`<g class="layer lay-in" data-k="${k}" style="animation-delay:${k*.12}s"><rect x="0" y="${y}" width="${W}" height="${l.h}" fill="url(#p-soil)"/><rect x="250" y="${y}" width="300" height="${l.h}" fill="url(#${l.f})"/><text class="lbl" x="400" y="${l.f==='p-sand'?y+22:y+l.h/2+5}" text-anchor="middle">${l.n}</text></g>`;
+    } else {
+      g+=`<g class="layer lay-in" data-k="${k}" style="animation-delay:${k*.12}s"><rect x="0" y="${y}" width="${W}" height="${l.h}" fill="url(#${l.f})"/><text class="lbl" x="${s.pipe?400:24}" y="${y+l.h/2+5}" ${s.pipe?'text-anchor="middle"':''}>${l.n}</text></g>`;
+    }
+    if(!s.pipe) g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+    y+=l.h;
+  });
+  if(s.pipe){
+    const py=top+28+80+60;
+    g+=`<g class="lay-in" style="animation-delay:.7s;pointer-events:none"><circle cx="400" cy="${py}" r="26" fill="#d9682b" stroke="#a84c1c" stroke-width="4"/><circle cx="400" cy="${py}" r="16" fill="#7a3510"/></g>
+       <line x1="250" x2="250" y1="${top+28}" y2="${top+28+80+90+34}" stroke="rgba(0,0,0,.35)" stroke-dasharray="6 5" stroke-width="2"/>
+       <line x1="550" x2="550" y1="${top+28}" y2="${top+28+80+90+34}" stroke="rgba(0,0,0,.35)" stroke-dasharray="6 5" stroke-width="2"/>`;
+  }
+  $('#coupe').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coupe de chantier : ${s.name}">${deco}${g}</svg>`;
+  $('#legend').innerHTML=s.layers.map((l,k)=>`<div class="leg" data-k="${k}"><span class="sw"><svg><rect width="100%" height="100%" fill="url(#${l.f})"/></svg></span><div><b>${l.n}</b><small>${l.d}</small>${l.p?`<span class="ours">✓ ${P[l.p]} · disponible chez Centribel</span>`:''}</div></div>`).join('');
+  const hl=k=>{active=k;$$('#coupe .layer').forEach(e=>{const on=+e.dataset.k===k;e.classList.toggle('on',on);e.classList.toggle('dim',k>=0&&!on)});$$('#legend .leg').forEach(e=>e.classList.toggle('on',+e.dataset.k===k))};
+  $$('#coupe .layer,#legend .leg').forEach(e=>{e.onmouseenter=()=>hl(+e.dataset.k);e.onclick=()=>hl(active===+e.dataset.k?-1:+e.dataset.k)});
+  $('#coupe').onmouseleave=$('#legend').onmouseleave=()=>hl(-1);
+}
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>drawScene(i);$('#scenes').appendChild(b)});
+drawScene(0);
+// rejouer l'animation des couches quand la section arrive à l'écran
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawScene(scene);o.disconnect()}},{threshold:.3}).observe($('#coupe'));
+
+/* ---------- calculateur ---------- */
+// masses volumiques indicatives (t/m³), matériau en place
+const dens={recy:1.8,stone:1.7,sand:1.6,earth:1.7,lean:null};
+const names={recy:'granulats recyclés',stone:'pierre naturelle',sand:'sable',earth:'terre',lean:'béton maigre'};
+let shown=0;
+function animateNum(el,to,dec){
+  const from=parseFloat(el.dataset.v||0), t0=performance.now(), dur=reduce?0:500;
+  el.dataset.v=to;
+  const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-p,3),v=from+(to-from)*e;el.textContent=v.toLocaleString('fr-BE',{maximumFractionDigits:dec,minimumFractionDigits:dec});if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function calc(){
+  const m=$('input[name=m]:checked').value;
+  const L=Math.max(0,+$('#L').value||0),W=Math.max(0,+$('#W').value||0),H=Math.max(0,+$('#H').value||0)/100;
+  const surf=L*W, vol=surf*H;
+  animateNum($('#outSurf'),surf,1); animateNum($('#outVol'),vol,2);
+  if(dens[m]){
+    $('#outLbl').textContent='Poids estimé'; $('#outUnit').textContent='tonnes';
+    animateNum($('#outBig'),vol*dens[m],1);
+    $('#outTip').textContent=`Estimation sur une base d'environ ${dens[m].toLocaleString('fr-BE')} t/m³ (${names[m]}). On confirme la quantité exacte avec votre devis.`;
+  } else {
+    $('#outLbl').textContent='Volume à commander'; $('#outUnit').textContent='m³';
+    animateNum($('#outBig'),vol,2);
+    $('#outTip').textContent='Le béton maigre se commande au m³ et se livre en camion mixer depuis Mariembourg.';
+  }
+  const q=dens[m]?`${(vol*dens[m]).toLocaleString('fr-BE',{maximumFractionDigits:1})} t`:`${vol.toLocaleString('fr-BE',{maximumFractionDigits:2})} m³`;
+  $('#calcBtn').dataset.msg=`Bonjour, je souhaiterais un devis pour environ ${q} de ${names[m]} (surface de ${L} m × ${W} m, épaisseur ${H*100} cm).`;
+  $('#calcBtn').dataset.prod={recy:'Granulats recyclés',stone:'Pierre naturelle',sand:'Sable',earth:'Terre',lean:'Béton maigre'}[m];
+}
+$$('#mat input,.dims input').forEach(e=>e.addEventListener('input',calc));
+calc();
+$('#calcBtn').addEventListener('click',()=>{
+  $('#msg').value=$('#calcBtn').dataset.msg;
+  $$('.checks input').forEach(c=>{if(c.value===$('#calcBtn').dataset.prod)c.checked=true});
+});
+
+/* ---------- formulaire ---------- */
+$('#year').textContent=new Date().getFullYear();
+$('#form').onsubmit=e=>{
   e.preventDefault();
-  const v=id=>document.getElementById(id).value, msg=document.getElementById('formMsg');
-  if(!v('nom')||!v('email')||!document.getElementById('rgpd').checked){msg.style.color='#c4472f';msg.textContent="Indiquez au moins votre nom et votre e-mail, et cochez l'accord.";return}
-  const sujets=[...document.querySelectorAll('.checks input:checked')].map(c=>c.value).join(', ')||'-';
-  const body=`${document.querySelector('input[name=type]:checked').value}\n${v('nom')} ${v('prenom')}\nSociété : ${v('societe')||'-'}\nE-mail : ${v('email')}\nTéléphone : ${v('tel')||'-'}\nConcerne : ${sujets}\n\n${v('msg')}`;
+  const v=id=>$('#'+id).value, msg=$('#formMsg');
+  if(!v('nom')||!v('email')||!$('#rgpd').checked){msg.style.color='#c4472f';msg.textContent="Indiquez au moins votre nom et votre e-mail, et cochez l'accord.";return}
+  const sujets=$$('.checks input:checked').map(c=>c.value).join(', ')||'-';
+  const body=`${$('input[name=type]:checked').value}\n${v('nom')} ${v('prenom')}\nSociété : ${v('societe')||'-'}\nE-mail : ${v('email')}\nTéléphone : ${v('tel')||'-'}\nConcerne : ${sujets}\n\n${v('msg')}`;
   location.href=`mailto:info@centribel.com?subject=${encodeURIComponent(v('raison')+' - '+v('nom'))}&body=${encodeURIComponent(body)}`;
-  msg.style.color='#2f8a4c';msg.textContent="Votre messagerie s'ouvre avec la demande prête à envoyer.";
+  msg.style.color='#2f8a3b';msg.textContent="Votre messagerie s'ouvre avec la demande prête à envoyer.";
 };
 </script>
 </body>
