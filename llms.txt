@@ -2,6 +2,11 @@
 
 > Centribel est une entreprise belge de tri et de recyclage de matériaux de construction (économie circulaire), active depuis 24 ans en Entre-Sambre-et-Meuse (province de Namur). Elle exploite deux centres de tri et recyclage de déchets inertes agréés par la Région wallonne, à Mariembourg et à Chastrès (Walcourt), ouverts aux particuliers et aux professionnels.
 
+## Société
+- Dénomination : Centribel Recyclage SRL
+- Numéro d'entreprise : BE 0890 299 157
+- Siège : Rue Nicolas Darche 18, 5660 Mariembourg, Belgique
+
 ## Contact
 - Téléphone : +32 60 31 14 38
 - E-mail : info@centribel.com (devis : administratif@centribel.com ; fiches techniques : david.casier@centribel.com ; terres : melissa@centribel.com)
@@ -36,3 +41,4 @@ Concassage, criblage, pinçage de béton armé, livraison en benne et en camion 
 - [Accueil](https://www.centribel.com/)
 - [Fiche explicative sur l'évacuation de terre (PDF)](https://www.centribel.com/assets/centribel-evacuation-de-terre-explication.pdf)
 - [Conditions générales de vente](https://www.centribel.com/cgdventes)
+- [Mentions légales, données personnelles et cookies](https://www.centribel.com/rgpd)
