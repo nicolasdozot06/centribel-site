@@ -219,14 +219,11 @@ nav .btn{font-size:14px;padding:7px 15px;color:#fff}
 .journey-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;position:relative}
 .steps::before{content:"";position:absolute;top:22px;left:4%;right:4%;height:2px;background:rgba(255,255,255,.12)}
-.steps .bar{position:absolute;top:22px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--lime),#2a8a3a);transform:scaleX(0);transform-origin:left;transition:transform 2.4s var(--ease)}
-.steps.in .bar{transform:scaleX(1)}
-.stp{position:relative;opacity:.25;transition:opacity .8s var(--ease)}
-.steps.in .stp{opacity:1}
-.steps.in .stp:nth-child(3){transition-delay:.45s}.steps.in .stp:nth-child(4){transition-delay:.9s}.steps.in .stp:nth-child(5){transition-delay:1.35s}.steps.in .stp:nth-child(6){transition-delay:1.8s}
+.steps .bar{position:absolute;top:22px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--lime),#2a8a3a);transform:scaleX(0);transform-origin:left;transition:transform .2s linear}
+.stp{position:relative;opacity:.3;transition:opacity .5s var(--ease)}
+.stp.lit{opacity:1}
+.stp.lit .n{background:var(--green)!important;border-color:var(--lime)!important}
 .stp .n{width:46px;height:46px;border-radius:50%;background:#1b3322;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:22px;border:2px solid rgba(255,255,255,.15);transition:background .8s,border-color .8s}
-.steps.in .stp .n{background:var(--green);border-color:var(--lime)}
-.steps.in .stp:nth-child(3) .n{transition-delay:.45s}.steps.in .stp:nth-child(4) .n{transition-delay:.9s}.steps.in .stp:nth-child(5) .n{transition-delay:1.35s}.steps.in .stp:nth-child(6) .n{transition-delay:1.8s}
 .stp h3{font-size:20px;margin-bottom:6px;color:#fff}
 .stp p{color:#a1a1a6;font-size:15px}
 
@@ -531,7 +528,6 @@ footer .bottom a{display:inline;margin-left:16px}
   .steps{grid-template-columns:1fr;gap:30px}
   .steps::before,.steps .bar{top:0;bottom:0;left:22px;right:auto;width:2px;height:auto}
   .steps .bar{transform:scaleY(0);transform-origin:top}
-  .steps.in .bar{transform:scaleY(1)}
   .stp{padding-left:70px}
   .stp .n{position:absolute;left:0;top:0;margin:0}
   footer .cols{grid-template-columns:1fr 1fr}
@@ -586,8 +582,8 @@ footer .bottom a{display:inline;margin-left:16px}
   <div class="wide hero2-in">
     <div class="hero2-txt">
       <span class="pill fadeup"><i></i>Centres de tri agréés par la Région wallonne</span>
-      <h1 id="h1" class="fadeup d1">Vos gravats ont<br><span>une seconde vie.</span></h1>
-      <p class="fadeup d2">Déposez vos déchets de chantier, repartez avec des matériaux certifiés. Deux centres à Mariembourg et Chastrès, pour les particuliers comme pour les pros, depuis 24 ans.</p>
+      <h1 id="h1" class="fadeup d1">Tri et recyclage<br><span>de déchets de chantier</span></h1>
+      <p class="fadeup d2">Nous trions vos gravats, votre terre et vos déchets verts à Mariembourg et à Chastrès, et nous vendons des granulats recyclés, du sable, de la terre et du béton maigre. Particuliers et professionnels, depuis 24 ans.</p>
       <div class="cta-row fadeup d3">
         <a class="btn btn-primary" href="#deposer">Déposer des déchets</a>
         <a class="btn btn-glass" href="#materiaux">Acheter des matériaux</a>
@@ -606,9 +602,9 @@ footer .bottom a{display:inline;margin-left:16px}
 </section>
 
 <div class="wide quick" aria-label="Accès rapide">
-  <a class="qcard rv" href="#deposer"><img src="https://images.unsplash.com/photo-1570026990292-2df6b1443cde?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><div><b>Déposer des déchets</b><span>Ce qu'on accepte, et où</span></div><i>›</i></a>
+  <a class="qcard rv" href="#deposer"><img src="https://images.unsplash.com/photo-1570026990292-2df6b1443cde?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><div><b>Déposer des déchets</b><span>Ce que nous acceptons</span></div><i>›</i></a>
   <a class="qcard rv dl1" href="#materiaux"><img src="https://images.unsplash.com/photo-1793114545886-f640dbca82f5?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><div><b>Acheter des matériaux</b><span>Granulats, sable, terre…</span></div><i>›</i></a>
-  <a class="qcard rv dl2" href="#calculateur"><img src="https://images.unsplash.com/photo-1760045788252-d8d386ea1d12?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><div><b>Calculer ma quantité</b><span>Tonnes et m³ en 10 secondes</span></div><i>›</i></a>
+  <a class="qcard rv dl2" href="#calculateur"><img src="https://images.unsplash.com/photo-1760045788252-d8d386ea1d12?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><div><b>Calculer ma quantité</b><span>Tonnes et m³ selon vos dimensions</span></div><i>›</i></a>
   <a class="qcard rv dl3" href="#centres"><img src="https://www.centribel.com/wp-content/uploads/2024/03/Installation-containers-Chastres-scaled.jpg" alt="" loading="lazy"><div><b>Nos deux centres</b><span>Adresses et plans d'accès</span></div><i>›</i></a>
 </div>
 
@@ -616,16 +612,15 @@ footer .bottom a{display:inline;margin-left:16px}
   <div class="wide about-grid">
     <div class="about-media rv">
       <img src="https://www.centribel.com/wp-content/uploads/2024/03/13.jpg" alt="Crible de Centribel triant des matériaux" loading="lazy">
-      <div class="about-badge"><b>24 ans</b><span>au service des chantiers de la région</span></div>
+      <div class="about-badge"><b>24 ans</b><span>d'expérience dans le recyclage</span></div>
     </div>
     <div class="about-txt">
-      <span class="eyebrow rv">Qui sommes-nous</span>
-      <h2 id="h-about" class="rv dl1">Ce qui sort d'un chantier peut construire le suivant.</h2>
-      <p class="lead rv dl2">Centribel trie et recycle les déchets de construction de l'Entre-Sambre-et-Meuse. Nous les transformons en granulats certifiés qui repartent sur de nouveaux chantiers : moins de carrières, moins de décharges.</p>
+            <h2 id="h-about" class="rv dl1">Vos gravats repartent sur d'autres chantiers</h2>
+      <p class="lead rv dl2">Centribel trie les déchets de construction de l'Entre-Sambre-et-Meuse. Nous concassons le béton et la maçonnerie pour en faire des granulats certifiés, que les entrepreneurs de la région utilisent en fondation et en remblai.</p>
       <ul class="about-list">
-        <li class="rv dl2"><span>✓</span><div><b>Particuliers et professionnels</b>Une remorque de gravats ou un chantier complet : même accueil.</div></li>
-        <li class="rv dl3"><span>✓</span><div><b>Matériaux certifiés CE2+</b>Contrôlés par Procertus, avec le statut End of Waste.</div></li>
-        <li class="rv dl4"><span>✓</span><div><b>Livraison sur chantier</b>En benne ou en camion mixer, depuis nos deux centres.</div></li>
+        <li class="rv dl2"><span>✓</span><div><b>Particuliers et professionnels</b>Nous acceptons une remorque de gravats comme les déchets d'un chantier complet.</div></li>
+        <li class="rv dl3"><span>✓</span><div><b>Matériaux certifiés CE2+</b>Procertus contrôle nos granulats, qui ont le statut End of Waste.</div></li>
+        <li class="rv dl4"><span>✓</span><div><b>Livraison sur chantier</b>Nous livrons en benne ou en camion mixer depuis nos deux centres.</div></li>
       </ul>
       <div class="stats-row rv dl4">
         <div><b>2</b><span>centres agréés</span></div>
@@ -640,9 +635,8 @@ footer .bottom a{display:inline;margin-left:16px}
   <div class="wide">
     <div class="dep-top">
       <div class="dep-left">
-        <span class="eyebrow rv">Évacuation de déchets</span>
-        <h2 id="h-dep" class="rv dl1">Est-ce que je peux le déposer&nbsp;?</h2>
-        <p class="lead rv dl2">Tapez ce qu'il y a dans votre remorque. Réponse immédiate, avec le centre où le déposer.</p>
+                <h2 id="h-dep" class="rv dl1">Est-ce que je peux le déposer&nbsp;?</h2>
+        <p class="lead rv dl2">Tapez ce qu'il y a dans votre remorque : le site vous dit si nous l'acceptons et dans quel centre.</p>
         <div class="search rv dl3">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="Plaques de plâtre, branches, châssis PVC…" autocomplete="off" aria-label="Rechercher un type de déchet">
@@ -670,9 +664,8 @@ footer .bottom a{display:inline;margin-left:16px}
 <section class="dark" id="parcours" aria-labelledby="h-voy">
   <div class="wide">
     <div class="wrap head center" style="padding:0">
-      <span class="eyebrow rv">L'économie circulaire, concrètement</span>
-      <h2 id="h-voy" class="rv dl1">Le voyage de vos gravats.</h2>
-      <p class="lead rv dl2">Ce que vous déposez le matin peut repartir sur un autre chantier quelques semaines plus tard.</p>
+            <h2 id="h-voy" class="rv dl1">Ce que deviennent vos gravats</h2>
+      <p class="lead rv dl2">Du pont à bascule au chantier suivant, vos gravats passent par cinq étapes.</p>
     </div>
     <div class="journey-photo rv"><img id="jImg" src="https://www.centribel.com/wp-content/uploads/2024/03/IMG_20190507_101354-scaled.jpg" alt="Concassage de gravats sur le site de Centribel" loading="lazy"></div>
     <div class="wrap" style="padding:0 22px">
@@ -691,9 +684,8 @@ footer .bottom a{display:inline;margin-left:16px}
 <section id="chantier" aria-labelledby="h-ch">
   <div class="wide">
     <div class="head center wrap" style="padding:0">
-      <span class="eyebrow rv">Nos matériaux, sur le terrain</span>
-      <h2 id="h-ch" class="rv dl1">Quel matériau pour votre chantier&nbsp;?</h2>
-      <p class="lead rv dl2">Choisissez votre projet, puis survolez les couches. Chaque matériau marqué en vert est disponible chez Centribel.</p>
+            <h2 id="h-ch" class="rv dl1">Quel matériau pour votre chantier&nbsp;?</h2>
+      <p class="lead rv dl2">Choisissez votre projet et passez la souris sur chaque couche. Nous vendons tous les matériaux marqués en vert.</p>
     </div>
     <div class="center"><div class="seg rv" id="scenes" role="tablist" aria-label="Type de chantier" style="margin-top:0"></div></div>
     <div class="scene rv">
@@ -705,16 +697,15 @@ footer .bottom a{display:inline;margin-left:16px}
         <div class="legend" id="legend"></div>
       </div>
     </div>
-    <p class="note">Coupe indicative : les épaisseurs dépendent de votre terrain et de l'usage. On vous conseille volontiers au 060 31 14 38.</p>
+    <p class="note">Coupe indicative : les épaisseurs dépendent de votre terrain et de l'usage. Appelez-nous au 060 31 14 38 pour un conseil.</p>
   </div>
 </section>
 
 <section class="bg2" id="materiaux" aria-labelledby="h-mat">
   <div class="wide">
     <div class="head center wrap" style="padding:0">
-      <span class="eyebrow rv">Produits</span>
-      <h2 id="h-mat" class="rv dl1">Nos matériaux.</h2>
-      <p class="lead rv dl2">À venir chercher sur place, ou livrés sur votre chantier en benne ou en camion mixer.</p>
+            <h2 id="h-mat" class="rv dl1">Nos matériaux</h2>
+      <p class="lead rv dl2">Vous venez les chercher sur place, ou nous les livrons en benne ou en camion mixer.</p>
     </div>
     <div class="prods">
       <article class="prod big rv">
@@ -740,8 +731,8 @@ footer .bottom a{display:inline;margin-left:16px}
     </div>
     <div class="cert rv">
       <div>
-        <h3>Recyclé ne veut pas dire au rabais.</h3>
-        <p>Nos granulats recyclés sont certifiés par Procertus et ont le statut « End of Waste » : juridiquement, ce ne sont plus des déchets mais des matériaux de construction à part entière. Fiche technique sur simple demande.</p>
+        <h3>Des granulats recyclés certifiés</h3>
+        <p>Procertus certifie nos granulats recyclés CE2+. Ils ont aussi le statut « End of Waste » : la loi les classe comme matériaux de construction, et plus comme déchets. Demandez-nous la fiche technique.</p>
       </div>
       <div class="badges">
         <div class="badge"><b>CE2+</b><span>Certification Procertus</span></div>
@@ -754,9 +745,8 @@ footer .bottom a{display:inline;margin-left:16px}
 <section id="calculateur" aria-labelledby="h-calc">
   <div class="wide">
     <div class="head center wrap" style="padding:0">
-      <span class="eyebrow rv">Calculateur</span>
-      <h2 id="h-calc" class="rv dl1">Combien vous en faut-il&nbsp;?</h2>
-      <p class="lead rv dl2">Choisissez un exemple ou entrez vos dimensions. On estime le volume et le poids, puis vous demandez votre devis en un clic.</p>
+            <h2 id="h-calc" class="rv dl1">Combien vous en faut-il&nbsp;?</h2>
+      <p class="lead rv dl2">Choisissez un exemple ou entrez vos dimensions. Le calculateur estime le volume et le poids, et prépare votre demande de devis.</p>
     </div>
     <div class="calc rv">
       <div class="cin">
@@ -803,9 +793,8 @@ footer .bottom a{display:inline;margin-left:16px}
 <section class="bg2" id="services" aria-labelledby="h-svc">
   <div class="wide">
     <div class="head center wrap" style="padding:0">
-      <span class="eyebrow rv">Services</span>
-      <h2 id="h-svc" class="rv dl1">Les bonnes machines. Au bon endroit.</h2>
-      <p class="lead rv dl2">Dans nos centres ou directement sur votre chantier.</p>
+            <h2 id="h-svc" class="rv dl1">Nos services</h2>
+      <p class="lead rv dl2">Nos équipes travaillent dans nos centres ou sur votre chantier.</p>
     </div>
     <div class="svcs">
       <article class="svc rv"><div class="ph"><img src="https://www.centribel.com/wp-content/uploads/2024/03/IMG_20190507_101354-scaled.jpg" alt="Concassage de gravats" loading="lazy"></div><div class="tx"><h3>Concassage</h3><p>Vos gravats transformés en granulats de différents calibres, chez nous ou sur place.</p></div></article>
@@ -821,9 +810,8 @@ footer .bottom a{display:inline;margin-left:16px}
 <section id="centres" aria-labelledby="h-cen">
   <div class="wide">
     <div class="head center wrap" style="padding:0">
-      <span class="eyebrow rv">Nos centres</span>
-      <h2 id="h-cen" class="rv dl1">Deux centres. Près de chez vous.</h2>
-      <p class="lead rv dl2">Agréés par la Région wallonne. Ouverts du lundi au vendredi, de 7h à 12h et de 12h30 à 17h.</p>
+            <h2 id="h-cen" class="rv dl1">Nos deux centres</h2>
+      <p class="lead rv dl2">La Région wallonne agrée nos deux centres. Ils ouvrent du lundi au vendredi, de 7h à 12h et de 12h30 à 17h.</p>
     </div>
     <div class="centres">
       <article class="centre rv">
@@ -863,8 +851,7 @@ footer .bottom a{display:inline;margin-left:16px}
 <section class="bg2" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="head center">
-      <span class="eyebrow rv">Questions fréquentes</span>
-      <h2 id="h-faq" class="rv dl1">Vous vous demandez peut-être…</h2>
+            <h2 id="h-faq" class="rv dl1">Questions fréquentes</h2>
     </div>
     <div class="faq rv">
       <details><summary>Quels sont les horaires des centres&nbsp;?</summary><p>Mariembourg et Chastrès sont ouverts du lundi au vendredi, de 7h à 12h et de 12h30 à 17h.</p></details>
@@ -882,8 +869,7 @@ footer .bottom a{display:inline;margin-left:16px}
 <section id="contact" aria-labelledby="h-con">
   <div class="wrap contact-grid">
     <div class="rv">
-      <span class="eyebrow">Contact</span>
-      <h2 id="h-con">Parlons de votre chantier.</h2>
+            <h2 id="h-con">Demandez votre devis</h2>
       <a class="phone" href="tel:+3260311438">060 31 14 38</a>
       <div class="mails">
         <p><span>Questions générales</span><a href="mailto:info@centribel.com">info@centribel.com</a></p>
@@ -957,7 +943,7 @@ $$('#menu a').forEach(a=>a.addEventListener('click',()=>{$('#menu').classList.re
 
 /* apparition au scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-$$('.rv,#steps').forEach(el=>io.observe(el));
+$$('.rv').forEach(el=>io.observe(el));
 
 /* effets liés au scroll */
 const hbg=$('#heroBg'),jImg=$('#jImg');
@@ -968,7 +954,16 @@ function onScroll(){
   const r=jImg.parentElement.getBoundingClientRect();
   if(r.top<vh&&r.bottom>0){const k=(r.top+r.height/2-vh/2)/vh;jImg.style.transform=`scale(1.15) translateY(${k*-40}px)`}
 }
-addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+/* barre des 5 étapes : avance au rythme du scroll */
+const stEl=$('#steps'),stBar=$('#steps .bar'),stItems=$$('#steps .stp');
+function stepsProgress(){
+  const r=stEl.getBoundingClientRect(),vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+  stBar.style.transform=innerWidth<=1000?`scaleY(${p})`:`scaleX(${p})`;
+  stItems.forEach((e,i)=>e.classList.toggle('lit',p>0&&p>=i/(stItems.length-1)-.02));
+}
+addEventListener('scroll',()=>requestAnimationFrame(()=>{onScroll();stepsProgress()}),{passive:true});
+addEventListener('resize',stepsProgress);onScroll();stepsProgress();
 
 /* déchets */
 const waste=[
@@ -1066,19 +1061,19 @@ const T={
  earth:'photo-1613036582025-ba1d4ccb3226',concrete:'photo-1787602525716-3c36be37d5fb',lean:'photo-1673978483362-7394ef237825',asphalt:'photo-1575722290270-626b0208df99'};
 const P={recy:'Granulats recyclés',stone:'Pierre naturelle',sand:'Sable',earth:'Terre',lean:'Béton maigre'};
 const scenes=[
- {name:'Allée de garage',photo:'photo-1762117360928-1548ff7ab5a2',tag:'Une allée qui supporte une voiture sans s\'affaisser',layers:[
+ {name:'Allée de garage',photo:'photo-1762117360928-1548ff7ab5a2',tag:'Allée de garage avec voiture',layers:[
    {n:'Pavés',t:'pavers',h:34,d:'Votre revêtement final.'},
    {n:'Lit de pose',t:'sand',h:28,d:'Sable de remblai tamisé pour caler les pavés.',p:'sand'},
    {n:'Fondation',t:'recy',h:64,d:'Granulats recyclés CE2+ compactés : la couche qui porte la voiture.',p:'recy'},
    {n:'Sous-fondation',t:'gravel',h:54,d:'Granulats recyclés ou pierre naturelle pour drainer et répartir la charge.',p:'stone'},
    {n:'Sol en place',t:'soil',h:60,d:'Le terrain naturel, nivelé et compacté.'}]},
- {name:'Terrasse ou dalle',photo:'photo-1711098256574-7b497260cdc9',tag:'Une terrasse bien plane, qui ne bouge pas avec les années',layers:[
+ {name:'Terrasse ou dalle',photo:'photo-1711098256574-7b497260cdc9',tag:'Terrasse sur dalle',layers:[
    {n:'Dalle ou carrelage',t:'concrete',h:34,d:'Coulée ou posée par votre maçon.'},
    {n:'Béton maigre',t:'lean',h:30,d:'Couche de propreté bien plane, livrée en mixer.',p:'lean'},
    {n:'Empierrement',t:'recy',h:62,d:'Granulats recyclés compactés pour une base stable.',p:'recy'},
    {n:'Remblai',t:'earth',h:52,d:'Terre de remblai pour remettre le terrain à niveau.',p:'earth'},
    {n:'Sol en place',t:'soil',h:52,d:'Le terrain naturel.'}]},
- {name:'Tranchée',photo:'photo-1630288214173-a119cf823388',tag:'Une tranchée qui protège vos tuyaux et vos câbles',trench:true,layers:[
+ {name:'Tranchée',photo:'photo-1630288214173-a119cf823388',tag:'Tranchée pour tuyaux et câbles',trench:true,layers:[
    {n:'Surface',t:'asphalt',h:26,d:'Revêtement remis en place.',full:true},
    {n:'Remblai',t:'earth',h:58,d:'Terre de remblai pour refermer la tranchée.',p:'earth'},
    {n:'Enrobage',t:'sand',h:74,d:'Sable de remblai tamisé : protège le tuyau des pierres.',p:'sand'},
