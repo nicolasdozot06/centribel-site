@@ -767,9 +767,9 @@ footer .bottom a{display:inline;margin-left:16px}
           <label><input type="radio" name="m" value="lean"><span>Béton maigre</span></label>
         </div>
         <div class="dims">
-          <div class="dim"><label class="lbl" for="L">Longueur</label><div class="box"><input id="L" type="number" min="0" step="0.5" value="10" inputmode="decimal"><em>m</em></div></div>
-          <div class="dim"><label class="lbl" for="W">Largeur</label><div class="box"><input id="W" type="number" min="0" step="0.5" value="3" inputmode="decimal"><em>m</em></div></div>
-          <div class="dim"><label class="lbl" for="H">Épaisseur</label><div class="box"><input id="H" type="number" min="0" step="1" value="20" inputmode="decimal"><em>cm</em></div></div>
+          <div class="dim"><label class="lbl" for="L">Longueur</label><div class="box"><input id="L" type="number" min="0" max="500" step="0.5" value="10" inputmode="decimal"><em>m</em></div></div>
+          <div class="dim"><label class="lbl" for="W">Largeur</label><div class="box"><input id="W" type="number" min="0" max="200" step="0.5" value="3" inputmode="decimal"><em>m</em></div></div>
+          <div class="dim"><label class="lbl" for="H">Épaisseur</label><div class="box"><input id="H" type="number" min="0" max="200" step="1" value="20" inputmode="decimal"><em>cm</em></div></div>
         </div>
       </div>
       <div class="cout" aria-live="polite">
@@ -1149,7 +1149,12 @@ function drawIso(){
 }
 function calc(){
   const m=$('input[name=m]:checked').value;
-  const L=Math.max(0,+$('#L').value||0),W=Math.max(0,+$('#W').value||0),H=Math.max(0,+$('#H').value||0);
+  let capped='';
+  const clamp=(id,max,label,unit)=>{const el=$('#'+id);let v=parseFloat(String(el.value).replace(',','.'));
+    if(!isFinite(v)||v<0)v=0;
+    if(v>max){v=max;el.value=max;capped=`${label} limitée à ${max} ${unit}. Pour un plus grand chantier, appelez-nous au 060 31 14 38.`}
+    return v};
+  const L=clamp('L',500,'Longueur','m'),W=clamp('W',200,'Largeur','m'),H=clamp('H',200,'Épaisseur','cm');
   const surf=L*W,vol=surf*H/100;
   anim($('#oSurf'),surf,1);anim($('#oVol'),vol,2);
   let q;
@@ -1161,6 +1166,7 @@ function calc(){
     q=`${vol.toLocaleString('fr-BE',{maximumFractionDigits:2})} m³`;}
   $('#calcBtn').dataset.msg=`Bonjour, je souhaiterais un devis pour environ ${q} de ${names[m]} (surface de ${L} m × ${W} m, épaisseur ${H} cm).`;
   $('#calcBtn').dataset.prod=prodName[m];
+  if(capped)$('#oTip').textContent=capped;
   isoTarget(L||.1,W||.1,H||1,m);
 }
 $$('.mat input,.dims input').forEach(e=>e.addEventListener('input',()=>{$$('#presets button').forEach(b=>b.classList.remove('on'));calc()}));
