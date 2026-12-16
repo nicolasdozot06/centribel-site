@@ -607,6 +607,10 @@ footer .credit{margin-top:14px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js .rv,.rv,.fadeup{opacity:1;transform:none}
 }
+/* Écrans de portable : fenêtre large mais peu haute. Tout le site passe à une échelle réduite, proportions inchangées. */
+@media (min-width:1001px) and (max-height:840px) and (hover:hover) and (pointer:fine){html{zoom:.9}}
+@media (min-width:1001px) and (max-height:740px) and (hover:hover) and (pointer:fine){html{zoom:.85}}
+@media (min-width:1001px) and (max-height:640px) and (hover:hover) and (pointer:fine){html{zoom:.8}}
 </style>
 </head>
 <body>
