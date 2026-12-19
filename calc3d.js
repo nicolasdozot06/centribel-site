@@ -267,10 +267,10 @@ export function create(host,{reduce=false}={}){
     /* premier passage : les shaders se compilent en tâche de fond avant le premier rendu, sans bloquer la page */
     if(!warm){if(warm===false){warm=null;rebuild();place();const go=()=>{warm=true;kick()};
       try{renderer.compileAsync(scene,cam).then(go,go)}catch(e){go()}}return}
-    const snap=reduce||(low&&!shown),k=snap?1:.17;let dd=0;
+    const snap=reduce||(low&&!shown),k=snap?1:.24;let dd=0;
     for(const key of['a','b','c']){const dl=tgt[key]-cur[key];if(Math.abs(dl)<.002)cur[key]=tgt[key];else{cur[key]+=dl*k;dd+=Math.abs(dl)}}
     if(dirty||dd)rebuild();
-    let dv=0;if(!drag){const e=snap?1:.07,da=view.taz-view.az,de=view.tel-view.el;if(Math.abs(da)+Math.abs(de)>.002){view.az+=da*e;view.el+=de*e;dv=1}}
+    let dv=0;if(!drag){const e=snap?1:.13,da=view.taz-view.az,de=view.tel-view.el;if(Math.abs(da)+Math.abs(de)>.002){view.az+=da*e;view.el+=de*e;dv=1}}
     place();renderer.render(scene,cam);labels();
     if(!shown){shown=true;host.classList.add('ready')}
     if(dd||dv||drag)kick();

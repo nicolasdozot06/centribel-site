@@ -27,7 +27,7 @@ if(matchMedia('(hover:none)').matches){const l=$('#chantier .lead');if(l)l.textC
 })();
 
 /* apparition au scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 40px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
 /* effets liés au scroll */
@@ -89,8 +89,8 @@ function showWaste(i){
      <span class="site ${w.both?'y':'n'}">${w.both?'✓':'✕'} Chastrès</span>
      ${w.both?'':'<span>(ce type de déchet n\'est pas accepté à Chastrès)</span>'}</div>
    <div class="wcols">
-    <div class="ok"><h4>Accepté</h4><ul>${w.ok.map((x,k)=>`<li style="animation-delay:${k*.04}s">${x}</li>`).join('')}</ul></div>
-    <div class="no"><h4>Refusé</h4><ul>${w.no.map((x,k)=>`<li style="animation-delay:${.08+k*.04}s">${x}</li>`).join('')}</ul></div>
+    <div class="ok"><h4>Accepté</h4><ul>${w.ok.map((x,k)=>`<li style="animation-delay:${k*.02}s">${x}</li>`).join('')}</ul></div>
+    <div class="no"><h4>Refusé</h4><ul>${w.no.map((x,k)=>`<li style="animation-delay:${.04+k*.02}s">${x}</li>`).join('')}</ul></div>
    </div>
    <div class="wextra">${w.extra||'Tarifs sur demande au <a href="tel:+3260311438">060 31 14 38</a> ou via le <a href="#contact">formulaire de devis</a>.'}</div>
   </div>`;
@@ -185,9 +185,9 @@ function drawScene(i){
   const K=1.25;
   let html=s.layers.map((l,k)=>{
     const core=s.trench&&!l.full;
-    return `<div class="stratum grow" data-k="${k}" style="height:${l.h*K}px;${core&&l.t==='sand'?'align-items:flex-start;padding-top:8px;':''}background-image:${core?bg('soil',600):bg(l.t,600)};animation-delay:${k*.1}s">${core?`<div class="core" style="background-image:${bg(l.t,500)}"></div>`:''}<span class="tag">${l.n}</span></div>`;
+    return `<div class="stratum grow" data-k="${k}" style="height:${l.h*K}px;${core&&l.t==='sand'?'align-items:flex-start;padding-top:8px;':''}background-image:${core?bg('soil',600):bg(l.t,600)};animation-delay:${k*.05}s">${core?`<div class="core" style="background-image:${bg(l.t,500)}"></div>`:''}<span class="tag">${l.n}</span></div>`;
   }).join('');
-  if(s.trench){const top=(s.layers[0].h+s.layers[1].h+s.layers[2].h*.7)*K-28;html+=`<div class="pipe grow" style="top:${top}px;animation-delay:.5s"></div>`}
+  if(s.trench){const top=(s.layers[0].h+s.layers[1].h+s.layers[2].h*.7)*K-28;html+=`<div class="pipe grow" style="top:${top}px;animation-delay:.25s"></div>`}
   $('#strata').innerHTML=html;
   $('#legend').innerHTML=s.layers.map((l,k)=>`<div class="leg" data-k="${k}"><span class="sw" style="background-image:${bg(l.t,200)}"></span><div><b>${l.n}</b><small>${l.d}</small>${l.p?`<span class="ours">${P[l.p]} · disponible chez Centribel</span>`:''}</div></div>`).join('');
   const hl=k=>{act=k;$$('.stratum').forEach(e=>{const on=+e.dataset.k===k;e.classList.toggle('on',on);e.classList.toggle('dim',k>=0&&!on)});$$('.leg').forEach(e=>e.classList.toggle('on',+e.dataset.k===k))};
