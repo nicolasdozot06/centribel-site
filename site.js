@@ -3,8 +3,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const U=(id,w)=>`assets/photos/${id}-${w<=250?240:w<=650?600:1200}.webp`;
 
 /* menu */
-$('#burger').onclick=function(){const o=$('#menu').classList.toggle('open');this.classList.toggle('x',o);this.setAttribute('aria-expanded',o)};
-$$('#menu a').forEach(a=>a.addEventListener('click',()=>{$('#menu').classList.remove('open');$('#burger').classList.remove('x');$('#burger').setAttribute('aria-expanded','false')}));
+const menu=$('#menu'),burger=$('#burger');
+/* menu ouvert : la page derrière ne défile plus (classe menu-open sur <html>) */
+function setMenu(o){menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('menu-open',o)}
+burger.onclick=()=>setMenu(!menu.classList.contains('open'));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
 if(matchMedia('(hover:none)').matches){const l=$('#chantier .lead');if(l)l.textContent=l.textContent.replace('passez la souris sur','touchez')}
 
@@ -26,9 +31,11 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 
 /* effets liés au scroll */
+/* sur écran tactile, pas de parallaxe : le fond reste fixe et le défilement reste fluide */
+const lite=matchMedia('(hover:none),(max-width:1000px)').matches;
 const hbg=$('#heroBg'),jImg=$('#jImg');
 function onScroll(){
-  if(reduce)return;
+  if(reduce||lite)return;
   const y=scrollY,vh=innerHeight;
   if(y<vh*1.2)hbg.style.transform=`translateY(${y*.3}px) scale(${1+y/vh*.06})`;
   const r=jImg.parentElement.getBoundingClientRect();
@@ -42,7 +49,10 @@ function stepsProgress(){
   stBar.style.transform=innerWidth<=1000?`scaleY(${p})`:`scaleX(${p})`;
   stItems.forEach((e,i)=>e.classList.toggle('lit',p>0&&p>=i/(stItems.length-1)-.02));
 }
-addEventListener('scroll',()=>requestAnimationFrame(()=>{onScroll();stepsProgress()}),{passive:true});
+/* un seul calcul par image, et la barre des étapes seulement quand elle est proche de l'écran */
+let stNear=true,ticking=false;
+new IntersectionObserver(es=>{stNear=es[0].isIntersecting;if(stNear)stepsProgress()},{rootMargin:'400px'}).observe(stEl);
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();if(stNear)stepsProgress()})},{passive:true});
 addEventListener('resize',stepsProgress);onScroll();stepsProgress();
 
 /* déchets */
@@ -86,7 +96,7 @@ function showWaste(i){
   </div>`;
 }
 waste.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wtile';b.setAttribute('role','tab');
-  b.innerHTML=`<img src="${U(w.img,500)}" alt="" loading="lazy"><span><b>${w.name}</b><small>${w.both?'Mariembourg et Chastrès':'Mariembourg seulement'}</small></span>`;
+  b.innerHTML=`<img src="${U(w.img,500)}" alt="" loading="lazy" decoding="async"><span><b>${w.name}</b><small>${w.both?'Mariembourg et Chastrès':'Mariembourg seulement'}</small></span>`;
   b.onclick=()=>showWaste(i);$('#wgrid').appendChild(b)});
 showWaste(0);
 
@@ -256,9 +266,17 @@ let iso3=null,isoArgs=[10,3,20,'recy'];
 function isoTarget(L,W,H,m){isoArgs=[L,W,H,m];if(iso3){iso3.set(L,W,H,m,[$('#L').value,$('#W').value,$('#H').value]);return}
   iso.tL=L;iso.tW=W;iso.tH=H;iso.m=m;if(!iso.raf)iso.raf=requestAnimationFrame(isoStep)}
 /* maquette 3D chargée à l'approche du calculateur ; dessin 2D en secours si WebGL est indisponible */
+/* le fichier se télécharge à l'approche ; la scène se construit quand le défilement fait une pause,
+   ou au plus tard quand le calculateur arrive à l'écran, pour ne pas bloquer le défilement */
+let isoMod=null,isoSeen=false,isoTimer=0;
+const isoFlat=()=>{$('.iso').classList.add('flat');drawIso()};
+function isoStart(){clearTimeout(isoTimer);if(iso3||!isoMod)return;window.removeEventListener('scroll',isoCalm);
+  try{iso3=isoMod.create($('.iso'),{reduce});isoTarget(...isoArgs)}catch(e){isoMod=null;isoFlat()}}
+function isoCalm(){if(iso3||!isoMod)return;clearTimeout(isoTimer);if(isoSeen)return isoStart();
+  isoTimer=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(isoStart,{timeout:500}):isoStart(),250)}
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
-  import('./calc3d.js').then(m=>{iso3=m.create($('.iso'),{reduce});isoTarget(...isoArgs)})
-    .catch(()=>{$('.iso').classList.add('flat');drawIso()})},{rootMargin:'1200px'}).observe($('.iso'));
+  import('./calc3d.js').then(m=>{isoMod=m;addEventListener('scroll',isoCalm,{passive:true});isoCalm()}).catch(isoFlat)},{rootMargin:'1200px'}).observe($('.iso'));
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();isoSeen=true;isoStart()}).observe($('.iso'));
 function isoStep(){
   const k=reduce?1:.16;iso.L+=(iso.tL-iso.L)*k;iso.W+=(iso.tW-iso.W)*k;iso.H+=(iso.tH-iso.H)*k;
   drawIso();

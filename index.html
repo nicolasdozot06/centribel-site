@@ -192,9 +192,10 @@ nav .btn{font-size:14px;padding:7px 15px;color:#fff}
 .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.6s}
 @keyframes fu{to{opacity:1;transform:none}}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink2);background:var(--bg2);padding:7px 14px;border-radius:980px;margin-bottom:22px}
-.status i{width:8px;height:8px;border-radius:50%;background:#a1a1a6}
-.status.open i{background:#30b94d;box-shadow:0 0 0 0 rgba(48,185,77,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(48,185,77,0)}100%{box-shadow:0 0 0 0 rgba(48,185,77,0)}}
+.status i{position:relative;width:8px;height:8px;border-radius:50%;background:#a1a1a6}
+.status.open i{background:#30b94d}
+.status.open i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#30b94d;opacity:.6;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3);opacity:0}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
@@ -566,7 +567,12 @@ footer .credit{margin-top:14px}
 }
 
 @media (max-width:1000px){
-  nav{position:fixed;top:60px;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 26px;display:none;border-bottom:1px solid rgba(0,0,0,.06)}
+  /* téléphone et tablette : pas de flou sous l'en-tête (coûteux au défilement), menu plein écran opaque, page bloquée derrière */
+  header{background:rgba(255,255,255,.95);backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav{position:fixed;top:60px;left:0;right:0;bottom:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 26px;display:none;overflow-y:auto;overscroll-behavior:contain}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open header{background:#fff}
+  .stratum .tag,.dep-photo-tag{backdrop-filter:none;-webkit-backdrop-filter:none}
   nav.open{display:flex}
   nav a{font-size:19px;padding:14px 0;border-bottom:1px solid #eee;color:var(--ink)}
   nav .btn{margin-top:16px;font-size:17px;padding:13px}
@@ -604,6 +610,7 @@ footer .credit{margin-top:14px}
   footer .bottom a{margin:0 14px 0 0}
 }
 @media (prefers-reduced-motion:reduce){
+  .status.open i::after{animation:none;opacity:0}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js .rv,.rv,.fadeup{opacity:1;transform:none}
 }
@@ -658,16 +665,16 @@ footer .credit{margin-top:14px}
 </section>
 
 <div class="wide quick" aria-label="Accès rapide">
-  <a class="qcard rv" href="#deposer"><img src="assets/photos/photo-1570026990292-2df6b1443cde-600.webp" alt="" loading="lazy"><div><b>Déposer des déchets</b><span>Ce que nous acceptons</span></div><i>›</i></a>
-  <a class="qcard rv dl1" href="#materiaux"><img src="assets/photos/photo-1793114545886-f640dbca82f5-600.webp" alt="" loading="lazy"><div><b>Acheter des matériaux</b><span>Granulats, sable, terre…</span></div><i>›</i></a>
-  <a class="qcard rv dl2" href="#calculateur"><img src="assets/photos/photo-1760045788252-d8d386ea1d12-600.webp" alt="" loading="lazy"><div><b>Calculer ma quantité</b><span>Tonnes et m³ selon vos dimensions</span></div><i>›</i></a>
-  <a class="qcard rv dl3" href="#centres"><img src="assets/centre-chastres-160.webp" alt="" loading="lazy" width="160" height="107"><div><b>Nos deux centres</b><span>Adresses et plans d'accès</span></div><i>›</i></a>
+  <a class="qcard rv" href="#deposer"><img src="assets/photos/photo-1570026990292-2df6b1443cde-600.webp" alt="" loading="lazy" decoding="async"><div><b>Déposer des déchets</b><span>Ce que nous acceptons</span></div><i>›</i></a>
+  <a class="qcard rv dl1" href="#materiaux"><img src="assets/photos/photo-1793114545886-f640dbca82f5-600.webp" alt="" loading="lazy" decoding="async"><div><b>Acheter des matériaux</b><span>Granulats, sable, terre…</span></div><i>›</i></a>
+  <a class="qcard rv dl2" href="#calculateur"><img src="assets/photos/photo-1760045788252-d8d386ea1d12-600.webp" alt="" loading="lazy" decoding="async"><div><b>Calculer ma quantité</b><span>Tonnes et m³ selon vos dimensions</span></div><i>›</i></a>
+  <a class="qcard rv dl3" href="#centres"><img src="assets/centre-chastres-160.webp" alt="" loading="lazy" decoding="async" width="160" height="107"><div><b>Nos deux centres</b><span>Adresses et plans d'accès</span></div><i>›</i></a>
 </div>
 
 <section class="about" aria-labelledby="h-about">
   <div class="wide about-grid">
     <div class="about-media rv">
-      <img src="assets/crible-900.webp" srcset="assets/crible-480.webp 480w, assets/crible-900.webp 900w, assets/crible-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 50vw" width="900" height="600" alt="Crible de Centribel triant des matériaux" loading="lazy">
+      <img src="assets/crible-900.webp" srcset="assets/crible-480.webp 480w, assets/crible-900.webp 900w, assets/crible-1400.webp 1400w" sizes="(max-width:1000px) 100vw, 50vw" width="900" height="600" alt="Crible de Centribel triant des matériaux" loading="lazy" decoding="async">
       <div class="about-badge"><b>24 ans</b><span>d'expérience dans le recyclage</span></div>
     </div>
     <div class="about-txt">
@@ -706,7 +713,7 @@ footer .credit{margin-top:14px}
         </ol>
       </div>
       <div class="dep-photo rv dl2">
-        <img src="assets/photos/photo-1760045788252-d8d386ea1d12-1200.webp" alt="Camion-benne déchargeant des matériaux" loading="lazy">
+        <img src="assets/photos/photo-1760045788252-d8d386ea1d12-1200.webp" alt="Camion-benne déchargeant des matériaux" loading="lazy" decoding="async">
         <div class="dep-photo-tag"><b>Pas sûr ?</b> Appelez avant de charger : <a href="tel:+3260311438">060 31 14 38</a></div>
       </div>
     </div>
@@ -760,7 +767,7 @@ footer .credit{margin-top:14px}
             <h2 id="h-voy" class="rv dl1">Ce que deviennent vos gravats</h2>
       <p class="lead rv dl2">Du pont à bascule au chantier suivant, vos gravats passent par cinq étapes.</p>
     </div>
-    <div class="journey-photo rv"><img id="jImg" src="assets/concassage-900.webp" srcset="assets/concassage-480.webp 480w, assets/concassage-900.webp 900w, assets/concassage-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 1100px" width="900" height="506" alt="Concassage de gravats sur le site de Centribel" loading="lazy"></div>
+    <div class="journey-photo rv"><img id="jImg" src="assets/concassage-900.webp" srcset="assets/concassage-480.webp 480w, assets/concassage-900.webp 900w, assets/concassage-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 1100px" width="900" height="506" alt="Concassage de gravats sur le site de Centribel" loading="lazy" decoding="async"></div>
     <div class="wrap" style="padding:0 22px">
       <div class="steps" id="steps">
         <div class="bar"></div>
@@ -806,23 +813,23 @@ footer .credit{margin-top:14px}
     </div>
     <div class="prods">
       <article class="prod big rv">
-        <div class="ph"><img src="assets/photos/photo-1793114545886-f640dbca82f5-1200.webp" alt="Granulats de béton concassé recyclé" loading="lazy"></div>
+        <div class="ph"><img src="assets/photos/photo-1793114545886-f640dbca82f5-1200.webp" alt="Granulats de béton concassé recyclé" loading="lazy" decoding="async"></div>
         <div class="tx"><h3>Granulats recyclés</h3><p>Béton, mixte inerte et tarmac concassés. Contrôlés et certifiés, pour vos fondations et sous-fondations.</p><div class="chips"><span class="chip g">CE2+</span><span class="chip g">End of Waste</span><span class="chip">Mariembourg · Chastrès</span></div></div>
       </article>
       <article class="prod big rv dl1">
-        <div class="ph"><img src="assets/photos/photo-1695414628474-d21608bbe0c7-1200.webp" alt="Camion mixer livrant du béton" loading="lazy"></div>
+        <div class="ph"><img src="assets/photos/photo-1695414628474-d21608bbe0c7-1200.webp" alt="Camion mixer livrant du béton" loading="lazy" decoding="async"></div>
         <div class="tx"><h3>Béton maigre et stabilisé</h3><p>Prêt à l'emploi, produit dans notre centrale à béton avec des granulats recyclés ou naturels. Livré en mixer.</p><div class="chips"><span class="chip">Centrale à béton</span><span class="chip">Mariembourg</span></div></div>
       </article>
       <article class="prod rv">
-        <div class="ph"><img src="assets/photos/photo-1620914695139-9507be60a425-1200.webp" alt="Pierre calcaire concassée" loading="lazy"></div>
+        <div class="ph"><img src="assets/photos/photo-1620914695139-9507be60a425-1200.webp" alt="Pierre calcaire concassée" loading="lazy" decoding="async"></div>
         <div class="tx"><h3>Pierre naturelle</h3><p>Calcaire concassé, tout droit sorti de carrière.</p></div>
       </article>
       <article class="prod rv dl1">
-        <div class="ph"><img src="assets/photos/photo-1785791516517-aae4ca2fcfcb-1200.webp" alt="Tas de sable" loading="lazy"></div>
+        <div class="ph"><img src="assets/photos/photo-1785791516517-aae4ca2fcfcb-1200.webp" alt="Tas de sable" loading="lazy" decoding="async"></div>
         <div class="tx"><h3>Sable</h3><p>Sable maçon pour vos mortiers, sable de remblai tamisé pour vos tranchées.</p></div>
       </article>
       <article class="prod rv dl2">
-        <div class="ph"><img src="assets/photos/photo-1613036582025-ba1d4ccb3226-1200.webp" alt="Terre de remblai" loading="lazy"></div>
+        <div class="ph"><img src="assets/photos/photo-1613036582025-ba1d4ccb3226-1200.webp" alt="Terre de remblai" loading="lazy" decoding="async"></div>
         <div class="tx"><h3>Terre</h3><p>Terre de remblai pour remblais techniques et nivellement de terrain.</p></div>
       </article>
     </div>
@@ -894,11 +901,11 @@ footer .credit{margin-top:14px}
       <p class="lead rv dl2">Nos équipes travaillent dans nos centres ou sur votre chantier.</p>
     </div>
     <div class="svcs">
-      <article class="svc rv"><div class="ph"><img src="assets/concassage-900.webp" srcset="assets/concassage-480.webp 480w, assets/concassage-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="506" alt="Concassage de gravats" loading="lazy"></div><div class="tx"><h3>Concassage</h3><p>Vos gravats transformés en granulats de différents calibres, chez nous ou sur place.</p></div></article>
-      <article class="svc rv dl1"><div class="ph"><img src="assets/crible-900.webp" srcset="assets/crible-480.webp 480w, assets/crible-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="600" alt="Crible séparant les matériaux par taille" loading="lazy"></div><div class="tx"><h3>Criblage</h3><p>Tri des matériaux par taille pour obtenir le bon calibre.</p></div></article>
-      <article class="svc rv dl2"><div class="ph"><img src="assets/pincage-900.webp" srcset="assets/pincage-480.webp 480w, assets/pincage-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="506" alt="Pince hydraulique démolissant du béton armé" loading="lazy"></div><div class="tx"><h3>Pinçage de béton armé</h3><p>Démolition de piliers, poutres et dalles avec très peu de vibrations.</p></div></article>
-      <article class="svc rv"><div class="ph"><img src="assets/centre-chastres-900.webp" srcset="assets/centre-chastres-480.webp 480w, assets/centre-chastres-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="600" alt="Conteneurs et bennes du centre de Chastrès" loading="lazy"></div><div class="tx"><h3>Livraison</h3><p>Nos produits livrés en benne ou en mixer sur votre chantier. Sur devis.</p></div></article>
-      <article class="svc rv dl1"><div class="ph"><img src="assets/photos/photo-1630288214173-a119cf823388-1200.webp" alt="Engin de chantier sur un terrain" loading="lazy"></div><div class="tx"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></article>
+      <article class="svc rv"><div class="ph"><img src="assets/concassage-900.webp" srcset="assets/concassage-480.webp 480w, assets/concassage-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="506" alt="Concassage de gravats" loading="lazy" decoding="async"></div><div class="tx"><h3>Concassage</h3><p>Vos gravats transformés en granulats de différents calibres, chez nous ou sur place.</p></div></article>
+      <article class="svc rv dl1"><div class="ph"><img src="assets/crible-900.webp" srcset="assets/crible-480.webp 480w, assets/crible-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="600" alt="Crible séparant les matériaux par taille" loading="lazy" decoding="async"></div><div class="tx"><h3>Criblage</h3><p>Tri des matériaux par taille pour obtenir le bon calibre.</p></div></article>
+      <article class="svc rv dl2"><div class="ph"><img src="assets/pincage-900.webp" srcset="assets/pincage-480.webp 480w, assets/pincage-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="506" alt="Pince hydraulique démolissant du béton armé" loading="lazy" decoding="async"></div><div class="tx"><h3>Pinçage de béton armé</h3><p>Démolition de piliers, poutres et dalles avec très peu de vibrations.</p></div></article>
+      <article class="svc rv"><div class="ph"><img src="assets/centre-chastres-900.webp" srcset="assets/centre-chastres-480.webp 480w, assets/centre-chastres-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="600" alt="Conteneurs et bennes du centre de Chastrès" loading="lazy" decoding="async"></div><div class="tx"><h3>Livraison</h3><p>Nos produits livrés en benne ou en mixer sur votre chantier. Sur devis.</p></div></article>
+      <article class="svc rv dl1"><div class="ph"><img src="assets/photos/photo-1630288214173-a119cf823388-1200.webp" alt="Engin de chantier sur un terrain" loading="lazy" decoding="async"></div><div class="tx"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></article>
       <article class="svc cta rv dl2"><h3>Un projet en tête&nbsp;?</h3><p>Dites-nous ce qu'il vous faut. Le devis est gratuit.</p><a class="btn btn-white" href="#contact">Demander un devis</a></article>
     </div>
   </div>

@@ -96,9 +96,9 @@ function vnoise(x,z){const xi=Math.floor(x),zi=Math.floor(z),tx=x-xi,tz=z-zi,sx=
 
 export function create(host,{reduce=false}={}){
   const low=matchMedia('(max-width:700px)').matches||(navigator.hardwareConcurrency||8)<=4;
-  const NS=low?11000:24000,NF=low?1600:3200,NB=low?22000:46000;
+  const NS=low?9000:24000,NF=low?1600:3200,NB=low?16000:46000;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  renderer.setPixelRatio(Math.min(low?1.5:2,devicePixelRatio||1));
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   const cv=renderer.domElement;cv.className='gl';host.appendChild(cv);
@@ -183,7 +183,7 @@ export function create(host,{reduce=false}={}){
   const labPos=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
 
   const cur={a:10,b:3,c:.6},tgt={a:10,b:3,c:.6};
-  let mat='',dirty=true,raf=0,drag=null,shown=false;
+  let mat='',dirty=true,raf=0,drag=null,shown=false,vis=false,warm=false;
   const AZ0=.6,EL0=.54,view={az:AZ0+(reduce?0:.75),el:EL0,taz:AZ0,tel:EL0};
 
   function setMat(m){
@@ -264,15 +264,20 @@ export function create(host,{reduce=false}={}){
   function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();kick()}
   function frame(){
     raf=0;if(!mat||!host.clientWidth)return;
-    const k=reduce?1:.17;let dd=0;
+    /* premier passage : les shaders se compilent en tâche de fond avant le premier rendu, sans bloquer la page */
+    if(!warm){if(warm===false){warm=null;rebuild();place();const go=()=>{warm=true;kick()};
+      try{renderer.compileAsync(scene,cam).then(go,go)}catch(e){go()}}return}
+    const snap=reduce||(low&&!shown),k=snap?1:.17;let dd=0;
     for(const key of['a','b','c']){const dl=tgt[key]-cur[key];if(Math.abs(dl)<.002)cur[key]=tgt[key];else{cur[key]+=dl*k;dd+=Math.abs(dl)}}
     if(dirty||dd)rebuild();
-    let dv=0;if(!drag){const e=reduce?1:.07,da=view.taz-view.az,de=view.tel-view.el;if(Math.abs(da)+Math.abs(de)>.002){view.az+=da*e;view.el+=de*e;dv=1}}
+    let dv=0;if(!drag){const e=snap?1:.07,da=view.taz-view.az,de=view.tel-view.el;if(Math.abs(da)+Math.abs(de)>.002){view.az+=da*e;view.el+=de*e;dv=1}}
     place();renderer.render(scene,cam);labels();
     if(!shown){shown=true;host.classList.add('ready')}
     if(dd||dv||drag)kick();
   }
-  function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+  /* aucun rendu tant que la maquette est hors de l'écran */
+  function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()},{rootMargin:'120px'}).observe(host);
 
   /* rotation à la souris ou au doigt */
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az:view.az,el:view.el};cv.setPointerCapture(e.pointerId);cv.classList.add('drag');hint.style.opacity=0;kick()});
