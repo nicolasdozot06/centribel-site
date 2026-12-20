@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Centribel | Tri et recyclage de déchets de construction à Mariembourg et Chastrès</title>
-<meta name="description" content="Centres de tri et recyclage agréés à Mariembourg et Chastrès (Walcourt) : dépôt de gravats, terre et déchets verts. Granulats recyclés CE2+, sable, béton maigre.">
+<title>Centribel | Recyclage de gravats à Mariembourg et Chastrès</title>
+<meta name="description" content="Centres de tri et recyclage agréés à Mariembourg et Chastrès (Walcourt). Dépôt de gravats, terre, déchets verts. Granulats CE2+, sable, béton maigre.">
 <link rel="canonical" href="https://www.centribel.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
@@ -52,12 +52,12 @@
       "@type":"WebPage",
       "@id":"https://www.centribel.com/#webpage",
       "url":"https://www.centribel.com/",
-      "name":"Centribel | Tri et recyclage de déchets de construction à Mariembourg et Chastrès",
+      "name":"Centribel | Recyclage de gravats à Mariembourg et Chastrès",
       "inLanguage":"fr-BE",
       "isPartOf":{"@id":"https://www.centribel.com/#website"},
       "about":{"@id":"https://www.centribel.com/#org"},
       "primaryImageOfPage":"https://centribel-site.onrender.com/assets/og-centribel.jpg",
-      "dateModified":"2026-12-16"
+      "dateModified":"2026-12-20"
     },
     {
       "@type":"Organization",
@@ -84,6 +84,7 @@
       "telephone":"+32 60 31 14 38","email":"info@centribel.com",
       "url":"https://www.centribel.com/#centres",
       "address":{"@type":"PostalAddress","streetAddress":"Rue Nicolas Darche 18","postalCode":"5660","addressLocality":"Mariembourg","addressRegion":"Namur","addressCountry":"BE"},
+      "geo":{"@type":"GeoCoordinates","latitude":50.09825,"longitude":4.49961},
       "areaServed":["Couvin","Mariembourg","Philippeville","Walcourt","Chimay","Viroinval","Entre-Sambre-et-Meuse"],
       "openingHoursSpecification":[
         {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},
@@ -109,6 +110,7 @@
       "telephone":"+32 60 31 14 38","email":"info@centribel.com",
       "url":"https://www.centribel.com/#centres",
       "address":{"@type":"PostalAddress","streetAddress":"Allée des Linaires 17","postalCode":"5650","addressLocality":"Walcourt","addressRegion":"Namur","addressCountry":"BE"},
+      "geo":{"@type":"GeoCoordinates","latitude":50.27239,"longitude":4.45290},
       "areaServed":["Walcourt","Chastrès","Philippeville","Charleroi","Thuin","Florennes","Entre-Sambre-et-Meuse"],
       "openingHoursSpecification":[
         {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},
@@ -123,7 +125,7 @@
         {"@type":"Question","name":"Quels déchets sont acceptés à Chastrès ?","acceptedAnswer":{"@type":"Answer","text":"Le centre de Chastrès accepte les déchets de construction inertes : béton, tarmac sans goudron, empierrement, maçonnerie propre, déchets de sciage de pierre et terre de déblais. Les déchets verts, PVC, industriels, plâtre et béton cellulaire sont acceptés uniquement à Mariembourg."}},
         {"@type":"Question","name":"Centribel accepte-t-il l'amiante ?","acceptedAnswer":{"@type":"Answer","text":"Non. L'amiante, les enrobés goudronneux, les produits chimiques et les déchets dangereux sont refusés."}},
         {"@type":"Question","name":"Que faut-il pour déposer de la terre de déblais ?","acceptedAnswer":{"@type":"Answer","text":"La terre de déblais doit respecter l'arrêté du Gouvernement wallon du 5 juillet 2018 sur la traçabilité des terres. Centribel met une fiche explicative à disposition."}},
-        {"@type":"Question","name":"Les granulats recyclés de Centribel sont-ils certifiés ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les granulats recyclés sont certifiés CE2+ par Procertus et ont le statut End of Waste : ils ne sont plus considérés comme des déchets."}},
+        {"@type":"Question","name":"Les granulats recyclés de Centribel sont-ils certifiés ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les granulats recyclés sont certifiés CE2+ par Procertus et ont le statut End of Waste : ils ne sont plus considérés comme des déchets. La fiche technique est fournie sur demande."}},
         {"@type":"Question","name":"Centribel livre-t-il sur chantier ?","acceptedAnswer":{"@type":"Answer","text":"Oui, Centribel livre ses produits en benne ou en camion mixer depuis Mariembourg et Chastrès, sur devis."}},
         {"@type":"Question","name":"Combien coûte un dépôt ou un matériau chez Centribel ?","acceptedAnswer":{"@type":"Answer","text":"Les tarifs dépendent du type de déchet ou de matériau et de la quantité. Centribel établit un devis gratuit par téléphone au 060 31 14 38 ou via le formulaire du site."}}
       ]
@@ -364,6 +366,7 @@ nav .btn{font-size:14px;padding:7px 15px;color:#fff}
 .centre iframe{width:100%;height:260px;border:0;display:block;filter:grayscale(.25)}
 .map{display:none;height:260px;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#e6eae6}
 .js .map{display:flex}
+html:not(.js) #wgrid{display:none}
 .map.on{display:block;padding:0}
 .map p{font-size:13px;color:var(--ink2);max-width:36ch}
 .map .btn{font-size:15px;padding:10px 20px}
@@ -665,9 +668,9 @@ footer .credit{margin-top:14px}
 </section>
 
 <div class="wide quick" aria-label="Accès rapide">
-  <a class="qcard rv" href="#deposer"><img src="assets/photos/photo-1570026990292-2df6b1443cde-600.webp" alt="" loading="lazy" decoding="async"><div><b>Déposer des déchets</b><span>Ce que nous acceptons</span></div><i>›</i></a>
-  <a class="qcard rv dl1" href="#materiaux"><img src="assets/photos/photo-1793114545886-f640dbca82f5-600.webp" alt="" loading="lazy" decoding="async"><div><b>Acheter des matériaux</b><span>Granulats, sable, terre…</span></div><i>›</i></a>
-  <a class="qcard rv dl2" href="#calculateur"><img src="assets/photos/photo-1760045788252-d8d386ea1d12-600.webp" alt="" loading="lazy" decoding="async"><div><b>Calculer ma quantité</b><span>Tonnes et m³ selon vos dimensions</span></div><i>›</i></a>
+  <a class="qcard rv" href="#deposer"><img src="assets/photos/photo-1570026990292-2df6b1443cde-600.webp" alt="" loading="lazy" decoding="async" width="600" height="900"><div><b>Déposer des déchets</b><span>Ce que nous acceptons</span></div><i>›</i></a>
+  <a class="qcard rv dl1" href="#materiaux"><img src="assets/photos/photo-1793114545886-f640dbca82f5-600.webp" alt="" loading="lazy" decoding="async" width="600" height="337"><div><b>Acheter des matériaux</b><span>Granulats, sable, terre…</span></div><i>›</i></a>
+  <a class="qcard rv dl2" href="#calculateur"><img src="assets/photos/photo-1760045788252-d8d386ea1d12-600.webp" alt="" loading="lazy" decoding="async" width="600" height="450"><div><b>Calculer ma quantité</b><span>Tonnes et m³ selon vos dimensions</span></div><i>›</i></a>
   <a class="qcard rv dl3" href="#centres"><img src="assets/centre-chastres-160.webp" alt="" loading="lazy" decoding="async" width="160" height="107"><div><b>Nos deux centres</b><span>Adresses et plans d'accès</span></div><i>›</i></a>
 </div>
 
@@ -713,13 +716,13 @@ footer .credit{margin-top:14px}
         </ol>
       </div>
       <div class="dep-photo rv dl2">
-        <img src="assets/photos/photo-1760045788252-d8d386ea1d12-1200.webp" alt="Camion-benne déchargeant des matériaux" loading="lazy" decoding="async">
+        <img src="assets/photos/photo-1760045788252-d8d386ea1d12-1200.webp" alt="Camion-benne déchargeant des matériaux" loading="lazy" decoding="async" width="1200" height="900">
         <div class="dep-photo-tag"><b>Pas sûr ?</b> Appelez avant de charger : <a href="tel:+3260311438">060 31 14 38</a></div>
       </div>
     </div>
 
     <h3 class="dep-sub rv">Ou choisissez votre type de déchet</h3>
-    <div class="wgrid" id="wgrid" role="tablist" aria-label="Types de déchets"></div>
+    <div class="wgrid" id="wgrid" role="tablist" aria-label="Types de déchets"><button type="button" class="wtile" role="tab"><img src="assets/photos/photo-1570026990292-2df6b1443cde-600.webp" alt="" loading="lazy" decoding="async"><span><b>Construction</b><small>Mariembourg et Chastrès</small></span></button><button type="button" class="wtile" role="tab"><img src="assets/photos/photo-1779631572359-c2be9512b317-600.webp" alt="" loading="lazy" decoding="async"><span><b>Déchets verts</b><small>Mariembourg seulement</small></span></button><button type="button" class="wtile" role="tab"><img src="assets/photos/photo-1496092607007-ca127e0b6a10-600.webp" alt="" loading="lazy" decoding="async"><span><b>PVC</b><small>Mariembourg seulement</small></span></button><button type="button" class="wtile" role="tab"><img src="assets/photos/photo-1543525324-dc2c9006d03d-600.webp" alt="" loading="lazy" decoding="async"><span><b>Industriels</b><small>Mariembourg seulement</small></span></button><button type="button" class="wtile" role="tab"><img src="assets/photos/photo-1578891482222-6d7832294d63-600.webp" alt="" loading="lazy" decoding="async"><span><b>Plâtre</b><small>Mariembourg seulement</small></span></button><button type="button" class="wtile" role="tab"><img src="assets/photos/photo-1620686494410-55f37b073b82-600.webp" alt="" loading="lazy" decoding="async"><span><b>Béton cellulaire</b><small>Mariembourg seulement</small></span></button></div>
     <div class="wdetail rv" id="wdetail" role="tabpanel"><div class="wbody" style="grid-column:1/-1">
       <h3>Construction</h3>
       <div class="where">À déposer à : Mariembourg et Chastrès</div>
@@ -813,23 +816,23 @@ footer .credit{margin-top:14px}
     </div>
     <div class="prods">
       <article class="prod big rv">
-        <div class="ph"><img src="assets/photos/photo-1793114545886-f640dbca82f5-1200.webp" alt="Granulats de béton concassé recyclé" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="assets/photos/photo-1793114545886-f640dbca82f5-1200.webp" alt="Granulats de béton concassé recyclé" loading="lazy" decoding="async" width="1200" height="674"></div>
         <div class="tx"><h3>Granulats recyclés</h3><p>Béton, mixte inerte et tarmac concassés. Contrôlés et certifiés, pour vos fondations et sous-fondations.</p><div class="chips"><span class="chip g">CE2+</span><span class="chip g">End of Waste</span><span class="chip">Mariembourg · Chastrès</span></div></div>
       </article>
       <article class="prod big rv dl1">
-        <div class="ph"><img src="assets/photos/photo-1695414628474-d21608bbe0c7-1200.webp" alt="Camion mixer livrant du béton" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="assets/photos/photo-1695414628474-d21608bbe0c7-1200.webp" alt="Camion mixer livrant du béton" loading="lazy" decoding="async" width="1200" height="820"></div>
         <div class="tx"><h3>Béton maigre et stabilisé</h3><p>Prêt à l'emploi, produit dans notre centrale à béton avec des granulats recyclés ou naturels. Livré en mixer.</p><div class="chips"><span class="chip">Centrale à béton</span><span class="chip">Mariembourg</span></div></div>
       </article>
       <article class="prod rv">
-        <div class="ph"><img src="assets/photos/photo-1620914695139-9507be60a425-1200.webp" alt="Pierre calcaire concassée" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="assets/photos/photo-1620914695139-9507be60a425-1200.webp" alt="Pierre calcaire concassée" loading="lazy" decoding="async" width="1200" height="800"></div>
         <div class="tx"><h3>Pierre naturelle</h3><p>Calcaire concassé, tout droit sorti de carrière.</p></div>
       </article>
       <article class="prod rv dl1">
-        <div class="ph"><img src="assets/photos/photo-1785791516517-aae4ca2fcfcb-1200.webp" alt="Tas de sable" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="assets/photos/photo-1785791516517-aae4ca2fcfcb-1200.webp" alt="Tas de sable" loading="lazy" decoding="async" width="1200" height="800"></div>
         <div class="tx"><h3>Sable</h3><p>Sable maçon pour vos mortiers, sable de remblai tamisé pour vos tranchées.</p></div>
       </article>
       <article class="prod rv dl2">
-        <div class="ph"><img src="assets/photos/photo-1613036582025-ba1d4ccb3226-1200.webp" alt="Terre de remblai" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="assets/photos/photo-1613036582025-ba1d4ccb3226-1200.webp" alt="Terre de remblai" loading="lazy" decoding="async" width="1200" height="1600"></div>
         <div class="tx"><h3>Terre</h3><p>Terre de remblai pour remblais techniques et nivellement de terrain.</p></div>
       </article>
     </div>
@@ -856,10 +859,10 @@ footer .credit{margin-top:14px}
       <div class="cin">
         <span class="lbl">Partir d'un exemple</span>
         <div class="presets" id="presets">
-          <button type="button" data-p="10,3,20,recy"><img src="assets/photos/photo-1762117360928-1548ff7ab5a2-240.webp" alt=""><span><b>Allée de garage</b>10 × 3 m · 20 cm</span></button>
-          <button type="button" data-p="5,4,15,recy"><img src="assets/photos/photo-1711098256574-7b497260cdc9-240.webp" alt=""><span><b>Terrasse</b>5 × 4 m · 15 cm</span></button>
-          <button type="button" data-p="20,0.5,30,sand"><img src="assets/photos/photo-1630288214173-a119cf823388-240.webp" alt=""><span><b>Tranchée</b>20 × 0,5 m · 30 cm</span></button>
-          <button type="button" data-p="8,6,10,lean"><img src="assets/photos/photo-1673978483362-7394ef237825-240.webp" alt=""><span><b>Dalle d'abri</b>8 × 6 m · 10 cm</span></button>
+          <button type="button" data-p="10,3,20,recy"><img src="assets/photos/photo-1762117360928-1548ff7ab5a2-240.webp" alt="" width="240" height="135"><span><b>Allée de garage</b>10 × 3 m · 20 cm</span></button>
+          <button type="button" data-p="5,4,15,recy"><img src="assets/photos/photo-1711098256574-7b497260cdc9-240.webp" alt="" width="240" height="211"><span><b>Terrasse</b>5 × 4 m · 15 cm</span></button>
+          <button type="button" data-p="20,0.5,30,sand"><img src="assets/photos/photo-1630288214173-a119cf823388-240.webp" alt="" width="240" height="135"><span><b>Tranchée</b>20 × 0,5 m · 30 cm</span></button>
+          <button type="button" data-p="8,6,10,lean"><img src="assets/photos/photo-1673978483362-7394ef237825-240.webp" alt="" width="240" height="360"><span><b>Dalle d'abri</b>8 × 6 m · 10 cm</span></button>
         </div>
         <span class="lbl">Matériau</span>
         <div class="mat" role="radiogroup" aria-label="Matériau">
@@ -880,14 +883,14 @@ footer .credit{margin-top:14px}
         <div class="cres">
           <div>
             <span class="lbl" id="oLbl">Poids estimé</span>
-            <div class="big"><span id="oBig">0</span><small id="oUnit">tonnes</small></div>
+            <div class="big"><span id="oBig">10,8</span><small id="oUnit">tonnes</small></div>
           </div>
           <div class="sub">
-            <div><span class="lbl">Volume</span><b><span id="oVol">0</span> m³</b></div>
-            <div><span class="lbl">Surface</span><b><span id="oSurf">0</span> m²</b></div>
+            <div><span class="lbl">Volume</span><b><span id="oVol">6,00</span> m³</b></div>
+            <div><span class="lbl">Surface</span><b><span id="oSurf">30,0</span> m²</b></div>
           </div>
         </div>
-        <p class="tip" id="oTip"></p>
+        <p class="tip" id="oTip">Estimation sur une base d'environ 1,8 t/m³ (granulats recyclés). La quantité exacte est confirmée avec votre devis.</p>
         <a class="btn btn-white" href="#contact" id="calcBtn">Demander un devis pour cette quantité</a>
       </div>
     </div>
@@ -905,7 +908,7 @@ footer .credit{margin-top:14px}
       <article class="svc rv dl1"><div class="ph"><img src="assets/crible-900.webp" srcset="assets/crible-480.webp 480w, assets/crible-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="600" alt="Crible séparant les matériaux par taille" loading="lazy" decoding="async"></div><div class="tx"><h3>Criblage</h3><p>Tri des matériaux par taille pour obtenir le bon calibre.</p></div></article>
       <article class="svc rv dl2"><div class="ph"><img src="assets/pincage-900.webp" srcset="assets/pincage-480.webp 480w, assets/pincage-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="506" alt="Pince hydraulique démolissant du béton armé" loading="lazy" decoding="async"></div><div class="tx"><h3>Pinçage de béton armé</h3><p>Démolition de piliers, poutres et dalles avec très peu de vibrations.</p></div></article>
       <article class="svc rv"><div class="ph"><img src="assets/centre-chastres-900.webp" srcset="assets/centre-chastres-480.webp 480w, assets/centre-chastres-900.webp 900w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="900" height="600" alt="Conteneurs et bennes du centre de Chastrès" loading="lazy" decoding="async"></div><div class="tx"><h3>Livraison</h3><p>Nos produits livrés en benne ou en mixer sur votre chantier. Sur devis.</p></div></article>
-      <article class="svc rv dl1"><div class="ph"><img src="assets/photos/photo-1630288214173-a119cf823388-1200.webp" alt="Engin de chantier sur un terrain" loading="lazy" decoding="async"></div><div class="tx"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></article>
+      <article class="svc rv dl1"><div class="ph"><img src="assets/photos/photo-1630288214173-a119cf823388-1200.webp" alt="Engin de chantier sur un terrain" loading="lazy" decoding="async" width="1200" height="675"></div><div class="tx"><h3>Pesage</h3><p>Pont à bascule étalonné et agréé, avec bon de pesage officiel.</p></div></article>
       <article class="svc cta rv dl2"><h3>Un projet en tête&nbsp;?</h3><p>Dites-nous ce qu'il vous faut. Le devis est gratuit.</p><a class="btn btn-white" href="#contact">Demander un devis</a></article>
     </div>
   </div>
@@ -1021,7 +1024,7 @@ footer .credit{margin-top:14px}
       <div><h3>Contact</h3><a href="tel:+3260311438">060 31 14 38</a><a href="mailto:info@centribel.com">info@centribel.com</a><a href="https://www.facebook.com/profile.php?id=100063708365763" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="bottom">
-      <span>© <span id="year"></span> Centribel. Photos d'illustration : Centribel et Unsplash.</span>
+      <span>© <span id="year">2026</span> Centribel. Photos d'illustration : Centribel et Unsplash.</span>
       <span><a href="/rgpd">Mentions légales et RGPD</a><a href="/cgdventes">Conditions générales de vente</a></span>
     </div>
     <p class="credit">Site réalisé par Nicolas Dozot</p>

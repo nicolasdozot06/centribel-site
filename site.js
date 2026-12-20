@@ -95,9 +95,11 @@ function showWaste(i){
    <div class="wextra">${w.extra||'Tarifs sur demande au <a href="tel:+3260311438">060 31 14 38</a> ou via le <a href="#contact">formulaire de devis</a>.'}</div>
   </div>`;
 }
-waste.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wtile';b.setAttribute('role','tab');
+const wtiles=$$('#wgrid .wtile');
+waste.forEach((w,i)=>{let b=wtiles[i];if(!b){b=document.createElement('button');b.type='button';b.className='wtile';b.setAttribute('role','tab');
   b.innerHTML=`<img src="${U(w.img,500)}" alt="" loading="lazy" decoding="async"><span><b>${w.name}</b><small>${w.both?'Mariembourg et Chastrès':'Mariembourg seulement'}</small></span>`;
-  b.onclick=()=>showWaste(i);$('#wgrid').appendChild(b)});
+  $('#wgrid').appendChild(b)}
+  b.onclick=()=>showWaste(i)});
 showWaste(0);
 
 /* recherche */
