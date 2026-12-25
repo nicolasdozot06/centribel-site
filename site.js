@@ -5,7 +5,9 @@ const U=(id,w)=>`assets/photos/${id}-${w<=250?240:w<=650?600:1200}.webp`;
 /* menu */
 const menu=$('#menu'),burger=$('#burger');
 /* menu ouvert : la page derrière ne défile plus (classe menu-open sur <html>) */
-function setMenu(o){menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('menu-open',o)}
+function setMenu(o){menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o?'true':'false');const de=document.documentElement;de.classList.toggle('menu-open',o);
+  /* la barre du navigateur prend la couleur de ce qui est à l'écran : blanche sous le menu, sombre sur la photo d'accueil */
+  $('meta[name="theme-color"]').content=o||!de.classList.contains('at-top')?'#ffffff':'#0b1a10'}
 burger.onclick=()=>setMenu(!menu.classList.contains('open'));
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
@@ -23,7 +25,7 @@ if(matchMedia('(hover:none)').matches){const l=$('#chantier .lead');if(l)l.textC
   const o=!ferie&&day>=1&&day<=5&&((m>=420&&m<720)||(m>=750&&m<1020));
   $('#status').classList.toggle('open',o);$('#status span').textContent=o?'Ouvert maintenant':'Fermé en ce moment';
   const dt=d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=dt[0].toUpperCase()+dt.slice(1);
-  $$('[data-open]').forEach(e=>{e.classList.toggle('open',o);e.querySelector('span').textContent=o?'Ouvert maintenant':'Fermé · lun–ven, 7h–17h'});
+  $$('[data-open]').forEach(e=>{e.classList.toggle('open',o);e.querySelector('span').textContent=o?'Ouvert maintenant':e.dataset.open==='court'?'Fermé en ce moment':'Fermé · lun–ven, 7h–17h'});
 })();
 
 /* apparition au scroll */
@@ -31,29 +33,44 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 
 /* effets liés au scroll */
+/* en-tête transparent tant que la photo d'accueil est dessous, et fond de la racine assorti pour le rebond de la page */
+const hdr=$('header'),hero=$('.hero2'),hbg=$('#heroBg'),tcol=$('meta[name="theme-color"]');
+let heroH=hero.offsetHeight;
 /* sur écran tactile, pas de parallaxe : le fond reste fixe et le défilement reste fluide */
 const lite=matchMedia('(hover:none),(max-width:1000px)').matches;
-const hbg=$('#heroBg'),jImg=$('#jImg');
 function onScroll(){
+  const y=scrollY,top=y<heroH-70;
+  if(top!==hdr.classList.contains('top')||top!==document.documentElement.classList.contains('at-top')){hdr.classList.toggle('top',top);document.documentElement.classList.toggle('at-top',top);tcol.content=top?'#0b1a10':'#ffffff'}
+  hdr.classList.toggle('veil',top&&y>8);
   if(reduce||lite)return;
-  const y=scrollY,vh=innerHeight;
-  if(y<vh*1.2)hbg.style.transform=`translateY(${y*.3}px) scale(${1+y/vh*.06})`;
-  const r=jImg.parentElement.getBoundingClientRect();
-  if(r.top<vh&&r.bottom>0){const k=(r.top+r.height/2-vh/2)/vh;jImg.style.transform=`scale(1.15) translateY(${k*-40}px)`}
+  if(y<innerHeight*1.2)hbg.style.transform=`translateY(${y*.3}px) scale(${1+y/innerHeight*.06})`;
 }
-/* barre des 5 étapes : avance au rythme du scroll */
+/* les 5 étapes (PC) : la ligne avance et les étapes s'allument au rythme du défilement */
 const stEl=$('#steps'),stBar=$('#steps .bar'),stItems=$$('#steps .stp');
 function stepsProgress(){
+  if(innerWidth<=1000)return;
   const r=stEl.getBoundingClientRect(),vh=innerHeight;
-  const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
-  stBar.style.transform=innerWidth<=1000?`scaleY(${p})`:`scaleX(${p})`;
+  const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.5+vh*.35)));
+  stBar.style.transform=`scaleX(${p})`;
   stItems.forEach((e,i)=>e.classList.toggle('lit',p>0&&p>=i/(stItems.length-1)-.02));
 }
-/* un seul calcul par image, et la barre des étapes seulement quand elle est proche de l'écran */
+/* un seul calcul par image, et la ligne des étapes seulement quand elle est proche de l'écran */
 let stNear=true,ticking=false;
 new IntersectionObserver(es=>{stNear=es[0].isIntersecting;if(stNear)stepsProgress()},{rootMargin:'400px'}).observe(stEl);
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();if(stNear)stepsProgress()})},{passive:true});
-addEventListener('resize',stepsProgress);onScroll();stepsProgress();
+addEventListener('resize',()=>{heroH=hero.offsetHeight;onScroll();stepsProgress()});onScroll();stepsProgress();
+
+/* rangées à faire glisser (téléphone) : un point par carte, celui de la carte affichée est allumé */
+$$('[data-snap]').forEach(row=>{
+  const items=[...row.children].filter(e=>!e.classList.contains('bar'));
+  const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');
+  dots.innerHTML=items.map(()=>'<i></i>').join('');row.after(dots);
+  const upd=()=>{const x=row.getBoundingClientRect().left+22;let best=0,d=1e9;
+    items.forEach((e,i)=>{const k=Math.abs(e.getBoundingClientRect().left-x);if(k<d){d=k;best=i}});
+    if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)best=items.length-1;
+    [...dots.children].forEach((e,i)=>e.classList.toggle('on',i===best))};
+  let t=0;row.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;upd()})},{passive:true});upd();
+});
 
 /* déchets */
 const waste=[
@@ -82,7 +99,7 @@ waste.forEach((w,i)=>{w.img=WIMG[i];w.both=i===0});
 function showWaste(i){
   $$('#wgrid .wtile').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});
   const w=waste[i];
-  $('#wdetail').innerHTML=`<div class="wimg"><img src="${U(w.img,900)}" alt="${w.name}"></div>
+  $('#wdetail').innerHTML=`<div class="wimg"><img src="${U(w.img,900)}" alt="${w.name}" loading="lazy"></div>
   <div class="wbody"><h3>${w.name}</h3>
    <div class="where">À déposer à :
      <span class="site y">✓ Mariembourg</span>
@@ -99,7 +116,7 @@ const wtiles=$$('#wgrid .wtile');
 waste.forEach((w,i)=>{let b=wtiles[i];if(!b){b=document.createElement('button');b.type='button';b.className='wtile';b.setAttribute('role','tab');
   b.innerHTML=`<img src="${U(w.img,500)}" alt="" loading="lazy" decoding="async"><span><b>${w.name}</b><small>${w.both?'Mariembourg et Chastrès':'Mariembourg seulement'}</small></span>`;
   $('#wgrid').appendChild(b)}
-  b.onclick=()=>showWaste(i)});
+  b.onclick=()=>{showWaste(i);if(b.parentElement.scrollWidth>b.parentElement.clientWidth)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'center'})}});
 showWaste(0);
 
 /* recherche */
@@ -369,8 +386,10 @@ $$('#presets button').forEach(b=>b.onclick=()=>{
 calc();
 $('#calcBtn').addEventListener('click',()=>{$('#msg').value=$('#calcBtn').dataset.msg;$$('.chk input').forEach(c=>{if(c.value===$('#calcBtn').dataset.prod)c.checked=true})});
 
-/* formulaire */
+/* pied de page et contact */
 $('#year').textContent=new Date().getFullYear();
+/* téléphone : les adresses e-mail secondaires s'affichent à la demande */
+$('#mailsMore').onclick=()=>$('.mails').classList.add('all');
 // Cartes Google : chargées seulement après un clic (aucun cookie tiers avant)
 const maps=$$('.map');
 function loadMaps(from){maps.forEach(m=>{if(m.classList.contains('on'))return;
