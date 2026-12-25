@@ -58,7 +58,9 @@ function stepsProgress(){
 let stNear=true,ticking=false;
 new IntersectionObserver(es=>{stNear=es[0].isIntersecting;if(stNear)stepsProgress()},{rootMargin:'400px'}).observe(stEl);
 addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();if(stNear)stepsProgress()})},{passive:true});
-addEventListener('resize',()=>{heroH=hero.offsetHeight;onScroll();stepsProgress()});onScroll();stepsProgress();
+/* page à échelle réduite (PC portables) : Chrome réduit aussi les « vh », Safari non. On mesure le rapport pour que l'accueil fasse un écran partout. */
+function vhScale(){const e=document.createElement('i');e.style.cssText='position:absolute;top:0;height:100vh;visibility:hidden';document.body.appendChild(e);const k=e.getBoundingClientRect().height/innerHeight;e.remove();if(k>.5&&k<1.5)document.documentElement.style.setProperty('--vhz',k.toFixed(4))}
+addEventListener('resize',()=>{vhScale();heroH=hero.offsetHeight;onScroll();stepsProgress()});onScroll();stepsProgress();
 
 /* rangées à faire glisser (téléphone) : un point par carte, celui de la carte affichée est allumé */
 $$('[data-snap]').forEach(row=>{
