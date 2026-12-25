@@ -1,6 +1,10 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const U=(id,w)=>`assets/photos/${id}-${w<=250?240:w<=650?600:1200}.webp`;
+const U=(id,w)=>`/assets/photos/${id}-${w<=250?240:w<=650?600:1200}.webp`;
+
+/* anciens liens du site en une page (/#deposer, /#contact…) : ils mènent maintenant à la page du même thème */
+{const to={deposer:'/deposer',parcours:'/deposer',chantier:'/quel-materiau',materiaux:'/materiaux',calculateur:'/calculateur',services:'/services',centres:'/centres',faq:'/faq',contact:'/contact'}[location.hash.slice(1)];
+  if(to&&location.pathname==='/')location.replace(to)}
 
 /* menu */
 const menu=$('#menu'),burger=$('#burger');
@@ -9,7 +13,10 @@ function setMenu(o){menu.classList.toggle('open',o);burger.classList.toggle('x',
   /* la barre du navigateur prend la couleur de ce qui est à l'écran : blanche sous le menu, sombre sur la photo d'accueil */
   $('meta[name="theme-color"]').content=o||!de.classList.contains('at-top')?'#ffffff':'#0b1a10'}
 burger.onclick=()=>setMenu(!menu.classList.contains('open'));
-$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+/* un lien vers une autre page laisse le menu en place jusqu'à l'arrivée de la page ; il se referme si on y revient avec « Précédent » */
+const here=location.pathname.replace(/\/$/,'');
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{if(a.pathname.replace(/\/$/,'')===here)setMenu(false)}));
+addEventListener('pageshow',e=>{if(e.persisted)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
@@ -23,8 +30,8 @@ if(matchMedia('(hover:none)').matches){const l=$('#chantier .lead');if(l)l.textC
     easter=new Date(Y,Math.floor((h+l-7*mm+114)/31)-1,(h+l-7*mm+114)%31+1),plus=n=>{const x=new Date(easter);x.setDate(x.getDate()+n);return (x.getMonth()+1)+'-'+x.getDate()},
     ferie=['1-1','5-1','7-21','8-15','11-1','11-11','12-25',plus(1),plus(39),plus(50)].includes((d.getMonth()+1)+'-'+d.getDate());
   const o=!ferie&&day>=1&&day<=5&&((m>=420&&m<720)||(m>=750&&m<1020));
-  $('#status').classList.toggle('open',o);$('#status span').textContent=o?'Ouvert maintenant':'Fermé en ce moment';
-  const dt=d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=dt[0].toUpperCase()+dt.slice(1);
+  if($('#status')){$('#status').classList.toggle('open',o);$('#status span').textContent=o?'Ouvert maintenant':'Fermé en ce moment';
+    const dt=d.toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=dt[0].toUpperCase()+dt.slice(1)}
   $$('[data-open]').forEach(e=>{e.classList.toggle('open',o);e.querySelector('span').textContent=o?'Ouvert maintenant':e.dataset.open==='court'?'Fermé en ce moment':'Fermé · lun–ven, 7h–17h'});
 })();
 
@@ -32,13 +39,14 @@ if(matchMedia('(hover:none)').matches){const l=$('#chantier .lead');if(l)l.textC
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 40px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
-/* effets liés au scroll */
+/* effets liés au scroll : la photo d'accueil (page d'accueil) et les cinq étapes (page « Déposer ») */
 /* en-tête transparent tant que la photo d'accueil est dessous, et fond de la racine assorti pour le rebond de la page */
 const hdr=$('header'),hero=$('.hero2'),hbg=$('#heroBg'),tcol=$('meta[name="theme-color"]');
-let heroH=hero.offsetHeight;
+let heroH=hero?hero.offsetHeight:0;
 /* sur écran tactile, pas de parallaxe : le fond reste fixe et le défilement reste fluide */
 const lite=matchMedia('(hover:none),(max-width:1000px)').matches;
 function onScroll(){
+  if(!hero)return;
   const y=scrollY,top=y<heroH-70;
   if(top!==hdr.classList.contains('top')||top!==document.documentElement.classList.contains('at-top')){hdr.classList.toggle('top',top);document.documentElement.classList.toggle('at-top',top);tcol.content=top?'#0b1a10':'#ffffff'}
   hdr.classList.toggle('veil',top&&y>8);
@@ -48,7 +56,7 @@ function onScroll(){
 /* les 5 étapes (PC) : la ligne avance et les étapes s'allument au rythme du défilement */
 const stEl=$('#steps'),stBar=$('#steps .bar'),stItems=$$('#steps .stp');
 function stepsProgress(){
-  if(innerWidth<=1000)return;
+  if(!stEl||innerWidth<=1000)return;
   const r=stEl.getBoundingClientRect(),vh=innerHeight;
   const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.5+vh*.35)));
   stBar.style.transform=`scaleX(${p})`;
@@ -56,11 +64,11 @@ function stepsProgress(){
 }
 /* un seul calcul par image, et la ligne des étapes seulement quand elle est proche de l'écran */
 let stNear=true,ticking=false;
-new IntersectionObserver(es=>{stNear=es[0].isIntersecting;if(stNear)stepsProgress()},{rootMargin:'400px'}).observe(stEl);
-addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();if(stNear)stepsProgress()})},{passive:true});
+if(stEl)new IntersectionObserver(es=>{stNear=es[0].isIntersecting;if(stNear)stepsProgress()},{rootMargin:'400px'}).observe(stEl);
+if(hero||stEl)addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();if(stNear)stepsProgress()})},{passive:true});
 /* page à échelle réduite (PC portables) : Chrome réduit aussi les « vh », Safari non. On mesure le rapport pour que l'accueil fasse un écran partout. */
 function vhScale(){const e=document.createElement('i');e.style.cssText='position:absolute;top:0;height:100vh;visibility:hidden';document.body.appendChild(e);const k=e.getBoundingClientRect().height/innerHeight;e.remove();if(k>.5&&k<1.5)document.documentElement.style.setProperty('--vhz',k.toFixed(4))}
-addEventListener('resize',()=>{vhScale();heroH=hero.offsetHeight;onScroll();stepsProgress()});onScroll();stepsProgress();
+addEventListener('resize',()=>{if(hero){vhScale();heroH=hero.offsetHeight}onScroll();stepsProgress()});onScroll();stepsProgress();
 
 /* rangées à faire glisser (téléphone) : un point par carte, celui de la carte affichée est allumé */
 $$('[data-snap]').forEach(row=>{
@@ -74,12 +82,13 @@ $$('[data-snap]').forEach(row=>{
   let t=0;row.addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;upd()})},{passive:true});upd();
 });
 
-/* déchets */
+/* déchets et recherche (page « Déposer ») */
+(()=>{if(!$('#wgrid'))return;
 const waste=[
  {name:"Construction",where:"Mariembourg et Chastrès",
   ok:["Béton","Tarmac sans goudron","Empierrement","Maçonnerie propre, sans fines","Déchets de sciage de pierre","Mélange béton et maçonnerie","Terre de déblais"],
   no:["Bois, papier, carton","Ordures ménagères","Matériaux contaminés","Béton cellulaire mélangé","Verre et plâtre","Produits chimiques","Amiante","Enrobés goudronneux"],
-  extra:'Terre de déblais : traçabilité obligatoire (AGW du 05/07/2018). <a href="assets/centribel-evacuation-de-terre-explication.pdf" target="_blank" rel="noopener">Fiche explicative</a>'},
+  extra:'Terre de déblais : traçabilité obligatoire (AGW du 05/07/2018). <a href="/assets/centribel-evacuation-de-terre-explication.pdf" target="_blank" rel="noopener">Fiche explicative</a>'},
  {name:"Déchets verts",where:"Mariembourg uniquement",
   ok:["Souches sans terre","Paille","Tontes de pelouse","Tailles de haies et feuilles","Branches de moins de 10 cm","Roseaux"],
   no:["Déjections et litières animales","Emballages","Déchets agricoles","Fruits et légumes","Racines et souches avec terre","Déchets non compostables ou dangereux"]},
@@ -111,7 +120,7 @@ function showWaste(i){
     <div class="ok"><h4>Accepté</h4><ul>${w.ok.map((x,k)=>`<li style="animation-delay:${k*.02}s">${x}</li>`).join('')}</ul></div>
     <div class="no"><h4>Refusé</h4><ul>${w.no.map((x,k)=>`<li style="animation-delay:${.04+k*.02}s">${x}</li>`).join('')}</ul></div>
    </div>
-   <div class="wextra">${w.extra||'Tarifs sur demande au <a href="tel:+3260311438">060 31 14 38</a> ou via le <a href="#contact">formulaire de devis</a>.'}</div>
+   <div class="wextra">${w.extra||'Tarifs sur demande au <a href="tel:+3260311438">060 31 14 38</a> ou via le <a href="/contact">formulaire de devis</a>.'}</div>
   </div>`;
 }
 const wtiles=$$('#wgrid .wtile');
@@ -167,8 +176,10 @@ function search(v){
 $('#q').addEventListener('input',e=>search(e.target.value));
 $('#results').addEventListener('click',e=>{const l=e.target.closest('a[data-w]');if(l)showWaste(+l.dataset.w)});
 $$('#hints button').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;search(b.textContent)});
+})();
 
-/* coupe de chantier avec vraies photos */
+/* coupe de chantier avec vraies photos (page « Quel matériau ? ») */
+(()=>{if(!$('#scenes'))return;
 const T={
  pavers:'photo-1743802969597-cded1a7356bd',sand:'photo-1643897905124-5f28dfa30096',recy:'photo-1793114545886-f640dbca82f5',
  gravel:'photo-1757029509079-7e4dde28d5bb',stone:'photo-1620914695139-9507be60a425',soil:'photo-1774526380611-d056d8c946dc',
@@ -200,8 +211,10 @@ function drawScene(i){
   sc=i;act=-1;
   $$('#scenes button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});
   const s=scenes[i],img=$('#scenePhoto');
-  img.style.opacity=0;img.onload=()=>img.style.opacity=1;
-  img.src=U(s.photo,1100);img.alt=s.name+' : exemple de chantier';$('#sceneTag').textContent=s.tag;
+  /* la photo du premier exemple est déjà dans la page : on ne la recharge pas */
+  const src=U(s.photo,1100);
+  if(img.getAttribute('src')!==src){img.style.opacity=0;img.onload=()=>img.style.opacity=1;img.srcset=U(s.photo,600)+' 600w, '+src+' 1200w';img.src=src}
+  img.alt=s.name+' : exemple de chantier';$('#sceneTag').textContent=s.tag;
   $('#strata').className='strata'+(s.trench?' trench':'');
   const K=1.25;
   let html=s.layers.map((l,k)=>{
@@ -212,14 +225,19 @@ function drawScene(i){
   $('#strata').innerHTML=html;
   $('#legend').innerHTML=s.layers.map((l,k)=>`<div class="leg" data-k="${k}"><span class="sw" style="background-image:${bg(l.t,200)}"></span><div><b>${l.n}</b><small>${l.d}</small>${l.p?`<span class="ours">${P[l.p]} · disponible chez Centribel</span>`:''}</div></div>`).join('');
   const hl=k=>{act=k;$$('.stratum').forEach(e=>{const on=+e.dataset.k===k;e.classList.toggle('on',on);e.classList.toggle('dim',k>=0&&!on)});$$('.leg').forEach(e=>e.classList.toggle('on',+e.dataset.k===k))};
-  $$('.stratum,.leg').forEach(e=>{e.onmouseenter=()=>hl(+e.dataset.k);e.onclick=()=>hl(act===+e.dataset.k?-1:+e.dataset.k)});
+  /* souris : la couche survolée est mise en avant ; doigt : un toucher la met en avant, un second la relâche */
+  let touch=false;
+  $$('.stratum,.leg').forEach(e=>{const k=+e.dataset.k;e.onpointerdown=ev=>{touch=ev.pointerType!=='mouse'};
+    e.onpointerenter=ev=>{if(ev.pointerType==='mouse')hl(k)};e.onclick=()=>hl(touch&&act===k?-1:k)});
   $('#strata').onmouseleave=$('#legend').onmouseleave=()=>hl(-1);
 }
 scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.name;b.onclick=()=>drawScene(i);$('#scenes').appendChild(b)});
 drawScene(0);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawScene(sc);o.disconnect()}},{threshold:.35}).observe($('#strata'));
+})();
 
-/* calculateur */
+/* calculateur (page « Calculateur ») */
+(()=>{if(!$('#iso'))return;
 const dens={recy:1.8,stone:1.7,sand:1.6,earth:1.7,lean:null};
 const names={recy:'granulats recyclés',stone:'pierre naturelle',sand:'sable',earth:'terre',lean:'béton maigre'};
 const prodName={recy:'Granulats recyclés',stone:'Pierre naturelle',sand:'Sable',earth:'Terre',lean:'Béton maigre'};
@@ -285,19 +303,28 @@ function makeTex(m){
 const tex=m=>TEX[m]||(TEX[m]=makeTex(m));
 let iso3=null,isoArgs=[10,3,20,'recy'];
 function isoTarget(L,W,H,m){isoArgs=[L,W,H,m];if(iso3){iso3.set(L,W,H,m,[$('#L').value,$('#W').value,$('#H').value]);return}
+  /* l'image d'attente montre l'exemple de départ : dès que les valeurs changent, on l'estompe et on charge la maquette */
+  if(L!==10||W!==3||H!==20||m!=='recy'){$('.iso').classList.add('stale');isoWake()}
   iso.tL=L;iso.tW=W;iso.tH=H;iso.m=m;if(!iso.raf)iso.raf=requestAnimationFrame(isoStep)}
-/* maquette 3D chargée à l'approche du calculateur ; dessin 2D en secours si WebGL est indisponible */
-/* le fichier se télécharge à l'approche ; la scène se construit quand le défilement fait une pause,
-   ou au plus tard quand le calculateur arrive à l'écran, pour ne pas bloquer le défilement */
-let isoMod=null,isoSeen=false,isoTimer=0;
+/* La page affiche d'abord une image de la maquette, qui ne coûte rien à l'ouverture.
+   La maquette 3D se charge à la première interaction (souris, doigt, clavier, défilement)
+   et se construit pendant une pause du défilement. Dessin 2D en secours si WebGL est indisponible. */
+let isoMod=null,isoTimer=0,isoAwake=false;
 const isoFlat=()=>{$('.iso').classList.add('flat');drawIso()};
-function isoStart(){clearTimeout(isoTimer);if(iso3||!isoMod)return;window.removeEventListener('scroll',isoCalm);
-  try{iso3=isoMod.create($('.iso'),{reduce});isoTarget(...isoArgs)}catch(e){isoMod=null;isoFlat()}}
-function isoCalm(){if(iso3||!isoMod)return;clearTimeout(isoTimer);if(isoSeen)return isoStart();
-  isoTimer=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(isoStart,{timeout:500}):isoStart(),250)}
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
-  import('./calc3d.js').then(m=>{isoMod=m;addEventListener('scroll',isoCalm,{passive:true});isoCalm()}).catch(isoFlat)},{rootMargin:'1200px'}).observe($('.iso'));
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();isoSeen=true;isoStart()}).observe($('.iso'));
+function isoStart(){clearTimeout(isoTimer);if(iso3||!isoMod)return;removeEventListener('scroll',isoCalm);
+  try{iso3=isoMod.create($('.iso'),{reduce,still:true});isoTarget(...isoArgs)}catch(e){isoMod=null;isoFlat()}}
+function isoCalm(){if(iso3||!isoMod)return;clearTimeout(isoTimer);
+  isoTimer=setTimeout(()=>window.requestIdleCallback?requestIdleCallback(isoStart,{timeout:500}):isoStart(),200)}
+const isoEvents=['pointerdown','touchstart','keydown','focusin','scroll'];
+/* le navigateur envoie un faux déplacement quand la page s'ouvre sous une souris immobile : on attend un vrai mouvement */
+let isoPt=null;
+function isoMove(e){if(!isoPt)isoPt=[e.clientX,e.clientY];else if(Math.abs(e.clientX-isoPt[0])+Math.abs(e.clientY-isoPt[1])>6)isoWake()}
+function isoWake(){if(isoAwake)return;isoAwake=true;isoEvents.forEach(t=>removeEventListener(t,isoWake,true));removeEventListener('pointermove',isoMove,true);
+  import('/calc3d.js').then(m=>{isoMod=m;addEventListener('scroll',isoCalm,{passive:true});isoCalm()}).catch(isoFlat)}
+isoEvents.forEach(t=>addEventListener(t,isoWake,{capture:true,passive:true}));addEventListener('pointermove',isoMove,{capture:true,passive:true});
+/* les fichiers de la maquette se téléchargent en tâche de fond une fois la page affichée */
+const isoWarm=()=>{if(!isoAwake)['/vendor/three.core.min.js','/vendor/three.module.min.js','/calc3d.js'].forEach(u=>fetch(u).then(r=>r.blob()).catch(()=>{}))};
+addEventListener('load',()=>window.requestIdleCallback?requestIdleCallback(isoWarm,{timeout:4000}):setTimeout(isoWarm,1500));
 function isoStep(){
   const k=reduce?1:.16;iso.L+=(iso.tL-iso.L)*k;iso.W+=(iso.tW-iso.W)*k;iso.H+=(iso.tH-iso.H)*k;
   drawIso();
@@ -376,8 +403,9 @@ function calc(){
   else{$('#oLbl').textContent='Volume à commander';$('#oUnit').textContent='m³';anim($('#oBig'),vol,2);
     $('#oTip').textContent='Le béton maigre se commande au m³ et se livre en camion mixer depuis Mariembourg.';
     q=`${vol.toLocaleString('fr-BE',{maximumFractionDigits:2})} m³`;}
-  $('#calcBtn').dataset.msg=`Bonjour, je souhaiterais un devis pour environ ${q} de ${names[m]} (surface de ${L} m × ${W} m, épaisseur ${H} cm).`;
-  $('#calcBtn').dataset.prod=prodName[m];
+  /* le bouton emmène le résultat vers la page de devis, dans l'adresse (rien n'est enregistré sur l'appareil) */
+  const msg=`Bonjour, je souhaiterais un devis pour environ ${q} de ${names[m]} (surface de ${L} m × ${W} m, épaisseur ${H} cm).`;
+  $('#calcBtn').href='/contact#q='+encodeURIComponent(msg)+'&p='+encodeURIComponent(prodName[m]);
   if(capped)$('#oTip').textContent=capped;
   isoTarget(L||.1,W||.1,H||1,m);
 }
@@ -386,12 +414,12 @@ $$('#presets button').forEach(b=>b.onclick=()=>{
   const [l,w,h,m]=b.dataset.p.split(',');$('#L').value=l;$('#W').value=w;$('#H').value=h;$(`input[name=m][value=${m}]`).checked=true;
   $$('#presets button').forEach(x=>x.classList.toggle('on',x===b));calc();});
 calc();
-$('#calcBtn').addEventListener('click',()=>{$('#msg').value=$('#calcBtn').dataset.msg;$$('.chk input').forEach(c=>{if(c.value===$('#calcBtn').dataset.prod)c.checked=true})});
+})();
 
 /* pied de page et contact */
 $('#year').textContent=new Date().getFullYear();
 /* téléphone : les adresses e-mail secondaires s'affichent à la demande */
-$('#mailsMore').onclick=()=>$('.mails').classList.add('all');
+if($('#mailsMore'))$('#mailsMore').onclick=()=>$('.mails').classList.add('all');
 // Cartes Google : chargées seulement après un clic (aucun cookie tiers avant)
 const maps=$$('.map');
 function loadMaps(from){maps.forEach(m=>{if(m.classList.contains('on'))return;
@@ -400,6 +428,12 @@ function loadMaps(from){maps.forEach(m=>{if(m.classList.contains('on'))return;
 let mapsOk=false;try{mapsOk=localStorage.getItem('cb-maps')==='1'}catch(e){}
 if(mapsOk)loadMaps();
 maps.forEach(m=>m.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem('cb-maps','1')}catch(e){}loadMaps(m)}));
+/* formulaire de devis (page « Devis ») */
+if($('#form')){
+/* demande préparée par le calculateur : elle arrive dans l'adresse (#q=…&p=…) et remplit le message */
+if(location.hash.startsWith('#q=')){const h=new URLSearchParams(location.hash.slice(1)),q=h.get('q'),p=h.get('p');
+  if(q){$('#msg').value=q.slice(0,600);$$('.chk input').forEach(c=>{if(c.value===p)c.checked=true})}
+  history.replaceState(null,'',location.pathname)}
 $('#form').onsubmit=e=>{
   e.preventDefault();const v=id=>$('#'+id).value,msg=$('#formMsg');
   if(!v('nom').trim()||!v('email').trim()||!$('#rgpd').checked){msg.style.color='#c83a26';msg.textContent="Indiquez au moins votre nom et votre e-mail, et cochez l'accord.";return}
@@ -409,3 +443,11 @@ $('#form').onsubmit=e=>{
   location.href=`mailto:info@centribel.com?subject=${encodeURIComponent(v('raison')+' - '+v('nom'))}&body=${encodeURIComponent(body)}`;
   msg.style.color='#1f8a37';msg.textContent="Votre messagerie s'ouvre avec la demande prête à envoyer.";
 };
+}
+
+/* la page visée commence à se charger dès que la souris ou le doigt arrive sur un lien */
+const warmed=new Set([here,here+'/']);
+function warm(e){const a=e.target.closest&&e.target.closest('a[href^="/"]');
+  if(!a||a.target||warmed.has(a.pathname)||/\.\w+$/.test(a.pathname))return;
+  warmed.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.pathname;document.head.appendChild(l)}
+addEventListener('mouseover',warm,{passive:true});addEventListener('touchstart',warm,{passive:true});

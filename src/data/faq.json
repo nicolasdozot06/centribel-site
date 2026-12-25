@@ -1,0 +1,70 @@
+{
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Quels sont les horaires des centres Centribel ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les centres de Mariembourg et de Chastrès sont ouverts du lundi au vendredi, de 7h à 12h et de 12h30 à 17h."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Les particuliers peuvent-ils déposer des déchets chez Centribel ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, Centribel accueille les particuliers comme les professionnels. Le véhicule est pesé à l'entrée, le chargement est contrôlé, puis un bon d'entrée est remis."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quels déchets sont acceptés à Chastrès ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Le centre de Chastrès accepte les déchets de construction inertes : béton, tarmac sans goudron, empierrement, maçonnerie propre, déchets de sciage de pierre et terre de déblais. Les déchets verts, PVC, industriels, plâtre et béton cellulaire sont acceptés uniquement à Mariembourg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Centribel accepte-t-il l'amiante ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. L'amiante, les enrobés goudronneux, les produits chimiques et les déchets dangereux sont refusés."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Que faut-il pour déposer de la terre de déblais ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La terre de déblais doit respecter l'arrêté du Gouvernement wallon du 5 juillet 2018 sur la traçabilité des terres. Centribel met une fiche explicative à disposition."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Les granulats recyclés de Centribel sont-ils certifiés ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Les granulats recyclés sont certifiés CE2+ par Procertus et ont le statut End of Waste : ils ne sont plus considérés comme des déchets. La fiche technique est fournie sur demande."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Centribel livre-t-il sur chantier ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, Centribel livre ses produits en benne ou en camion mixer depuis Mariembourg et Chastrès, sur devis."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Combien coûte un dépôt ou un matériau chez Centribel ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les tarifs dépendent du type de déchet ou de matériau et de la quantité. Centribel établit un devis gratuit par téléphone au 060 31 14 38 ou via le formulaire du site."
+   }
+  }
+ ],
+ "@id": "https://www.centribel.com/faq#faq"
+}

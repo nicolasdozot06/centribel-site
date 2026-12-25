@@ -1,0 +1,48 @@
+title: Devis gratuit et contact | Centribel
+description: Demandez un devis gratuit à Centribel pour un dépôt de déchets, des matériaux ou une livraison : formulaire, téléphone 060 31 14 38 et adresses e-mail.
+crumb: Devis et contact
+next: centres, faq, deposer
+next-line: oui
+---
+<section id="contact" aria-labelledby="h-con">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      {{crumb}}
+      <h1 id="h-con" class="pt">Demandez votre devis</h1>
+      <a class="phone" href="tel:+3260311438">060 31 14 38</a>
+      <div class="mails">
+        <p><span>Questions générales</span><a href="mailto:info@centribel.com">info@centribel.com</a></p>
+        <p><span>Devis et tarifs</span><a href="mailto:administratif@centribel.com">administratif@centribel.com</a></p>
+        <p><span>Fiches techniques</span><a href="mailto:david.casier@centribel.com">david.casier@centribel.com</a></p>
+        <p><span>Terres</span><a href="mailto:melissa@centribel.com">melissa@centribel.com</a></p>
+        <p><span>Comptabilité</span><a href="mailto:comptabilite@centribel.com">comptabilite@centribel.com</a></p>
+        <p><span>Bureaux</span>Rue de l'Adoption 61, 5660 Mariembourg</p>
+        <button type="button" class="mails-more" id="mailsMore">Voir tous les contacts</button>
+      </div>
+    </div>
+    <form id="form" class="rv dl1" novalidate>
+      <div class="who" role="radiogroup" aria-label="Vous êtes">
+        <label><input type="radio" name="type" value="Particulier" checked><span>Particulier</span></label>
+        <label><input type="radio" name="type" value="Professionnel"><span>Professionnel</span></label>
+      </div>
+      <div class="row duo"><div class="f"><input id="nom" placeholder="Nom *" aria-label="Nom" autocomplete="family-name"></div><div class="f"><input id="prenom" placeholder="Prénom" aria-label="Prénom" autocomplete="given-name"></div></div>
+      <div class="row"><div class="f"><input id="email" type="email" placeholder="E-mail *" aria-label="E-mail" autocomplete="email"></div><div class="f"><input id="tel" type="tel" placeholder="Téléphone" aria-label="Téléphone" autocomplete="tel"></div></div>
+      <div class="row"><div class="f"><input id="societe" placeholder="Société" aria-label="Société" autocomplete="organization"></div>
+        <div class="f"><select id="raison" aria-label="Votre demande"><option>Devis gratuit</option><option>Question sur un produit ou un service</option><option>Plus d'informations</option><option>Fiche technique</option><option>Rendez-vous</option></select></div></div>
+      <div class="chk" aria-label="Ça concerne">
+        <label><input type="checkbox" value="Évacuation de déchets"><span>Évacuation de déchets</span></label>
+        <label><input type="checkbox" value="Granulats recyclés"><span>Granulats recyclés</span></label>
+        <label><input type="checkbox" value="Béton maigre"><span>Béton maigre</span></label>
+        <label><input type="checkbox" value="Pierre naturelle"><span>Pierre naturelle</span></label>
+        <label><input type="checkbox" value="Sable"><span>Sable</span></label>
+        <label><input type="checkbox" value="Terre"><span>Terre</span></label>
+        <label><input type="checkbox" value="Concassage / criblage"><span>Concassage / criblage</span></label>
+        <label><input type="checkbox" value="Livraison"><span>Livraison</span></label>
+      </div>
+      <div class="f"><textarea id="msg" rows="4" placeholder="Votre message : quantités, adresse du chantier, délai…" aria-label="Message"></textarea></div>
+      <label class="agree"><input type="checkbox" id="rgpd">J'accepte que Centribel conserve ces informations pour répondre à ma demande.</label>
+      <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>

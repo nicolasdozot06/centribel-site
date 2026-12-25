@@ -1,0 +1,220 @@
+[
+ {
+  "@type": "WebSite",
+  "@id": "https://www.centribel.com/#website",
+  "url": "https://www.centribel.com/",
+  "name": "Centribel",
+  "inLanguage": "fr-BE",
+  "publisher": {
+   "@id": "https://www.centribel.com/#org"
+  },
+  "creator": {
+   "@type": "Person",
+   "name": "Nicolas Dozot"
+  }
+ },
+ {
+  "@type": "Organization",
+  "@id": "https://www.centribel.com/#org",
+  "name": "Centribel",
+  "legalName": "Centribel Recyclage SRL",
+  "vatID": "BE0890299157",
+  "url": "https://www.centribel.com/",
+  "logo": "{{IMG}}/assets/logo-centribel.png",
+  "description": "Entreprise belge de tri et de recyclage de matériaux de construction, active dans l'économie circulaire depuis 24 ans. Deux centres agréés par la Région wallonne.",
+  "email": "info@centribel.com",
+  "telephone": "+32 60 31 14 38",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Rue Nicolas Darche 18",
+   "postalCode": "5660",
+   "addressLocality": "Mariembourg",
+   "addressRegion": "Namur",
+   "addressCountry": "BE"
+  },
+  "sameAs": [
+   "https://www.facebook.com/profile.php?id=100063708365763"
+  ],
+  "subOrganization": [
+   {
+    "@id": "https://www.centribel.com/#mariembourg"
+   },
+   {
+    "@id": "https://www.centribel.com/#chastres"
+   }
+  ]
+ },
+ {
+  "@type": "RecyclingCenter",
+  "@id": "https://www.centribel.com/#mariembourg",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Rue+Nicolas+Darche+18+5660+Mariembourg",
+  "name": "Centribel – Centre de tri et recyclage de Mariembourg",
+  "parentOrganization": {
+   "@id": "https://www.centribel.com/#org"
+  },
+  "image": "{{IMG}}/assets/og-centribel.jpg",
+  "telephone": "+32 60 31 14 38",
+  "email": "info@centribel.com",
+  "url": "https://www.centribel.com/centres",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Rue Nicolas Darche 18",
+   "postalCode": "5660",
+   "addressLocality": "Mariembourg",
+   "addressRegion": "Namur",
+   "addressCountry": "BE"
+  },
+  "geo": {
+   "@type": "GeoCoordinates",
+   "latitude": 50.09825,
+   "longitude": 4.49961
+  },
+  "areaServed": [
+   "Couvin",
+   "Mariembourg",
+   "Philippeville",
+   "Walcourt",
+   "Chimay",
+   "Viroinval",
+   "Entre-Sambre-et-Meuse"
+  ],
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "opens": "07:00",
+    "closes": "12:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "opens": "12:30",
+    "closes": "17:00"
+   }
+  ],
+  "makesOffer": [
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Granulats recyclés CE2+ End of Waste"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Béton maigre et stabilisé"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Pierre naturelle (calcaire concassé)"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Terre de remblai"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Product",
+     "name": "Sable maçon et sable de remblai tamisé"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Évacuation de déchets de construction, verts, PVC, industriels, plâtre et béton cellulaire"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Concassage, criblage, pinçage de béton armé, pesage, livraison en benne et en mixer"
+    }
+   }
+  ]
+ },
+ {
+  "@type": "RecyclingCenter",
+  "@id": "https://www.centribel.com/#chastres",
+  "image": "{{IMG}}/assets/centre-chastres-900.webp",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=All%C3%A9e+des+Linaires+17+5650+Walcourt",
+  "name": "Centribel – Centre de tri et recyclage de Chastrès",
+  "parentOrganization": {
+   "@id": "https://www.centribel.com/#org"
+  },
+  "telephone": "+32 60 31 14 38",
+  "email": "info@centribel.com",
+  "url": "https://www.centribel.com/centres",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Allée des Linaires 17",
+   "postalCode": "5650",
+   "addressLocality": "Walcourt",
+   "addressRegion": "Namur",
+   "addressCountry": "BE"
+  },
+  "geo": {
+   "@type": "GeoCoordinates",
+   "latitude": 50.27239,
+   "longitude": 4.4529
+  },
+  "areaServed": [
+   "Walcourt",
+   "Chastrès",
+   "Philippeville",
+   "Charleroi",
+   "Thuin",
+   "Florennes",
+   "Entre-Sambre-et-Meuse"
+  ],
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "opens": "07:00",
+    "closes": "12:00"
+   },
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "opens": "12:30",
+    "closes": "17:00"
+   }
+  ]
+ }
+]

@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# sources de fabrication des pages, sans intérêt pour les visiteurs
+Disallow: /src/
+Disallow: /build.py
 
 # Assistants et moteurs IA : bienvenus
 User-agent: GPTBot

@@ -1,0 +1,65 @@
+title: Calculateur de granulats, sable et béton maigre | Centribel
+description: Entrez la longueur, la largeur et l'épaisseur : le calculateur estime le volume en m³ et le poids en tonnes de granulats, de sable, de terre ou de béton maigre.
+crumb: Calculateur
+next: materiaux, quel-materiau, contact
+next-line: oui
+---
+<section id="calculateur" aria-labelledby="h-calc">
+  <div class="wide">
+    <div class="head center wrap" style="padding:0">
+      {{crumb}}
+      <h1 id="h-calc" class="pt rv dl1">Combien vous en <span class="nw">faut-il&nbsp;?</span></h1>
+      <p class="lead rv dl2">Choisissez un exemple ou entrez vos dimensions. Le calculateur estime le volume et le poids, et prépare votre demande de devis.</p>
+    </div>
+    <div class="calc rv">
+      <div class="cin">
+        <span class="lbl">Partir d'un exemple</span>
+        <div class="presets" id="presets">
+          <button type="button" data-p="10,3,20,recy"><img src="/assets/photos/photo-1762117360928-1548ff7ab5a2-240.webp" alt="" width="240" height="135"><span><b>Allée de garage</b>10 × 3 m · 20 cm</span></button>
+          <button type="button" data-p="5,4,15,recy"><img src="/assets/photos/photo-1711098256574-7b497260cdc9-240.webp" alt="" width="240" height="211"><span><b>Terrasse</b>5 × 4 m · 15 cm</span></button>
+          <button type="button" data-p="20,0.5,30,sand"><img src="/assets/photos/photo-1630288214173-a119cf823388-240.webp" alt="" width="240" height="135"><span><b>Tranchée</b>20 × 0,5 m · 30 cm</span></button>
+          <button type="button" data-p="8,6,10,lean"><img src="/assets/photos/photo-1673978483362-7394ef237825-240.webp" alt="" width="240" height="360"><span><b>Dalle d'abri</b>8 × 6 m · 10 cm</span></button>
+        </div>
+        <span class="lbl">Matériau</span>
+        <div class="mat" role="radiogroup" aria-label="Matériau">
+          <label><input type="radio" name="m" value="recy" checked><span>Granulats recyclés</span></label>
+          <label><input type="radio" name="m" value="stone"><span>Pierre naturelle</span></label>
+          <label><input type="radio" name="m" value="sand"><span>Sable</span></label>
+          <label><input type="radio" name="m" value="earth"><span>Terre</span></label>
+          <label><input type="radio" name="m" value="lean"><span>Béton maigre</span></label>
+        </div>
+        <div class="dims">
+          <div class="dim"><label class="lbl" for="L">Longueur</label><div class="box"><input id="L" type="number" min="0" max="500" step="0.5" value="10" inputmode="decimal"><em>m</em></div></div>
+          <div class="dim"><label class="lbl" for="W">Largeur</label><div class="box"><input id="W" type="number" min="0" max="200" step="0.5" value="3" inputmode="decimal"><em>m</em></div></div>
+          <div class="dim"><label class="lbl" for="H">Épaisseur</label><div class="box"><input id="H" type="number" min="0" max="200" step="1" value="20" inputmode="decimal"><em>cm</em></div></div>
+        </div>
+      </div>
+      <div class="cout" aria-live="polite">
+        <div class="iso" aria-hidden="true">
+          <div class="pwrap"><div class="pbox">
+            <picture>
+              <source media="(max-width:460px)" srcset="/assets/calc-maquette-tel.webp">
+              <source media="(max-width:1000px)" srcset="/assets/calc-maquette-tab.webp">
+              <source media="(max-width:1200px) and (min-height:841px), (max-width:1200px) and (hover:none), (max-width:1200px) and (pointer:coarse)" srcset="/assets/calc-maquette-pcs.webp">
+              <img src="/assets/calc-maquette-pc.webp" alt="" width="1196" height="660" decoding="async">
+            </picture>
+            <span class="plab p1">10 m</span><span class="plab p2">3 m</span><span class="plab p3">20 cm</span>
+          </div></div>
+          <canvas id="iso"></canvas>
+        </div>
+        <div class="cres">
+          <div>
+            <span class="lbl" id="oLbl">Poids estimé</span>
+            <div class="big"><span id="oBig">10,8</span><small id="oUnit">tonnes</small></div>
+          </div>
+          <div class="sub">
+            <div><span class="lbl">Volume</span><b><span id="oVol">6,00</span> m³</b></div>
+            <div><span class="lbl">Surface</span><b><span id="oSurf">30,0</span> m²</b></div>
+          </div>
+        </div>
+        <p class="tip" id="oTip">Estimation sur une base d'environ 1,8 t/m³ (granulats recyclés). La quantité exacte est confirmée avec votre devis.</p>
+        <a class="btn btn-white" href="/contact" id="calcBtn">Demander un devis pour cette quantité</a>
+      </div>
+    </div>
+  </div>
+</section>

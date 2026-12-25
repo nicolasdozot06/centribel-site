@@ -94,7 +94,8 @@ const hashN=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.f
 function vnoise(x,z){const xi=Math.floor(x),zi=Math.floor(z),tx=x-xi,tz=z-zi,sx=tx*tx*(3-2*tx),sz=tz*tz*(3-2*tz);
   const a=hashN(xi,zi),b=hashN(xi+1,zi),c=hashN(xi,zi+1),d=hashN(xi+1,zi+1);return a+(b-a)*sx+(c-a)*sz+(a-b-c+d)*sx*sz}
 
-export function create(host,{reduce=false}={}){
+/* still : la maquette remplace une image fixe du même exemple, elle apparaît donc sans rotation d'entrée */
+export function create(host,{reduce=false,still=false}={}){
   const low=matchMedia('(max-width:700px)').matches||(navigator.hardwareConcurrency||8)<=4;
   const NS=low?9000:24000,NF=low?1600:3200,NB=low?16000:46000;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
@@ -184,7 +185,7 @@ export function create(host,{reduce=false}={}){
 
   const cur={a:10,b:3,c:.6},tgt={a:10,b:3,c:.6};
   let mat='',dirty=true,raf=0,drag=null,shown=false,vis=false,warm=false;
-  const AZ0=.6,EL0=.54,view={az:AZ0+(reduce?0:.75),el:EL0,taz:AZ0,tel:EL0};
+  const AZ0=.6,EL0=.54,view={az:AZ0+(reduce||still?0:.75),el:EL0,taz:AZ0,tel:EL0};
 
   function setMat(m){
     if(m===mat)return;mat=m;const d=MATS[m],t=tex(m);
@@ -267,7 +268,7 @@ export function create(host,{reduce=false}={}){
     /* premier passage : les shaders se compilent en tâche de fond avant le premier rendu, sans bloquer la page */
     if(!warm){if(warm===false){warm=null;rebuild();place();const go=()=>{warm=true;kick()};
       try{renderer.compileAsync(scene,cam).then(go,go)}catch(e){go()}}return}
-    const snap=reduce||(low&&!shown),k=snap?1:.24;let dd=0;
+    const snap=reduce||((low||still)&&!shown),k=snap?1:.24;let dd=0;
     for(const key of['a','b','c']){const dl=tgt[key]-cur[key];if(Math.abs(dl)<.002)cur[key]=tgt[key];else{cur[key]+=dl*k;dd+=Math.abs(dl)}}
     if(dirty||dd)rebuild();
     let dv=0;if(!drag){const e=snap?1:.13,da=view.taz-view.az,de=view.tel-view.el;if(Math.abs(da)+Math.abs(de)>.002){view.az+=da*e;view.el+=de*e;dv=1}}
