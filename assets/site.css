@@ -427,7 +427,7 @@ footer .credit{margin-top:14px}
   .burger.x i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
   /* le menu descend en fondu, puis ses liens arrivent l'un après l'autre.
      Fermé, il est retiré de la page (display:none, classe « on » posée par site.js le temps de l'animation) : même invisible, un bloc fixe blanc collé au bas de l'écran blanchit la barre de Safari sur iPhone. */
-  header nav{display:none;position:fixed;top:60px;left:0;right:0;bottom:calc(0px - var(--bar));background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px calc(24px + env(safe-area-inset-bottom) + var(--bar));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+  header nav{display:none;position:fixed;top:60px;left:0;right:0;bottom:calc(0px - var(--under));background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px calc(24px + env(safe-area-inset-bottom) + var(--under));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
   header nav.on{display:flex}
   header nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s var(--ease),transform .45s var(--spring),visibility 0s}
   header nav a{flex:1 1 auto;display:flex;align-items:center;font-size:clamp(19px,3.1vh,26px);padding:12px 0;border-bottom:1px solid #eee;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .15s,transform .15s}
@@ -443,11 +443,11 @@ footer .credit{margin-top:14px}
   header nav .btn{flex:0 0 auto;margin-top:20px;font-size:clamp(17px,2.4vh,20px);padding:15px;border-bottom:0}
   /* accueil : exactement un écran, puis les infos pratiques et les accès rapides */
   /* Sur iPhone, la barre flottante du navigateur recouvre le bas de la page : la zone visible est plus haute que 100svh.
-     --bar = hauteur de cette zone quand le navigateur la déclare (le menu ouvert la couvre).
-     --under = ce que la photo d'accueil ajoute sous 100svh : au moins 112 px, car certains navigateurs d'iPhone (ceux intégrés aux applis)
-     recouvrent le bas de la page sans le déclarer. Le contenu de la photo reste au-dessus de cette zone. */
-  html{--bar:0px;--under:0px}
-  @supports (height:100lvh){html{--bar:calc(100lvh - 100svh);--under:max(calc(100lvh - 100svh),112px)}.hero2{min-height:calc(100svh + var(--under))}}
+     --under = ce que la photo d'accueil ajoute sous 100svh : 160 px au moins. Mesuré sur une capture d'iPhone 16 Pro (iOS 26, Safari) :
+     100svh = 711 px, 100lvh = 753 px, mais la page se voit jusqu'à 813 px, soit 102 px sous 100svh et 60 px sous 100lvh.
+     Le contenu de la photo reste au-dessus de cette zone. Le menu ouvert descend lui aussi de --under sous l'écran, pour la couvrir. */
+  html{--under:0px}
+  @supports (height:100lvh){html{--under:calc(max(100lvh - 100svh,100px) + 60px)}.hero2{min-height:calc(100svh + var(--under))}}
   .hero2-in{grid-template-columns:1fr;padding-top:96px;padding-bottom:calc(34px + var(--under))}
   /* le haut et le bas de la photo rejoignent la couleur que Safari sur iPhone donne à ses barres (fond de la page, sombre sur l'accueil) :
      que la barre du bas laisse voir la page ou qu'elle soit pleine, le raccord ne se voit pas */
