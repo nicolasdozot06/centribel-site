@@ -9,8 +9,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 /* Safari sur iPhone (iOS 26 et suivants) ne lit plus theme-color : il colore ses zones du haut et du bas avec le fond de la page.
    --edge est donc la couleur du bloc qui touche le bas de l'écran (site.js la tient à jour) ; le contenu, lui, est peint par main et footer. */
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%;background:var(--edge,var(--bg));overscroll-behavior-y:none}
-html.js.home{--edge:var(--dark)}
+html{--tint:#fff;scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%;background:var(--edge,var(--bg));overscroll-behavior-y:none}
+html.js.home{--edge:var(--dark);--tint:var(--dark)}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.47;color:var(--ink);background:var(--edge,var(--bg));-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
 main{background:var(--bg)}
 img{max-width:100%;height:auto;display:block}
@@ -43,8 +43,6 @@ h3,.t3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
    Ce bloc fixe, toujours au-dessus de tout, porte donc la couleur voulue (--tint, tenue à jour par site.js) : Safari lit sa couleur de fond,
    mais background-clip:text ne peint rien puisqu'il n'a pas de texte. Il doit rester visible, haut de plus de 10 px et sans transition.
    Quand la couleur change, site.js le fait passer à 12 px pendant deux images (attribut data-tint) pour que Safari la relise. */
-html{--tint:#fff}
-html.js.home{--tint:var(--dark)}
 .tint{position:fixed;top:0;left:0;right:0;height:0;z-index:2147483647;pointer-events:none;background-color:var(--tint);-webkit-background-clip:text;background-clip:text}
 @supports (-webkit-touch-callout:none){@media (hover:none) and (pointer:coarse){.tint{height:11px}html[data-tint] .tint{height:12px}}}
 /* nav */
@@ -414,7 +412,6 @@ footer .credit{margin-top:14px}
 @media (min-width:1001px) and (max-width:1200px) and (min-height:841px),(min-width:1001px) and (max-width:1200px) and (hover:none),(min-width:1001px) and (max-width:1200px) and (pointer:coarse){
   .iso .pbox{aspect-ratio:488/330}.iso .p1{left:40.82%;top:66.3%}.iso .p2{left:85.2%;top:77.06%}.iso .p3{top:38.7%}
 }
-.iso text{font:500 12px Inter,sans-serif;fill:#a1a1a6}
 .cres{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 
 @media (min-width:1001px){
