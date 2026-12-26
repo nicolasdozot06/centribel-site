@@ -17,9 +17,9 @@ SITE = 'https://www.centribel.com'
 # Adresse qui sert les images citées dans les aperçus de partage et les données structurées.
 # À remplacer par SITE le jour où le site passe sur centribel.com.
 IMG = 'https://centribel-site.onrender.com'
-MODIFIED = '2026-12-25'
+MODIFIED = '2026-12-26'
 
-HEAD_JS = "document.documentElement.className='js'"
+HEAD_JS = "document.documentElement.classList.add('js')"
 # Page à échelle réduite (PC portables) : Chrome réduit aussi les « vh », Safari non. On mesure le rapport avant le premier affichage.
 PROBE_JS = ("(function(){var d=document,e=d.createElement('i');e.style.cssText='position:absolute;top:0;height:100vh;visibility:hidden';"
             "d.body.appendChild(e);var k=e.getBoundingClientRect().height/innerHeight;d.body.removeChild(e);"
@@ -108,7 +108,7 @@ def render(m, body):
     og_title = e('og') if m.get('og') else e('title')
     return f'''<!DOCTYPE html>
 <!-- Fichier généré par build.py à partir de src/ : modifier src/pages/{m['name']}.html, puis relancer build.py -->
-<html lang="fr-BE">
+<html lang="fr-BE"{' class="home"' if home else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -118,7 +118,7 @@ def render(m, body):
 <meta name="description" content="{e('description')}">
 <link rel="canonical" href="{m['url']}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="{'#0b1a10' if home else '#ffffff'}">
 <meta name="geo.region" content="BE-WNA">
 <meta name="geo.placename" content="Mariembourg">
 

@@ -7,10 +7,12 @@
   --r:28px; --ease:cubic-bezier(.25,.1,.25,1); --spring:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-/* le fond de la racine se voit quand on tire la page au-delà de ses bords : sombre en haut (photo), gris en bas (pied de page) */
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%;background:var(--bg2);overscroll-behavior-y:none}
-html.at-top{background:#0b1a10}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.47;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+/* Safari sur iPhone (iOS 26 et suivants) ne lit plus theme-color : il colore ses zones du haut et du bas avec le fond de la page.
+   --edge est donc la couleur du bloc qui touche le bas de l'écran (site.js la tient à jour) ; le contenu, lui, est peint par main et footer. */
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%;background:var(--edge,var(--bg));overscroll-behavior-y:none}
+html.js.home{--edge:var(--dark)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.47;color:var(--ink);background:var(--edge,var(--bg));-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+main{background:var(--bg)}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
@@ -39,8 +41,10 @@ h3,.t3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
 header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06);transition:background .3s var(--ease),border-color .3s var(--ease)}
 /* tant que la photo d'accueil est sous l'en-tête, il est transparent : le logo est posé sur la photo */
 html.js:not(.menu-open) header.top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+/* tout en haut de l'accueil, l'en-tête n'est pas fixe : Safari sur iPhone teinte sa barre d'état d'après tout élément fixe collé au bord, même transparent */
+html.js:not(.menu-open) header.top:not(.veil){position:absolute}
 /* dès qu'on descend dans la photo, un voile sombre passe sous le logo pour que le texte ne se mélange pas avec lui */
-html.js:not(.menu-open) header.top.veil{background:rgba(9,22,14,.88)}
+html.js:not(.menu-open) header.top.veil{background:rgba(11,26,16,.88)}
 html.js:not(.menu-open) header.top .burger i{background:#fff}
 header .wide{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo img{height:34px;width:auto}
@@ -241,7 +245,7 @@ html:not(.js) #wgrid{display:none}
 .mails span{display:block;font-size:14px;color:var(--mute)}
 .mails a{text-decoration:none;font-weight:500;color:var(--ink)}
 .mails a:hover{color:var(--green)}
-.mails-more{display:none;background:none;border:0;padding:0;font:500 15px Inter,sans-serif;color:var(--green);cursor:pointer;text-align:left}
+.mails-more{display:none;background:none;border:0;padding:10px 0;font:500 15px Inter,sans-serif;color:var(--green);cursor:pointer;text-align:left}
 form{background:var(--bg2);border-radius:var(--r);padding:40px}
 .who{display:inline-flex;background:#e8e8ed;border-radius:980px;padding:4px;margin-bottom:22px}
 .who label{position:relative;cursor:pointer}
@@ -408,18 +412,21 @@ footer .credit{margin-top:14px}
 @media (max-width:1000px){
   .iso .pbox{aspect-ratio:640/330}.iso .p1{left:40.45%;top:72.24%}.iso .p2{left:87.5%;top:87.82%}.iso .p3{top:35.18%}
   /* téléphone et tablette : aucun flou (coûteux et lumineux au défilement), menu plein écran, page bloquée derrière */
-  header{background:rgba(255,255,255,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+  /* en-tête opaque : Safari sur iPhone reprend sa couleur exacte pour la barre d'état (blanc, ou sombre sur la photo) */
+  header{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html.js:not(.menu-open) header.top.veil{background:var(--dark)}
   .btn-glass,.stratum .tag,.dep-photo-tag{backdrop-filter:none;-webkit-backdrop-filter:none}
   .btn-glass{background:rgba(255,255,255,.2)}
   html.menu-open,html.menu-open body{overflow:hidden}
-  html.menu-open{background:#fff}
   html.menu-open body>:not(header){visibility:hidden;transition:visibility 0s .25s}
   html.menu-open header{background:#fff}
   .burger{display:block}
   .burger.x i:first-child{transform:translateY(3.25px) rotate(45deg)}
   .burger.x i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-  /* le menu descend en fondu, puis ses liens arrivent l'un après l'autre */
-  header nav{position:fixed;top:60px;left:0;right:0;bottom:calc(0px - var(--under));background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px calc(24px + env(safe-area-inset-bottom) + var(--under));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+  /* le menu descend en fondu, puis ses liens arrivent l'un après l'autre.
+     Fermé, il est retiré de la page (display:none, classe « on » posée par site.js le temps de l'animation) : même invisible, un bloc fixe blanc collé au bas de l'écran blanchit la barre de Safari sur iPhone. */
+  header nav{display:none;position:fixed;top:60px;left:0;right:0;bottom:calc(0px - var(--bar));background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px calc(24px + env(safe-area-inset-bottom) + var(--bar));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+  header nav.on{display:flex}
   header nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s var(--ease),transform .45s var(--spring),visibility 0s}
   header nav a{flex:1 1 auto;display:flex;align-items:center;font-size:clamp(19px,3.1vh,26px);padding:12px 0;border-bottom:1px solid #eee;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .15s,transform .15s}
   header nav.open a{opacity:1;transform:none;transition:opacity .35s var(--ease),transform .5s var(--spring)}
@@ -434,11 +441,15 @@ footer .credit{margin-top:14px}
   header nav .btn{flex:0 0 auto;margin-top:20px;font-size:clamp(17px,2.4vh,20px);padding:15px;border-bottom:0}
   /* accueil : exactement un écran, puis les infos pratiques et les accès rapides */
   /* Sur iPhone, la barre flottante du navigateur recouvre le bas de la page : la zone visible est plus haute que 100svh.
-     --under = hauteur de cette zone recouverte. La photo d'accueil et le menu la couvrent, leur contenu reste au-dessus. */
-  html{--under:0px}
-  .hero2{min-height:100svh}
-  @supports (height:100lvh){html{--under:calc(100lvh - 100svh)}.hero2{min-height:100lvh}}
+     --bar = hauteur de cette zone quand le navigateur la déclare (le menu ouvert la couvre).
+     --under = ce que la photo d'accueil ajoute sous 100svh : au moins 112 px, car certains navigateurs d'iPhone (ceux intégrés aux applis)
+     recouvrent le bas de la page sans le déclarer. Le contenu de la photo reste au-dessus de cette zone. */
+  html{--bar:0px;--under:0px}
+  @supports (height:100lvh){html{--bar:calc(100lvh - 100svh);--under:max(calc(100lvh - 100svh),112px)}.hero2{min-height:calc(100svh + var(--under))}}
   .hero2-in{grid-template-columns:1fr;padding-top:96px;padding-bottom:calc(34px + var(--under))}
+  /* le haut et le bas de la photo rejoignent la couleur que Safari sur iPhone donne à ses barres (fond de la page, sombre sur l'accueil) :
+     que la barre du bas laisse voir la page ou qu'elle soit pleine, le raccord ne se voit pas */
+  .hero2::before{background:linear-gradient(180deg,var(--dark) 0,rgba(11,26,16,.55) 16px,rgba(11,26,16,.2) 38px,rgba(11,26,16,0) 64px),linear-gradient(0deg,rgba(11,26,16,.95) 0,rgba(11,26,16,.88) var(--under),rgba(11,26,16,.42) calc(var(--under) + 48px),rgba(11,26,16,0) calc(var(--under) + 120px)),linear-gradient(90deg,rgba(6,18,10,.82) 0%,rgba(6,18,10,.5) 45%,rgba(6,18,10,.1) 75%),linear-gradient(0deg,rgba(6,18,10,.6) 0%,rgba(6,18,10,0) 40%),linear-gradient(180deg,rgba(6,18,10,.5) 0%,rgba(6,18,10,0) 20%)}
   .today{display:none}
   .infobar{display:block;margin-top:14px;background:var(--bg2);border-radius:22px;padding:16px}
   .infobar-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
@@ -514,7 +525,7 @@ footer .credit{margin-top:14px}
   .dep-photo-tag{position:static;background:#fff}
   .dep-sub{font-size:22px;margin:40px 0 8px;text-align:left}
   .wgrid{gap:10px;padding-top:6px;padding-bottom:8px;scroll-snap-type:x proximity}
-  .wtile{flex:0 0 37%;scroll-snap-align:start}
+  .wtile{flex:0 0 max(37%,128px);scroll-snap-align:start}
   .wdetail{min-height:0;margin-top:8px}
   .wdetail .wimg{display:none}
   .wbody{padding:22px 18px}
@@ -664,4 +675,13 @@ header nav .nav-home{display:none}
 }
 @media (max-width:460px){
   .iso .pbox{width:100%;aspect-ratio:322/230}.iso .p1{left:40.87%;top:65.35%}.iso .p2{left:84.84%;top:75.35%}.iso .p3{top:39.3%}
+}
+/* très petits écrans et téléphones réglés en grand texte (moins de 340 px de large) : rien ne déborde, le logo laisse sa place au bouton du menu */
+@media (max-width:340px){
+  .logo img{height:28px}
+  .contact-grid>*{min-width:0}
+  .phone{font-size:32px}
+  .mails a{overflow-wrap:anywhere}
+  .who span{padding:8px 12px;font-size:14px}
+  form{padding:20px 14px}
 }

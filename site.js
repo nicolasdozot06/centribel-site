@@ -7,11 +7,34 @@ const U=(id,w)=>`/assets/photos/${id}-${w<=250?240:w<=650?600:1200}.webp`;
   if(to&&location.pathname==='/')location.replace(to)}
 
 /* menu */
-const menu=$('#menu'),burger=$('#burger');
-/* menu ouvert : la page derrière ne défile plus (classe menu-open sur <html>) */
-function setMenu(o){menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o?'true':'false');const de=document.documentElement;de.classList.toggle('menu-open',o);
-  /* la barre du navigateur prend la couleur de ce qui est à l'écran : blanche sous le menu, sombre sur la photo d'accueil */
-  $('meta[name="theme-color"]').content=o||!de.classList.contains('at-top')?'#ffffff':'#0b1a10'}
+const menu=$('#menu'),burger=$('#burger'),root=document.documentElement,hdr=$('header'),hero=$('.hero2'),tcol=$('meta[name="theme-color"]');
+
+/* Couleur des barres du navigateur.
+   Safari sur iPhone (iOS 26 et suivants) ne lit plus theme-color : il colore ses zones du haut et du bas avec le fond de la page.
+   --edge (fond de <html> et de <body>) prend donc la couleur du bloc qui touche le bas de l'écran : sombre sur la photo d'accueil
+   et sur la section sombre, sinon le fond du bloc. Le haut suit l'en-tête, fixe et opaque, sauf tout en haut de l'accueil,
+   où l'en-tête n'est pas fixe : la couleur est alors celle de la photo. theme-color reste tenu à jour pour Chrome sur Android. */
+const zones=$$('main>*,footer').map(el=>{const c=getComputedStyle(el).backgroundColor;
+  return {el,c:el.classList.contains('hero2')?'#0b1a10':/^transparent$|^rgba\(.*,\s*0\)$/.test(c)?'#ffffff':c}});
+let edgeCol='';
+function edge(){
+  const open=root.classList.contains('menu-open');let c='#ffffff';
+  if(!open&&hero&&scrollY<=0)c='#0b1a10';
+  else if(!open&&zones.length){const y=innerHeight+30;c=zones[zones.length-1].c;
+    for(const z of zones)if(z.el.getBoundingClientRect().bottom>y){c=z.c;break}}
+  if(c!==edgeCol){edgeCol=c;root.style.setProperty('--edge',c)}
+  const t=!open&&hdr.classList.contains('top')?'#0b1a10':'#ffffff';if(tcol.content!==t)tcol.content=t;
+}
+
+/* menu ouvert : la page derrière ne défile plus (classe menu-open sur <html>).
+   Fermé, le menu du téléphone est retiré de la page (display:none) : la classe « on » l'affiche juste avant l'animation d'ouverture
+   et l'enlève après celle de fermeture. */
+let menuT=0;
+function setMenu(o){
+  clearTimeout(menuT);
+  if(o){menu.classList.add('on');void menu.offsetWidth}else menuT=setTimeout(()=>menu.classList.remove('on'),300);
+  menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o?'true':'false');root.classList.toggle('menu-open',o);
+  edge()}
 burger.onclick=()=>setMenu(!menu.classList.contains('open'));
 /* un lien vers une autre page laisse le menu en place jusqu'à l'arrivée de la page ; il se referme si on y revient avec « Précédent » */
 const here=location.pathname.replace(/\/$/,'');
@@ -40,16 +63,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 
 /* effets liés au scroll : la photo d'accueil (page d'accueil) et les cinq étapes (page « Déposer ») */
-/* en-tête transparent tant que la photo d'accueil est dessous, et fond de la racine assorti pour le rebond de la page */
-const hdr=$('header'),hero=$('.hero2'),hbg=$('#heroBg'),tcol=$('meta[name="theme-color"]');
+/* en-tête transparent tant que la photo d'accueil est dessous, puis voilé de sombre dès qu'on descend dans la photo */
+const hbg=$('#heroBg');
 let heroH=hero?hero.offsetHeight:0;
 /* sur écran tactile, pas de parallaxe : le fond reste fixe et le défilement reste fluide */
 const lite=matchMedia('(hover:none),(max-width:1000px)').matches;
 function onScroll(){
   if(!hero)return;
   const y=scrollY,top=y<heroH-70;
-  if(top!==hdr.classList.contains('top')||top!==document.documentElement.classList.contains('at-top')){hdr.classList.toggle('top',top);document.documentElement.classList.toggle('at-top',top);tcol.content=top?'#0b1a10':'#ffffff'}
-  hdr.classList.toggle('veil',top&&y>8);
+  hdr.classList.toggle('top',top);hdr.classList.toggle('veil',top&&y>0);
   if(reduce||lite)return;
   if(y<innerHeight*1.2)hbg.style.transform=`translateY(${y*.3}px) scale(${1+y/innerHeight*.06})`;
 }
@@ -65,10 +87,13 @@ function stepsProgress(){
 /* un seul calcul par image, et la ligne des étapes seulement quand elle est proche de l'écran */
 let stNear=true,ticking=false;
 if(stEl)new IntersectionObserver(es=>{stNear=es[0].isIntersecting;if(stNear)stepsProgress()},{rootMargin:'400px'}).observe(stEl);
-if(hero||stEl)addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();if(stNear)stepsProgress()})},{passive:true});
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll();edge();if(stNear)stepsProgress()})},{passive:true});
 /* page à échelle réduite (PC portables) : Chrome réduit aussi les « vh », Safari non. On mesure le rapport pour que l'accueil fasse un écran partout. */
 function vhScale(){const e=document.createElement('i');e.style.cssText='position:absolute;top:0;height:100vh;visibility:hidden';document.body.appendChild(e);const k=e.getBoundingClientRect().height/innerHeight;e.remove();if(k>.5&&k<1.5)document.documentElement.style.setProperty('--vhz',k.toFixed(4))}
-addEventListener('resize',()=>{if(hero){vhScale();heroH=hero.offsetHeight}onScroll();stepsProgress()});onScroll();stepsProgress();
+addEventListener('resize',()=>{if(hero){vhScale();heroH=hero.offsetHeight}onScroll();edge();stepsProgress()});onScroll();edge();stepsProgress();
+/* la page change de hauteur sans défiler (photos chargées, question de la FAQ ouverte) ou revient par « Précédent » : la couleur du bord est recalculée */
+if(window.ResizeObserver&&$('main'))new ResizeObserver(edge).observe($('main'));
+addEventListener('pageshow',()=>{onScroll();edge()});
 
 /* rangées à faire glisser (téléphone) : un point par carte, celui de la carte affichée est allumé */
 $$('[data-snap]').forEach(row=>{
@@ -346,7 +371,7 @@ function drawIso(){
   // le matériau est posé dans une parcelle de pelouse, coupée à l'avant comme une vraie allée
   const geo=sc=>{const a=L*sc,b=W*sc,m=Math.max(a,b)*.1+8,c=Math.min(ch*.36,Math.max(9,H/100*sc*3.5)),A2=a+2*m,B2=b+m;return{a,b,m,c,A2,B2,w:(A2+B2)*C,h:(A2+B2)*S+c}};
   let sc=270/Math.max(L,W),G=geo(sc);sc*=Math.min(cw*.86/G.w,ch*.8/G.h);G=geo(sc);
-  const {a,b,m,c,A2,B2}=G,ox=cw/2-(A2-B2)*C/2,oy=(ch-G.h)/2+c;
+  const {a,m,c,A2,B2}=G,ox=cw/2-(A2-B2)*C/2,oy=(ch-G.h)/2+c;
   const P=(x,y,z)=>[ox+(x-y)*C,oy+(x+y)*S-z];
   const poly=pts=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
   const line=(p,q,st,w=1)=>{g.strokeStyle=st;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()};
