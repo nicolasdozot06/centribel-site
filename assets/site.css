@@ -126,6 +126,8 @@ header nav .btn{font-size:14px;padding:7px 15px;color:#fff}
 .visual .photo::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent)}
 .visual .photo .tagp{position:absolute;left:18px;bottom:14px;z-index:1;color:#fff;font-size:14px;font-weight:500;opacity:.9}
 .strata{position:relative}
+/* avant l'arrivée du script, la coupe du premier chantier a déjà sa place (240 × 1,25 px) : la page ne bouge pas quand elle se dessine */
+.js .strata:empty{min-height:300px}
 .stratum{position:relative;background:center/420px auto;display:flex;align-items:center;padding:0 18px;cursor:pointer;transform-origin:top;transition:filter .35s,opacity .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.25)}
 .stratum .tag{position:relative;z-index:2;font-size:13.5px;font-weight:600;color:#1d1d1f;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);padding:5px 11px;border-radius:980px;white-space:nowrap;transition:transform .3s var(--spring)}
 .stratum.dim{filter:grayscale(.7) brightness(.55)}

@@ -43,7 +43,6 @@ addEventListener('pageshow',e=>{if(e.persisted)setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
-if(matchMedia('(hover:none)').matches){const l=$('#chantier .lead');if(l)l.textContent=l.textContent.replace('passez la souris sur','touchez')}
 
 /* ouvert / fermé */
 (function(){
@@ -256,7 +255,9 @@ function drawScene(i){
     e.onpointerenter=ev=>{if(ev.pointerType==='mouse')hl(k)};e.onclick=()=>hl(touch&&act===k?-1:k)});
   $('#strata').onmouseleave=$('#legend').onmouseleave=()=>hl(-1);
 }
-scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.name;b.onclick=()=>drawScene(i);$('#scenes').appendChild(b)});
+/* les onglets sont déjà dans la page (rien ne bouge à l'arrivée du script) : on les reprend, et on crée ceux qui manqueraient */
+const tabs=$$('#scenes button');
+scenes.forEach((s,i)=>{let b=tabs[i];if(!b){b=document.createElement('button');b.type='button';b.setAttribute('role','tab');$('#scenes').appendChild(b)}b.textContent=s.name;b.onclick=()=>drawScene(i)});
 drawScene(0);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawScene(sc);o.disconnect()}},{threshold:.35}).observe($('#strata'));
 })();
