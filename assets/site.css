@@ -539,7 +539,10 @@ footer .credit{margin-top:14px}
   .dep-photo img{display:none}
   .dep-photo-tag{position:static;background:#fff}
   .dep-sub{font-size:22px;margin:40px 0 8px;text-align:left}
-  .wgrid{gap:10px;padding-top:6px;padding-bottom:8px;scroll-snap-type:x proximity}
+  /* une rangée qui défile coupe tout ce qui dépasse en haut et en bas : elle garde 10 px de marge intérieure pour le contour vert
+     de la carte choisie (6 px), et la carte ne se soulève pas au toucher (sur téléphone, l'état « survolé » reste après le doigt) */
+  .wgrid{gap:10px;padding-top:10px;padding-bottom:10px;margin-top:-4px;margin-bottom:-2px;scroll-snap-type:x proximity}
+  .wtile:hover{transform:none}
   .wtile{flex:0 0 max(37%,128px);scroll-snap-align:start}
   .wdetail{min-height:0;margin-top:8px}
   .wdetail .wimg{display:none}
@@ -567,7 +570,9 @@ footer .credit{margin-top:14px}
   .badge b{font-size:26px}
   /* calculateur */
   .cin,.cout{padding:24px}
-  .presets{gap:8px;margin:0 -24px 22px;padding:2px 24px;scroll-padding:0 24px}
+  /* même précaution pour le contour vert de l'exemple choisi (2 px) */
+  .presets{gap:8px;margin:-4px -24px 18px;padding:6px 24px;scroll-padding:0 24px}
+  .presets button:hover{transform:none}
   .presets button{flex:0 0 auto;padding:6px 14px 6px 6px}
   .presets img{width:40px;height:40px}
   .mat{margin-bottom:22px}
