@@ -149,6 +149,7 @@ def render(m, body):
 </script>
 </head>
 <body class="{'home' if home else 'page'}">
+<div class="tint" aria-hidden="true"></div>
 {'<script>' + PROBE_JS + '</script>' + chr(10) if home else ''}
 {header}
 <main id="top">

@@ -37,6 +37,16 @@ h3,.t3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
 .btn-white{background:#fff;color:var(--ink)}
 .cta-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 
+/* Repère de couleur pour Safari sur iPhone (iOS 26 et suivants).
+   Safari donne à sa zone d'état (heure, batterie) la couleur du bloc fixe collé en haut de l'écran, et il la garde en mémoire :
+   après l'ouverture puis la fermeture du menu, elle restait blanche sur la photo d'accueil.
+   Ce bloc fixe, toujours au-dessus de tout, porte donc la couleur voulue (--tint, tenue à jour par site.js) : Safari lit sa couleur de fond,
+   mais background-clip:text ne peint rien puisqu'il n'a pas de texte. Il doit rester visible, haut de plus de 10 px et sans transition.
+   Quand la couleur change, site.js le fait passer à 12 px pendant deux images (attribut data-tint) pour que Safari la relise. */
+html{--tint:#fff}
+html.js.home{--tint:var(--dark)}
+.tint{position:fixed;top:0;left:0;right:0;height:0;z-index:2147483647;pointer-events:none;background-color:var(--tint);-webkit-background-clip:text;background-clip:text}
+@supports (-webkit-touch-callout:none){@media (hover:none) and (pointer:coarse){.tint{height:11px}html[data-tint] .tint{height:12px}}}
 /* nav */
 header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06);transition:background .3s var(--ease),border-color .3s var(--ease)}
 /* tant que la photo d'accueil est sous l'en-tête, il est transparent : le logo est posé sur la photo */
@@ -420,14 +430,17 @@ footer .credit{margin-top:14px}
   .btn-glass,.stratum .tag,.dep-photo-tag{backdrop-filter:none;-webkit-backdrop-filter:none}
   .btn-glass{background:rgba(255,255,255,.2)}
   html.menu-open,html.menu-open body{overflow:hidden}
-  html.menu-open body>:not(header){visibility:hidden;transition:visibility 0s .25s}
+  /* menu ouvert : la page s'efface derrière lui, il ne reste que le fond blanc (y compris sous la barre de Safari sur iPhone) */
+  html.menu-open body>:not(header):not(.tint){visibility:hidden;opacity:0;transition:opacity .2s var(--ease),visibility 0s .25s}
   html.menu-open header{background:#fff}
   .burger{display:block}
   .burger.x i:first-child{transform:translateY(3.25px) rotate(45deg)}
   .burger.x i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
   /* le menu descend en fondu, puis ses liens arrivent l'un après l'autre.
-     Fermé, il est retiré de la page (display:none, classe « on » posée par site.js le temps de l'animation) : même invisible, un bloc fixe blanc collé au bas de l'écran blanchit la barre de Safari sur iPhone. */
-  header nav{display:none;position:fixed;top:60px;left:0;right:0;bottom:calc(0px - var(--under));background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px calc(24px + env(safe-area-inset-bottom) + var(--under));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
+     Fermé, il est retiré de la page (display:none, classe « on » posée par site.js le temps de l'animation).
+     Ouvert, il s'arrête 16 px avant le bas de l'écran : Safari sur iPhone prend la couleur de tout bloc fixe qui touche le bas, en fait un bloc plein
+     sous sa barre et le garde après la fermeture du menu. Sous le menu, c'est le fond blanc de la page qui se voit. */
+  header nav{display:none;position:fixed;top:60px;left:0;right:0;bottom:16px;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px calc(8px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease),transform .25s var(--ease),visibility 0s .25s}
   header nav.on{display:flex}
   header nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .25s var(--ease),transform .45s var(--spring),visibility 0s}
   header nav a{flex:1 1 auto;display:flex;align-items:center;font-size:clamp(19px,3.1vh,26px);padding:12px 0;border-bottom:1px solid #eee;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .15s,transform .15s}
@@ -445,7 +458,7 @@ footer .credit{margin-top:14px}
   /* Sur iPhone, la barre flottante du navigateur recouvre le bas de la page : la zone visible est plus haute que 100svh.
      --under = ce que la photo d'accueil ajoute sous 100svh : 160 px au moins. Mesuré sur une capture d'iPhone 16 Pro (iOS 26, Safari) :
      100svh = 711 px, 100lvh = 753 px, mais la page se voit jusqu'à 813 px, soit 102 px sous 100svh et 60 px sous 100lvh.
-     Le contenu de la photo reste au-dessus de cette zone. Le menu ouvert descend lui aussi de --under sous l'écran, pour la couvrir. */
+     Le contenu de la photo reste au-dessus de cette zone. */
   html{--under:0px}
   @supports (height:100lvh){html{--under:calc(max(100lvh - 100svh,100px) + 60px)}.hero2{min-height:calc(100svh + var(--under))}}
   .hero2-in{grid-template-columns:1fr;padding-top:96px;padding-bottom:calc(34px + var(--under))}

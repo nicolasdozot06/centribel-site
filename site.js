@@ -13,10 +13,14 @@ const menu=$('#menu'),burger=$('#burger'),root=document.documentElement,hdr=$('h
    Safari sur iPhone (iOS 26 et suivants) ne lit plus theme-color : il colore ses zones du haut et du bas avec le fond de la page.
    --edge (fond de <html> et de <body>) prend donc la couleur du bloc qui touche le bas de l'écran : sombre sur la photo d'accueil
    et sur la section sombre, sinon le fond du bloc. Le haut suit l'en-tête, fixe et opaque, sauf tout en haut de l'accueil,
-   où l'en-tête n'est pas fixe : la couleur est alors celle de la photo. theme-color reste tenu à jour pour Chrome sur Android. */
+   où l'en-tête n'est pas fixe : la couleur est alors celle de la photo. theme-color reste tenu à jour pour Chrome sur Android.
+   Safari garde en mémoire la couleur d'un bloc fixe collé au bord (menu ouvert, en-tête) : le repère .tint, fixe et invisible en haut de page,
+   porte donc toujours la couleur voulue pour le haut (--tint), et nudge() le fait relire quand elle change. */
 const zones=$$('main>*,footer').map(el=>{const c=getComputedStyle(el).backgroundColor;
   return {el,c:el.classList.contains('hero2')?'#0b1a10':/^transparent$|^rgba\(.*,\s*0\)$/.test(c)?'#ffffff':c}});
-let edgeCol='';
+let edgeCol='',tintCol='',tintF=0;
+function nudge(){cancelAnimationFrame(tintF);root.setAttribute('data-tint','');
+  tintF=requestAnimationFrame(()=>{tintF=requestAnimationFrame(()=>root.removeAttribute('data-tint'))})}
 function edge(){
   const open=root.classList.contains('menu-open');let c='#ffffff';
   if(!open&&hero&&scrollY<=0)c='#0b1a10';
@@ -24,6 +28,7 @@ function edge(){
     for(const z of zones)if(z.el.getBoundingClientRect().bottom>y){c=z.c;break}}
   if(c!==edgeCol){edgeCol=c;root.style.setProperty('--edge',c)}
   const t=!open&&hdr.classList.contains('top')?'#0b1a10':'#ffffff';if(tcol.content!==t)tcol.content=t;
+  if(t!==tintCol){tintCol=t;root.style.setProperty('--tint',t);nudge()}
 }
 
 /* menu ouvert : la page derrière ne défile plus (classe menu-open sur <html>).
@@ -32,7 +37,7 @@ function edge(){
 let menuT=0;
 function setMenu(o){
   clearTimeout(menuT);
-  if(o){menu.classList.add('on');void menu.offsetWidth}else menuT=setTimeout(()=>menu.classList.remove('on'),300);
+  if(o){menu.classList.add('on');void menu.offsetWidth}else menuT=setTimeout(()=>{menu.classList.remove('on');nudge()},300);
   menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o?'true':'false');root.classList.toggle('menu-open',o);
   edge()}
 burger.onclick=()=>setMenu(!menu.classList.contains('open'));
@@ -92,7 +97,7 @@ function vhScale(){const e=document.createElement('i');e.style.cssText='position
 addEventListener('resize',()=>{if(hero){vhScale();heroH=hero.offsetHeight}onScroll();edge();stepsProgress()});onScroll();edge();stepsProgress();
 /* la page change de hauteur sans défiler (photos chargées, question de la FAQ ouverte) ou revient par « Précédent » : la couleur du bord est recalculée */
 if(window.ResizeObserver&&$('main'))new ResizeObserver(edge).observe($('main'));
-addEventListener('pageshow',()=>{onScroll();edge()});
+addEventListener('pageshow',()=>{onScroll();edge();nudge()});
 
 /* rangées à faire glisser (téléphone) : un point par carte, celui de la carte affichée est allumé */
 $$('[data-snap]').forEach(row=>{
